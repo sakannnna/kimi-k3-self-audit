@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimi K3 能力证据地图 · 六幕叙事</title>
+<meta name="description" content="Kimi K3 能力证据地图：能力跃迁、五代演进、证据矩阵、Benchmark 口径、自主性刻度与分层结论。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23d9cf8a'/%3E%3C/svg%3E">
+<style>
+:root{
+--bg-0:#0e0f11;--bg-1:#14161a;--bg-2:#1b1e23;--line:#262a30;--line-2:#3a3f47;
+--ink-0:#e9e5db;--ink-1:#b3ada0;--ink-2:#7a7466;
+--silver:#c8ccd4;--blue:#8fa8bd;--moon:#d9cf8a;--red:#b26a5e;--red-dim:#7c4a43;
+--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+--font-serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+--font-mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+--ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg-0);color:var(--ink-0);font:400 15px/1.8 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+ul{list-style:none;padding:0}
+button{font-family:inherit}
+svg{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--moon);outline-offset:2px;border-radius:4px}
+a{color:var(--blue)}
+.kicker{font:11px var(--font-mono);letter-spacing:.22em;color:var(--ink-2);margin-bottom:16px}
+.act{padding:112px 0;position:relative}
+.act-title{font:700 clamp(24px,3.2vw,34px)/1.35 var(--font-serif);margin-bottom:14px}
+.act-title.center{text-align:center}
+.lead{font-size:15.5px;color:var(--ink-1);max-width:46em;line-height:1.8}
+.eid{display:inline-block;font:10.5px/1.7 var(--font-mono);color:var(--blue);border:1px solid var(--line-2);border-radius:4px;padding:1px 6px;margin:2px 2px;text-decoration:none;white-space:nowrap}
+.eid:hover{border-color:var(--blue)}
+/* ---------- 第一幕 ---------- */
+.act-hero{padding:0}
+.hero-wrap{display:flex;flex-direction:column;min-height:100vh;padding-top:24px;padding-bottom:56px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:34px}
+.brand{font:12px var(--font-mono);letter-spacing:.15em;color:var(--ink-2)}
+.toplink{font-size:12.5px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.toplink:hover{color:var(--ink-0)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:56px;align-items:center;flex:1}
+.display{font:700 clamp(32px,6vw,60px)/1.25 var(--font-serif)}
+.sub{margin-top:22px;font-size:clamp(15px,1.6vw,18.5px);color:var(--ink-1);line-height:1.85;max-width:27em}
+.status{margin-top:26px;font-size:13.5px;color:var(--ink-2);border-left:2px solid var(--line-2);padding-left:12px;line-height:1.7}
+.scrolldown{margin-top:38px;font-size:12.5px;letter-spacing:.12em;color:var(--ink-2)}
+.dev{background:var(--bg-1);border:1px solid var(--line);border-radius:14px;padding:24px 18px 20px}
+.dev-gens{position:relative;height:20px;margin:0 4px 8px 118px}
+.dev-gens>span,.k3col{position:absolute;transform:translateX(-50%);font:11px var(--font-mono);color:var(--ink-2);white-space:nowrap}
+.k3col{background:none;border:0;border-bottom:1px dashed var(--moon);color:var(--moon);cursor:pointer;padding:0 2px 1px;min-height:22px}
+.layer{display:flex;align-items:center;width:100%;min-height:46px;padding:0 6px;border:0;background:none;cursor:pointer;border-radius:8px;text-align:left}
+.layer:hover,.layer:focus-visible{background:rgba(233,229,219,.04)}
+.lname{flex:0 0 112px;font-size:13.5px;color:var(--ink-1);transition:color .15s}
+.layer[aria-pressed="true"] .lname{color:var(--ink-0)}
+.ltrk{position:relative;flex:1;height:46px}
+.lline{position:absolute;top:23px;right:4%;height:2px;background:var(--line-2);opacity:.45;transition:opacity .2s}
+.layer[aria-pressed="true"] .lline{background:linear-gradient(90deg,var(--silver),var(--moon));opacity:1}
+.ldot{position:absolute;top:18px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--bg-0);border:1.5px solid var(--silver)}
+.layer[aria-pressed="true"] .ldot{background:var(--moon);border-color:var(--moon)}
+.lbirth{position:absolute;top:1px;transform:translateX(-50%);font:10px var(--font-mono);color:var(--moon);opacity:0;transition:opacity .2s;white-space:nowrap}
+.layer[aria-pressed="true"] .lbirth{opacity:1}
+.lend{position:absolute;right:4%;top:20px;width:8px;height:8px;margin-right:-4px;border-radius:50%;background:var(--bg-0);border:1.5px solid var(--line-2)}
+.layer[aria-pressed="true"] .lend{border-color:var(--moon)}
+.dev-note{margin:14px 6px 0;font-size:12.5px;color:var(--ink-2);min-height:3em;line-height:1.65}
+.dev-note b{display:block;color:var(--ink-0);font-weight:600}
+.dev-converge{margin:10px 6px 0;font-family:var(--font-serif);font-size:17px;color:var(--moon)}
+.dev-converge[hidden]{display:none}
+.dev-details{margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+.dev-details li{padding:5px 0;border-top:1px dashed var(--line);line-height:1.65}
+.dev-details b{color:var(--ink-1)}
+html.js .dev-details{display:none}
+/* ---------- 第二幕 ---------- */
+.ev-gens{display:flex;flex-direction:column;gap:4px;width:196px;flex:none}
+.evgen{display:flex;justify-content:space-between;align-items:baseline;background:none;border:0;border-left:2px solid var(--line);padding:9px 14px;cursor:pointer;text-align:left;color:var(--ink-2);transition:border-color .2s}
+.evgen b{font:700 19px var(--font-serif);color:var(--ink-1);transition:color .2s}
+.evgen span{font:11px var(--font-mono)}
+.evgen.on{border-left-color:var(--moon)}
+.evgen.on b{color:var(--moon)}
+.genpanel h3{font:700 26px var(--font-serif);margin-bottom:14px}
+.gdate{font:12px var(--font-mono);color:var(--ink-2);margin-left:8px;letter-spacing:.08em}
+.tag{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px;color:var(--ink-1);line-height:1.65}
+.tlab{flex:none;font:10px var(--font-mono);letter-spacing:.14em;padding:2px 7px;border-radius:99px;border:1px solid var(--line-2)}
+.t-new .tlab{color:var(--moon);border-color:var(--moon)}
+.t-inh .tlab{color:var(--silver)}
+.t-str{border-left:1px solid var(--blue);padding-left:12px;transition:border-left-width .25s var(--ease)}
+.genpanel.on .t-str{border-left-width:3px}
+.t-str .tlab{color:var(--blue);border-color:var(--blue)}
+.t-nf .tlab{color:var(--ink-2);border-style:dashed}
+.t-nf i{display:block;font-style:normal;font-size:12px;color:var(--ink-2)}
+.ev-finale{text-align:center}
+.ring{display:block;width:min(640px,100%);height:auto;margin:0 auto}
+.rl{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.rl-k3{stroke:var(--moon);stroke-width:2}
+.ra{fill:none;stroke:var(--moon);stroke-width:1.5}
+.rn{fill:var(--bg-0);stroke:var(--moon);stroke-width:1.5}
+.rt{fill:var(--ink-1);font:12px var(--font-sans)}
+.rlab{fill:var(--ink-2);font:10px var(--font-mono)}
+.finale-cap{margin-top:16px;font:16.5px var(--font-serif);color:var(--ink-0);line-height:1.8}
+.finale-sub{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.8}
+html.js .ev-track{height:560vh}
+html.js .ev-stage{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;gap:40px;max-width:1200px;margin:0 auto;padding:88px 28px 40px}
+.ev-stage{max-width:1200px;margin:0 auto}
+html.js .ev-panels{position:relative;flex:1;min-width:0;height:min(74vh,660px);overflow-y:auto;scrollbar-width:thin}
+.ev-panels{width:100%}
+html.js .genpanel,html.js .ev-finale{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+html.js .genpanel.on,html.js .ev-finale.on{opacity:1;visibility:visible;transform:none}
+html.js .ev-finale{display:flex;flex-direction:column;justify-content:center}
+html.js .ring .rl,html.js .ring .ra{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .4s var(--ease) var(--d,0s)}
+html.js .ev-finale.on .rl,html.js .ev-finale.on .ra{stroke-dashoffset:0}
+html.js .ring .rn,html.js .ring .rt,html.js .ring .rlab{opacity:0;transition:opacity .3s var(--d,0s)}
+html.js .ev-finale.on .rn,html.js .ev-finale.on .rt,html.js .ev-finale.on .rlab{opacity:1}
+html.js .finale-cap,html.js .finale-sub{opacity:0;transition:opacity .4s 1.1s}
+html.js .ev-finale.on .finale-cap,html.js .ev-finale.on .finale-sub{opacity:1}
+.genpanel{margin-bottom:36px}
+html.js .genpanel{margin-bottom:0;padding-bottom:24px}
+/* ---------- 第三幕 ---------- */
+.mx-concl{font:clamp(17px,2.2vw,22px)/1.75 var(--font-serif);color:var(--ink-0);max-width:35em;margin:18px 0 4px}
+.mx-legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12px;color:var(--ink-2);margin:18px 0 22px}
+.lg{display:inline-block;vertical-align:-2px;margin-right:7px}
+.lg-dot{width:6px;height:6px;border-radius:50%;background:var(--silver)}
+.lg-op{width:13px;height:13px;border:1px solid var(--silver);border-radius:3px;opacity:.45}
+.lg-hatch{width:13px;height:13px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--red-dim) 0 1px,transparent 1px 6px)}
+.lg-gap{width:14px;height:0;border-bottom:2px dashed var(--red);vertical-align:4px}
+.mx-mob{display:none;font-size:12px;color:var(--ink-2);margin:8px 0 14px}
+.mx-row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.mx-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.mx-dim{font-size:13px;color:var(--ink-1)}
+.mx-head{margin-bottom:4px}
+.mx-head .mx-col{font:10.5px var(--font-mono);color:var(--ink-2);text-align:center;letter-spacing:.04em}
+.cell{min-height:56px;background:var(--bg-1);border:1px solid var(--line);border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:3px;transition:border-color .15s,transform .15s}
+.cell:hover{border-color:var(--silver);transform:translateY(-1px)}
+.cell svg{width:44px;height:44px;pointer-events:none}
+.cell svg circle{fill:var(--silver)}
+.cell svg .plus{fill:var(--ink-2);font:9px var(--font-mono)}
+.cell svg .gap{stroke:var(--red);stroke-width:2;stroke-dasharray:3 3;fill:none}
+.mx-hint{font-size:12.5px;color:var(--ink-2);margin-top:16px}
+.mx-fallback{margin-top:20px}
+html.js .mx-fallback{display:none}
+.mx-fb-row{margin-bottom:8px;font-size:13px;color:var(--ink-1)}
+.mx-fb-row summary{cursor:pointer;color:var(--ink-0);padding:7px 0}
+.mdf{border-top:1px dashed var(--line);padding:9px 0 9px 16px;line-height:1.7}
+.mdf b{color:var(--ink-0)}
+.mdf p{margin:4px 0}
+.dj{padding:8px 0;color:var(--ink-0)}
+/* ---------- 抽屉 ---------- */
+.ovl{position:fixed;inset:0;background:rgba(8,9,11,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:60}
+.ovl.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,94vw);background:rgba(20,22,26,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-left:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);transform:translateX(103%);visibility:hidden;transition:transform .25s var(--ease),visibility .25s;z-index:61}
+.drawer.open{transform:none;visibility:visible}
+.dr-close{position:absolute;top:14px;right:14px;width:44px;height:44px;background:none;border:1px solid var(--line-2);border-radius:50%;color:var(--ink-1);font-size:20px;line-height:1;cursor:pointer}
+.dr-close:hover{border-color:var(--silver);color:var(--ink-0)}
+.dr-body{padding:66px 26px 34px;overflow-y:auto;height:100%;overflow-wrap:anywhere}
+.dr-title{font:700 21px var(--font-serif);margin-bottom:14px}
+.dr-judge{font-size:14px;color:var(--ink-0);border-left:2px solid var(--moon);padding-left:12px;line-height:1.75}
+.drawer h4{font:11px var(--font-mono);letter-spacing:.16em;color:var(--ink-2);margin:22px 0 8px}
+.dr-sup li{font-size:13px;color:var(--ink-1);padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.75}
+.dr-sup li.none{color:var(--ink-2)}
+.dr-counter,.dr-cant{font-size:13px;color:var(--ink-1);line-height:1.75}
+.dr-fb{display:block;margin-top:7px;font-size:12px;color:var(--ink-2)}
+.dr-full{display:inline-block;margin-top:26px;color:var(--moon);text-decoration:none;border:1px solid var(--moon);border-radius:8px;padding:10px 18px;font-size:14px}
+.dr-full:hover{background:rgba(217,207,138,.08)}
+body.lock{overflow:hidden}
+/* ---------- 第四幕 ---------- */
+.bc-tools{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:24px 0 8px}
+.btabs{display:flex;flex-wrap:wrap;gap:8px}
+.btab{background:var(--bg-1);border:1px solid var(--line);border-radius:99px;color:var(--ink-1);font:12.5px var(--font-mono);padding:10px 16px;min-height:44px;cursor:pointer;transition:border-color .15s,color .15s}
+.btab:hover{border-color:var(--silver)}
+.btab.on{border-color:var(--moon);color:var(--moon)}
+.sw{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;min-height:44px;padding:4px 2px;color:var(--ink-1)}
+.sw-track{width:40px;height:22px;border-radius:99px;border:1px solid var(--line-2);position:relative;transition:background .25s,border-color .25s;flex:none}
+.sw-dot{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ink-2);transition:transform .25s var(--ease),background .25s}
+.sw[aria-checked="true"] .sw-track{background:rgba(217,207,138,.14);border-color:var(--moon)}
+.sw[aria-checked="true"] .sw-dot{transform:translateX(18px);background:var(--moon)}
+.sw-lab{font-size:13px;white-space:nowrap}
+.bc-legend{font-size:12px;color:var(--ink-2);margin:6px 0 12px}
+.bc-legend .lm{color:var(--moon)}.bc-legend .lb{color:var(--blue)}.bc-legend .ls{color:var(--silver)}
+html.js .bchart{display:none}
+html.js .bchart.on{display:block}
+.bchart{margin-bottom:28px}
+.bc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.bc-head h3{font:700 19px var(--font-serif)}
+.chip{font:10.5px var(--font-mono);letter-spacing:.06em;color:var(--ink-2);border:1px solid var(--line-2);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.ch-off{color:var(--silver);border-style:dashed}
+.ch-ind{color:var(--blue);border-color:var(--blue)}
+.bc-viz{position:relative;background:var(--bg-1);border:1px solid var(--line);border-radius:12px;padding:14px 12px 8px;margin-bottom:10px}
+.bplot{width:100%;height:auto;display:block;transition:opacity .25s}
+#act4.cmp-on .bchart[data-cmp="0"] .bplot{opacity:.15}
+.cmp-notice{display:none;position:absolute;top:42%;left:0;right:0;text-align:center;font-size:13px;color:var(--ink-1);padding:0 28px;line-height:1.7}
+#act4.cmp-on .bchart[data-cmp="0"] .cmp-notice{display:block}
+.tick{fill:var(--ink-2);font:10px var(--font-mono)}
+.tickl{stroke:var(--line-2);stroke-width:1}
+.trk{stroke:var(--line-2);stroke-width:1}
+.ll{stroke:var(--line);stroke-width:1}
+.plab{fill:var(--ink-1);font:11px var(--font-mono)}
+.plab-k3{fill:var(--moon);font-weight:600}
+.p-k3{fill:var(--moon)}
+.p-alt{fill:var(--blue)}
+.p-k26{fill:none;stroke:var(--silver);stroke-width:1.5}
+.p-rv{fill:none;stroke:var(--blue);stroke-width:1.5}
+.closecap rect{fill:var(--bg-2);stroke:var(--line-2)}
+.closecap text{fill:var(--ink-1);font:10px var(--font-sans)}
+.ci{stroke:var(--moon);stroke-width:1;opacity:.7}
+.bc-null{font-size:12.5px;color:var(--ink-2);margin:8px 0;line-height:1.7}
+.bc-meta{display:grid;gap:4px;margin:8px 0}
+.bc-meta li{font-size:12.5px;color:var(--ink-2);line-height:1.65;overflow-wrap:anywhere}
+.bc-cmp{font-size:12.5px;line-height:1.7;padding:10px 12px;border-radius:8px;margin:10px 0}
+.bc-cmp.bad{color:var(--red);background:rgba(178,106,94,.08);border:1px solid rgba(178,106,94,.35)}
+.bc-cmp.ok{color:var(--blue);background:rgba(143,168,189,.08);border:1px solid rgba(143,168,189,.3)}
+.bc-gap{font-size:13px;color:var(--ink-1);line-height:1.75}
+.gapchip{display:inline-block;font:11px var(--font-mono);border-radius:6px;padding:2px 8px;margin-right:8px;border:1px solid var(--line-2)}
+.g-领先{color:var(--moon);border-color:var(--moon)}
+.g-落后{color:var(--red);border-color:var(--red)}
+.g-持平{color:var(--silver)}
+/* ---------- 第五幕 ---------- */
+.duo{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.duo .tr{color:var(--red)}
+.sp-axislab{display:flex;justify-content:space-between;font:11px var(--font-mono);color:var(--ink-2);margin-top:36px;letter-spacing:.1em}
+.sp-track{position:relative;height:88px;margin:0 22px;touch-action:pan-y}
+.sp-line{position:absolute;left:0;right:0;top:30px;height:2px;background:linear-gradient(90deg,var(--silver),var(--moon))}
+.sp-dot{position:absolute;top:24px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--bg-0);transition:border-color .15s,background .15s;pointer-events:none}
+.sp-dot.on{border-color:var(--moon);background:var(--moon)}
+.sp-lab{position:absolute;top:48px;transform:translateX(-50%);font-size:11px;color:var(--ink-2);white-space:nowrap;pointer-events:none}
+.sp-lab.first{transform:none}
+.sp-lab.last{transform:translateX(-100%)}
+.sp-handle{position:absolute;top:9px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--bg-2);border:2px solid var(--moon);cursor:grab;z-index:2;transition:left .18s var(--ease);padding:0}
+.sp-handle::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--moon)}
+.sp-handle:active{cursor:grabbing}
+.sp-track.drag .sp-handle{transition:none}
+.scenecard{margin-top:4px;background:var(--bg-1);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+html.js .scenecard{display:none}
+html.js .scenecard.on{display:block}
+.scenecard{margin-bottom:16px}
+.scenecard h3{font:700 20px var(--font-serif);margin-bottom:10px}
+.scenecard dl>div{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:9px 0;border-top:1px dashed var(--line)}
+.scenecard dt{font-size:12.5px;color:var(--ink-2);padding-top:2px}
+.scenecard dd{font-size:13.5px;color:var(--ink-1);line-height:1.75;overflow-wrap:anywhere}
+.d-risk dt{color:var(--red)}
+.eids{display:flex;flex-wrap:wrap;gap:6px}
+.core{margin:30px auto 0;font:clamp(16px,2vw,20px)/1.85 var(--font-serif);color:var(--ink-0);text-align:center;max-width:38em}
+/* ---------- 第六幕 ---------- */
+.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.branch{min-height:118px;background:var(--bg-1);border:1px solid var(--line);border-radius:12px;padding:24px;font:700 19px var(--font-serif);color:var(--ink-0);cursor:pointer;transition:opacity .3s,border-color .15s}
+.branch:hover{border-color:var(--silver)}
+.branch.on{border-color:var(--moon)}
+.branch.dim{opacity:.4}
+.bdetail{margin-top:26px;text-align:center}
+html.js .bdetail{display:none}
+html.js .bdetail.on{display:block}
+.btext{font-size:17px;color:var(--ink-0);line-height:1.8}
+.bsup{margin-top:8px;font-size:13px;color:var(--ink-2)}
+.finale-line{margin-top:70px;font:700 clamp(20px,2.8vw,30px)/1.75 var(--font-serif);text-align:center;color:var(--ink-0)}
+.fine{max-width:54em;margin:24px auto 0;text-align:center;font-size:12.5px;color:var(--ink-2);line-height:1.85}
+/* ---------- 进度点 / 页脚 ---------- */
+.pdots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:13px}
+.pdot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line-2);background:transparent;display:block;padding:0;transition:background .2s,border-color .2s}
+.pdot:hover{border-color:var(--silver)}
+.pdot.on{background:var(--moon);border-color:var(--moon)}
+.site-footer{border-top:1px solid var(--line);padding:52px 0 78px;text-align:center}
+.evlink{font-size:17px;color:var(--moon);text-decoration:none;border-bottom:1px solid var(--moon)}
+.evlink:hover{background:rgba(217,207,138,.07)}
+.fdate{margin-top:20px;font-size:12.5px;color:var(--ink-2)}
+.ffine{margin:12px auto 0;max-width:52em;font-size:12px;color:var(--ink-2);line-height:1.85}
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+.hero-grid{grid-template-columns:1fr;gap:38px;align-items:start}
+.sub{max-width:36em}
+}
+@media (max-width:720px){
+.wrap{padding:0 18px}
+body{font-size:14.5px}
+.act{padding:72px 0}
+.act-hero{padding:0}
+.hero-wrap{padding-top:18px}
+.topbar{padding-bottom:24px}
+.dev-gens{margin-left:88px}
+.genc{display:none}
+.lname{flex:0 0 82px;font-size:12.5px}
+.pdots{right:7px;gap:11px}
+.pdot{width:6px;height:6px;border-width:1px}
+html.js .ev-stage{flex-direction:column;align-items:stretch;gap:14px;padding:76px 18px 30px}
+.ev-gens{flex-direction:row;width:100%;gap:2px}
+.evgen{flex:1;border-left:0;border-top:2px solid var(--line);padding:6px 2px;flex-direction:column;align-items:center;gap:1px}
+.evgen b{font-size:12.5px}
+.evgen span{font-size:9px}
+.evgen.on{border-top-color:var(--moon)}
+html.js .ev-panels{height:auto;flex:1;min-height:0}
+.genpanel h3{font-size:21px}
+.tag{font-size:12.5px}
+.mx-head{display:none}
+.mx-mob{display:block}
+.mx-row{grid-template-columns:1fr;margin-bottom:14px;gap:4px}
+.mx-dim{font-weight:600;color:var(--ink-0)}
+.mx-cells{display:flex;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.cell{flex:0 0 48px;min-height:48px}
+.drawer{top:auto;bottom:0;width:100%;height:85dvh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(103%)}
+.drawer.open{transform:none}
+.sp-lab{display:none}
+.sp-track{margin:0 14px}
+.scenecard dl>div{grid-template-columns:1fr;gap:3px}
+.branches{grid-template-columns:1fr}
+.branch{min-height:0;padding:20px}
+.duo .tr{width:100%;text-align:right}
+.bc-tools{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="mxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--red-dim)" stroke-width="1"/></pattern></defs></svg>
+<nav class="pdots" aria-label="章节进度">
+<a class="pdot on" href="#act1" aria-label="第一幕：首屏"></a>
+<a class="pdot" href="#act2" aria-label="第二幕：演进轨迹"></a>
+<a class="pdot" href="#act3" aria-label="第三幕：证据矩阵"></a>
+<a class="pdot" href="#act4" aria-label="第四幕：Benchmark 对比"></a>
+<a class="pdot" href="#act5" aria-label="第五幕：自主性刻度"></a>
+<a class="pdot" href="#act6" aria-label="第六幕：结论分岔"></a>
+</nav>
+
+<!-- ================= 第一幕 ================= -->
+<section id="act1" class="act act-hero">
+<div class="wrap hero-wrap">
+<div class="topbar"><span class="brand">KIMI K3 能力证据地图</span><a class="toplink" href="evidence.html">附录：完整证据库</a></div>
+<p class="kicker">第一幕 · ACT 01</p>
+<div class="hero-grid">
+<div class="hero-copy">
+<h1 class="display">K3 真正变化的，<br>不只是跑分</h1>
+<p class="sub">它正在从一个会回答问题的模型，变成一个可以持续完成复杂任务的系统。</p>
+<p class="status">研究截止 K3 发布后第 1 天，官方证据充足，独立验证仍有限。</p>
+<p class="scrolldown" aria-hidden="true">向下滚动，看能力如何逐代汇流 ↓</p>
+</div>
+<div class="dev" id="dev">
+<div class="dev-gens">
+<span style="left:4%">K2</span><span style="left:27%">K2.5</span><span style="left:50%">K2.6</span><span style="left:73%">K2.7<span class="genc"> Code</span></span>
+<button class="k3col" id="k3col" style="left:96%" aria-label="K3：点按点亮全部六层能力">K3</button>
+</div>
+<button class="layer" aria-pressed="false" data-name="长文本" data-birth="早期 Kimi / K2" data-note="长文本处理是 Kimi 的立身之本：K2（2025-07）为 128K 上下文，K2-0905 起 256K，K3 才扩到 100 万 token。">
+<span class="lname">长文本</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:4%"></i><i class="ldot" style="left:4%"></i><i class="lbirth" style="left:4%">K2</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="多模态" data-birth="K2.5" data-note="K2.5（2026-01）是系列首个原生多模态模型（图像输入、视觉编程），多模态不是 K3 首创。">
+<span class="lname">多模态</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:27%"></i><i class="ldot" style="left:27%"></i><i class="lbirth" style="left:27%">K2.5</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="工具调用" data-birth="K2（定位确立）/ K2.5–K2.6（Agent Swarm）" data-note="agentic/工具调用定位在 K2（2025-07）即确立；Agent Swarm 首发于 K2.5（100 子代理/1,500 次调用），K2.6 扩至约 300 子代理。">
+<span class="lname">工具调用</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:4%"></i><i class="ldot" style="left:4%"></i><i class="lbirth" style="left:4%">K2</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="长程执行" data-birth="K2.6（代码专项化=K2.7 Code）" data-note="K2.6（2026-04）已有 12–13 小时连续执行、4,000+ 工具调用与 5 天自主运维案例；K2.7 Code（2026-06）完成代码专项化。">
+<span class="lname">长程执行</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:50%"></i><i class="ldot" style="left:50%"></i><i class="lbirth" style="left:50%">K2.6</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="视觉反馈闭环" data-birth="K3" data-note="「代码↔截图迭代」的 vision in the loop 工作流到 K3 才完整成产品叙事；目前仅官方演示与个别 hands-on 提及，无第三方完整复现。">
+<span class="lname">视觉反馈闭环</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:96%"></i><i class="ldot" style="left:96%"></i><i class="lbirth" style="left:96%">K3</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="知识工作交付" data-birth="K3" data-note="交互式行研网站、咨询级报告、科学可视化等知识工作交付物（Kimi Work Widgets/Dashboard）为 K3 代产品化；官方内部评测图无方法披露。">
+<span class="lname">知识工作交付</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:96%"></i><i class="ldot" style="left:96%"></i><i class="lbirth" style="left:96%">K3</i><i class="lend"></i></span>
+</button>
+<p class="dev-note" id="devNote" aria-live="polite">六层能力自左向右逐代点亮；悬停或点按任意一层，查看它最早出现在哪一代。</p>
+<p class="dev-converge" id="devConv" data-x hidden>K3 的新，在于六层第一次同时到位。</p>
+<details class="dev-details" data-x><summary>六层能力首次出现的代际（静态注）</summary>
+<ul>
+<li><b>长文本</b>｜最早：早期 Kimi / K2——长文本处理是 Kimi 的立身之本：K2（2025-07）为 128K 上下文，K2-0905 起 256K，K3 才扩到 100 万 token。</li>
+<li><b>多模态</b>｜最早：K2.5——K2.5（2026-01）是系列首个原生多模态模型（图像输入、视觉编程），多模态不是 K3 首创。</li>
+<li><b>工具调用</b>｜最早：K2（定位确立）/ K2.5–K2.6（Agent Swarm）——agentic/工具调用定位在 K2（2025-07）即确立；Agent Swarm 首发于 K2.5，K2.6 扩至约 300 子代理。</li>
+<li><b>长程执行</b>｜最早：K2.6（代码专项化=K2.7 Code）——K2.6（2026-04）已有 12–13 小时连续执行、4,000+ 工具调用与 5 天自主运维案例；K2.7 Code（2026-06）完成代码专项化。</li>
+<li><b>视觉反馈闭环</b>｜最早：K3——「代码↔截图迭代」工作流到 K3 才完整成产品叙事；目前仅官方演示与个别 hands-on 提及，无第三方完整复现。</li>
+<li><b>知识工作交付</b>｜最早：K3——交互式行研网站、咨询级报告、科学可视化等交付物（Kimi Work Widgets/Dashboard）为 K3 代产品化；官方内部评测图无方法披露。</li>
+</ul>
+</details>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 第二幕 ================= -->
+<section id="act2" class="act">
+<div class="wrap">
+<p class="kicker">第二幕 · ACT 02</p>
+<h2 class="act-title">五代积累，汇成一个闭环</h2>
+<p class="lead">滚动经过五代模型：每一代真正新增了什么、继承了什么、强化了什么——以及哪些能力常被误记成 K3 首创。</p>
+</div>
+<div class="ev-track" id="evTrack">
+<div class="ev-stage">
+<div class="ev-gens" id="evGens" role="group" aria-label="五代模型，点按跳转">
+<button class="evgen on" data-gen="0"><b>K2</b><span>2025-07</span></button>
+<button class="evgen" data-gen="1"><b>K2.5</b><span>2026-01</span></button>
+<button class="evgen" data-gen="2"><b>K2.6</b><span>2026-04</span></button>
+<button class="evgen" data-gen="3"><b>K2.7 Code</b><span>2026-06</span></button>
+<button class="evgen" data-gen="4"><b>K3</b><span>2026-07</span></button>
+</div>
+<div class="ev-panels" id="evPanels">
+<article class="genpanel" data-gen="0" aria-label="K2 能力清单">
+<h3>K2 <span class="gdate">2025-07</span></h3>
+<p class="tag t-new"><span class="tlab">新增</span><span>1T/32B MoE 开放权重（Modified MIT）</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>agentic/工具调用定位确立</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>128K 上下文</span></p>
+<p class="tag t-nf"><span class="tlab">非 K3 首创</span><span>agentic/工具调用定位 <i>实际始于 K2（2025-07）</i></span></p>
+</article>
+<article class="genpanel" data-gen="1" data-x aria-label="K2.5 能力清单">
+<h3>K2.5 <span class="gdate">2026-01</span></h3>
+<p class="tag t-new"><span class="tlab">新增</span><span>首个原生多模态（图像输入、视觉编程）</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>Agent Swarm 首发（最多 100 子代理 / 1,500 次工具调用 / 提速 4.5×）</span></p>
+<p class="tag t-inh"><span class="tlab">继承</span><span>agentic/工具调用定位（自 K2）</span></p>
+<p class="tag t-inh"><span class="tlab">继承</span><span>256K 上下文（自 K2-0905）</span></p>
+<p class="tag t-str"><span class="tlab">强化</span><span>长上下文官方评测惯例（LongBench v2 61.0、AA-LCR 70.0）</span></p>
+<p class="tag t-nf"><span class="tlab">非 K3 首创</span><span>原生视觉/多模态输入 <i>实际始于 K2.5（2026-01）</i></span></p>
+<p class="tag t-nf"><span class="tlab">非 K3 首创</span><span>Agent Swarm <i>实际始于 K2.5（2026-01）</i></span></p>
+</article>
+<article class="genpanel" data-gen="2" data-x aria-label="K2.6 能力清单">
+<h3>K2.6 <span class="gdate">2026-04</span></h3>
+<p class="tag t-new"><span class="tlab">新增</span><span>长程代码执行显著加强（12–13 小时连续任务、4,000+ 工具调用）</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>多天自主运维（5 天 RL infra agent 案例）</span></p>
+<p class="tag t-inh"><span class="tlab">继承</span><span>原生多模态（自 K2.5）</span></p>
+<p class="tag t-inh"><span class="tlab">继承</span><span>Agent Swarm（扩至约 300 子代理）</span></p>
+<p class="tag t-str"><span class="tlab">强化</span><span>Agent Swarm 规模（100→约 300 子代理）</span></p>
+<p class="tag t-str"><span class="tlab">强化</span><span>K2 系首次达到 HLE 带工具 54.0</span></p>
+<p class="tag t-nf"><span class="tlab">非 K3 首创</span><span>长程编程/多小时连续执行 <i>实际始于 K2.6（2026-04）</i></span></p>
+</article>
+<article class="genpanel" data-gen="3" data-x aria-label="K2.7 Code 能力清单">
+<h3>K2.7 Code <span class="gdate">2026-06</span></h3>
+<p class="tag t-new"><span class="tlab">新增</span><span>K2 系首个代码专项模型</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>仅思考模式（thinking-only）</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>思考 token 消耗较 K2.6 平均减少约 30%</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>低价 coding SKU（$0.95/$4.00）</span></p>
+<p class="tag t-inh"><span class="tlab">继承</span><span>多模态输入（1T/32B + MoonViT 保留）</span></p>
+<p class="tag t-str"><span class="tlab">强化</span><span>Kimi Code Bench v2 62.0 vs K2.6 50.9（+21.8%）</span></p>
+<p class="tag t-nf"><span class="tlab">非 K3 首创</span><span>代码专项化 <i>实际始于 K2.7 Code（2026-06）</i></span></p>
+</article>
+<article class="genpanel" data-gen="4" data-x aria-label="K3 能力清单">
+<h3>K3 <span class="gdate">2026-07</span></h3>
+<p class="tag t-new"><span class="tlab">新增</span><span>2.8T 规模与 KDA + AttnRes + Stable LatentMoE 新架构（896 专家激活 16）</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>100 万 token 上下文（K2 系的 4 倍）</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>默认且仅 max 思考档</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>视觉闭环（vision in the loop）与知识工作产品化（Kimi Work）</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>K3 Max / K3 Swarm Max 产品变体</span></p>
+<p class="tag t-new"><span class="tlab">新增</span><span>开放 3T 级权重承诺（2026-07-27 前）</span></p>
+<p class="tag t-inh"><span class="tlab">继承</span><span>原生视觉（自 K2.5）</span></p>
+<p class="tag t-inh"><span class="tlab">继承</span><span>Agent Swarm（自 K2.5/K2.6）</span></p>
+<p class="tag t-inh"><span class="tlab">继承</span><span>长程编程执行（自 K2.6）</span></p>
+<p class="tag t-inh"><span class="tlab">继承</span><span>代码专项化（自 K2.7 Code）</span></p>
+<p class="tag t-str"><span class="tlab">强化</span><span>官方编程分数绝对值大幅上移（DeepSWE 榜 K2.6=24%→K2.7 Code=31%→K3 自称 67.3；伴随整套 benchmark 换血，跨代幅度无法同榜验证）</span></p>
+<p class="tag t-str"><span class="tlab">强化</span><span>BrowseComp 91.2（300K 压缩口径；K2.6 单 agent 83.2）</span></p>
+</article>
+<div class="ev-finale" id="evFinale">
+<svg class="ring" viewBox="0 0 640 360" role="img" aria-label="五代能力汇流成环形闭环：理解、计划、调用工具、执行、查看结果、修改、交付，交付再回流到理解"><defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5" fill="none" style="stroke:var(--moon)" stroke-width="1.2"/></marker></defs><text class="rlab" x="8" y="55" style="--d:0.00s">K2</text><path class="rl" style="--d:0.00s" pathLength="100" d="M 46 52 C 150 52, 235 178, 289 181"/><text class="rlab" x="8" y="119" style="--d:0.05s">K2.5</text><path class="rl" style="--d:0.08s" pathLength="100" d="M 46 116 C 150 116, 235 178, 289 181"/><text class="rlab" x="8" y="183" style="--d:0.10s">K2.6</text><path class="rl" style="--d:0.16s" pathLength="100" d="M 46 180 C 150 180, 235 178, 289 181"/><text class="rlab" x="8" y="247" style="--d:0.15s">K2.7C</text><path class="rl" style="--d:0.24s" pathLength="100" d="M 46 244 C 150 244, 235 178, 289 181"/><text class="rlab" x="8" y="311" style="--d:0.20s">K3</text><path class="rl rl-k3" style="--d:0.32s" pathLength="100" d="M 46 308 C 150 308, 235 178, 289 181"/><path class="ra" style="--d:0.42s" pathLength="100" d="M 416.4 76.3 A 105.0 105.0 0 0 1 470.8 102.5" marker-end="url(#arr)"/><path class="ra" style="--d:0.51s" pathLength="100" d="M 491.3 128.2 A 105.0 105.0 0 0 1 504.8 187.1" marker-end="url(#arr)"/><path class="ra" style="--d:0.60s" pathLength="100" d="M 497.5 219.1 A 105.0 105.0 0 0 1 459.8 266.3" marker-end="url(#arr)"/><path class="ra" style="--d:0.69s" pathLength="100" d="M 430.2 280.6 A 105.0 105.0 0 0 1 369.8 280.6" marker-end="url(#arr)"/><path class="ra" style="--d:0.78s" pathLength="100" d="M 340.2 266.3 A 105.0 105.0 0 0 1 302.5 219.1" marker-end="url(#arr)"/><path class="ra" style="--d:0.87s" pathLength="100" d="M 295.2 187.1 A 105.0 105.0 0 0 1 308.7 128.2" marker-end="url(#arr)"/><path class="ra" style="--d:0.96s" pathLength="100" d="M 329.2 102.5 A 105.0 105.0 0 0 1 383.6 76.3" marker-end="url(#arr)"/><circle class="rn" style="--d:0.50s" cx="400.0" cy="75.0" r="5"/><text class="rt" style="--d:0.55s" x="400.0" y="47.0" text-anchor="middle">理解</text><circle class="rn" style="--d:0.59s" cx="482.1" cy="114.5" r="5"/><text class="rt" style="--d:0.64s" x="500.1" y="106.5" text-anchor="start">计划</text><circle class="rn" style="--d:0.68s" cx="502.4" cy="203.4" r="5"/><text class="rt" style="--d:0.73s" x="522.4" y="207.4" text-anchor="start">调用工具</text><circle class="rn" style="--d:0.77s" cx="445.6" cy="274.6" r="5"/><text class="rt" style="--d:0.82s" x="451.6" y="302.6" text-anchor="middle">执行</text><circle class="rn" style="--d:0.86s" cx="354.4" cy="274.6" r="5"/><text class="rt" style="--d:0.91s" x="348.4" y="302.6" text-anchor="middle">查看结果</text><circle class="rn" style="--d:0.95s" cx="297.6" cy="203.4" r="5"/><text class="rt" style="--d:1.00s" x="277.6" y="207.4" text-anchor="end">修改</text><circle class="rn" style="--d:1.04s" cx="317.9" cy="114.5" r="5"/><text class="rt" style="--d:1.09s" x="299.9" y="106.5" text-anchor="end">交付</text></svg>
+<p class="finale-cap">单点能力前五代都有了；K3 第一次把它们连成完整执行闭环。</p>
+<p class="finale-sub">理解 → 计划 → 调用工具 → 执行 → 查看结果 → 修改 → 交付，交付再回流到理解。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 第三幕 ================= -->
+<section id="act3" class="act">
+<div class="wrap">
+<p class="kicker">第三幕 · ACT 03</p>
+<h2 class="act-title">证据在哪，缺口就在哪</h2>
+<p class="mx-concl">编程和 Agent 的证据最完整；视觉与知识工作已有较强迹象；100 万上下文的质量证据反而最薄弱。</p>
+<p class="mx-mob">六列依次为：官方规格 / 官方 Benchmark / 独立评测 / 独立复现 / 用户案例 / 失败反例（可左右滑动）。</p>
+<div class="mx-legend" aria-hidden="true">
+<span><i class="lg lg-dot"></i>圆点数＝独立证据簇</span>
+<span><i class="lg lg-op"></i>透明度＝覆盖充分度</span>
+<span><i class="lg lg-hatch"></i>红纹＝口径冲突</span>
+<span><i class="lg lg-gap"></i>红色缺口＝存在重要反例</span>
+</div>
+<div class="mx" role="group" aria-label="证据矩阵：六个能力维度乘以六种来源类型，共三十六格，点按任意格查看详情">
+<div class="mx-row mx-head" aria-hidden="true"><div class="mx-dim"></div><div class="mx-cells">
+<span class="mx-col">官方规格</span><span class="mx-col">官方Benchmark</span><span class="mx-col">独立评测</span><span class="mx-col">独立复现</span><span class="mx-col">用户案例</span><span class="mx-col">失败反例</span>
+</div></div>
+<div class="mx-row"><div class="mx-dim">长程编程</div><div class="mx-cells">
+<button class="cell" style="opacity:0.2" data-c="0" aria-label="长程编程，官方规格：0 个独立证据簇，覆盖不足。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"></svg></button>
+<button class="cell" style="opacity:0.65" data-c="1" aria-label="长程编程，官方Benchmark：1 个独立证据簇，覆盖中等。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:1.0" data-c="2" aria-label="长程编程，独立评测：4 个独立证据簇，覆盖充分，存在口径冲突。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="28" cy="18" r="3"/><circle cx="38" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/></svg></button>
+<button class="cell" style="opacity:0.4" data-c="3" aria-label="长程编程，独立复现：1 个独立证据簇，覆盖薄弱。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.2" data-c="4" aria-label="长程编程，用户案例：0 个独立证据簇，覆盖不足。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"></svg></button>
+<button class="cell" style="opacity:1.0" data-c="5" aria-label="长程编程，失败反例：9 个独立证据簇，覆盖充分，存在口径冲突，含重要反例。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="28" cy="18" r="3"/><circle cx="38" cy="18" r="3"/><circle cx="8" cy="28" r="3"/><circle cx="18" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><text x="30" y="41" class="plus">+2</text><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/><line class="gap" x1="7" y1="41" x2="37" y2="41"/></svg></button>
+</div></div>
+<div class="mx-row"><div class="mx-dim">Agent 工具调用</div><div class="mx-cells">
+<button class="cell" style="opacity:0.2" data-c="6" aria-label="Agent 工具调用，官方规格：0 个独立证据簇，覆盖不足。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"></svg></button>
+<button class="cell" style="opacity:0.65" data-c="7" aria-label="Agent 工具调用，官方Benchmark：1 个独立证据簇，覆盖中等，存在口径冲突。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/></svg></button>
+<button class="cell" style="opacity:0.65" data-c="8" aria-label="Agent 工具调用，独立评测：2 个独立证据簇，覆盖中等。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.4" data-c="9" aria-label="Agent 工具调用，独立复现：1 个独立证据簇，覆盖薄弱。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.2" data-c="10" aria-label="Agent 工具调用，用户案例：0 个独立证据簇，覆盖不足。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"></svg></button>
+<button class="cell" style="opacity:1.0" data-c="11" aria-label="Agent 工具调用，失败反例：4 个独立证据簇，覆盖充分，存在口径冲突，含重要反例。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="28" cy="18" r="3"/><circle cx="38" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/><line class="gap" x1="7" y1="41" x2="37" y2="41"/></svg></button>
+</div></div>
+<div class="mx-row"><div class="mx-dim">视觉理解</div><div class="mx-cells">
+<button class="cell" style="opacity:0.2" data-c="12" aria-label="视觉理解，官方规格：0 个独立证据簇，覆盖不足。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"></svg></button>
+<button class="cell" style="opacity:0.65" data-c="13" aria-label="视觉理解，官方Benchmark：1 个独立证据簇，覆盖中等。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.4" data-c="14" aria-label="视觉理解，独立评测：1 个独立证据簇，覆盖薄弱。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.4" data-c="15" aria-label="视觉理解，独立复现：1 个独立证据簇，覆盖薄弱。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.65" data-c="16" aria-label="视觉理解，用户案例：2 个独立证据簇，覆盖中等。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:1.0" data-c="17" aria-label="视觉理解，失败反例：5 个独立证据簇，覆盖充分，存在口径冲突，含重要反例。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="28" cy="18" r="3"/><circle cx="38" cy="18" r="3"/><circle cx="8" cy="28" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/><line class="gap" x1="7" y1="41" x2="37" y2="41"/></svg></button>
+</div></div>
+<div class="mx-row"><div class="mx-dim">深度研究与知识工作</div><div class="mx-cells">
+<button class="cell" style="opacity:0.2" data-c="18" aria-label="深度研究与知识工作，官方规格：0 个独立证据簇，覆盖不足。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"></svg></button>
+<button class="cell" style="opacity:0.65" data-c="19" aria-label="深度研究与知识工作，官方Benchmark：1 个独立证据簇，覆盖中等，存在口径冲突。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/></svg></button>
+<button class="cell" style="opacity:1.0" data-c="20" aria-label="深度研究与知识工作，独立评测：3 个独立证据簇，覆盖充分。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="28" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.65" data-c="21" aria-label="深度研究与知识工作，独立复现：2 个独立证据簇，覆盖中等。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.4" data-c="22" aria-label="深度研究与知识工作，用户案例：1 个独立证据簇，覆盖薄弱，存在口径冲突。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/></svg></button>
+<button class="cell" style="opacity:1.0" data-c="23" aria-label="深度研究与知识工作，失败反例：3 个独立证据簇，覆盖充分，存在口径冲突，含重要反例。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="28" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/><line class="gap" x1="7" y1="41" x2="37" y2="41"/></svg></button>
+</div></div>
+<div class="mx-row"><div class="mx-dim">长上下文</div><div class="mx-cells">
+<button class="cell" style="opacity:1.0" data-c="24" aria-label="长上下文，官方规格：3 个独立证据簇，覆盖充分。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="28" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.65" data-c="25" aria-label="长上下文，官方Benchmark：2 个独立证据簇，覆盖中等，存在口径冲突。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/></svg></button>
+<button class="cell" style="opacity:0.4" data-c="26" aria-label="长上下文，独立评测：1 个独立证据簇，覆盖薄弱，存在口径冲突。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/></svg></button>
+<button class="cell" style="opacity:0.4" data-c="27" aria-label="长上下文，独立复现：1 个独立证据簇，覆盖薄弱。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.4" data-c="28" aria-label="长上下文，用户案例：1 个独立证据簇，覆盖薄弱。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:0.65" data-c="29" aria-label="长上下文，失败反例：2 个独立证据簇，覆盖中等，存在口径冲突，含重要反例。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/><line class="gap" x1="7" y1="41" x2="37" y2="41"/></svg></button>
+</div></div>
+<div class="mx-row"><div class="mx-dim">推理与指令遵循</div><div class="mx-cells">
+<button class="cell" style="opacity:0.2" data-c="30" aria-label="推理与指令遵循，官方规格：0 个独立证据簇，覆盖不足。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"></svg></button>
+<button class="cell" style="opacity:0.65" data-c="31" aria-label="推理与指令遵循，官方Benchmark：1 个独立证据簇，覆盖中等，存在口径冲突。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/></svg></button>
+<button class="cell" style="opacity:0.65" data-c="32" aria-label="推理与指令遵循，独立评测：2 个独立证据簇，覆盖中等，存在口径冲突。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/></svg></button>
+<button class="cell" style="opacity:0.2" data-c="33" aria-label="推理与指令遵循，独立复现：0 个独立证据簇，覆盖不足。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"></svg></button>
+<button class="cell" style="opacity:1.0" data-c="34" aria-label="推理与指令遵循，用户案例：3 个独立证据簇，覆盖充分。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="28" cy="18" r="3"/></svg></button>
+<button class="cell" style="opacity:1.0" data-c="35" aria-label="推理与指令遵循，失败反例：8 个独立证据簇，覆盖充分，存在口径冲突，含重要反例。按回车查看详情"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="28" cy="18" r="3"/><circle cx="38" cy="18" r="3"/><circle cx="8" cy="28" r="3"/><circle cx="18" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><text x="30" y="41" class="plus">+1</text><path d="M44 0 L44 19 L25 0 Z" fill="url(#mxh)"/><line class="gap" x1="7" y1="41" x2="37" y2="41"/></svg></button>
+</div></div>
+</div>
+<p class="mx-hint">点按任意一格，查看该格的一句判断、两条支持、一条反例与「它不能证明什么」。Esc 关闭。</p>
+<div class="mx-fallback" data-x>
+<details class="mx-fb-row"><summary>长程编程：六列证据明细</summary><p class="dj">官方 8 项编程 benchmark 显示 K3 居第一梯队，独立侧整体低于自报值且 SWE-Marathon 冲突未仲裁——「第一梯队」可信，「官方大表里的具体分差」不可全信。</p>
+<div class="mdf"><b>官方规格（0 簇 / 覆盖不足）</b><p>支持：此类证据暂缺</p><p>反例：Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）； [IND-09]</p><p>不能证明：本维度暂无此类证据</p></div>
+<div class="mdf"><b>官方Benchmark（1 簇 / 覆盖中等）</b><p>支持：Moonshot 官方发布 K3 编程 benchmark 大表：DeepSWE 67.5、ProgramBench 77.8、Terminal-Bench 2.1 88.3、Fr… [CODE-01]；官方完整 benchmark 总表之编程类 8 项：K3 在其中 5 项（Program Bench、SWE Marathon、FrontierSWE、MLS Bench 之外含—… [OFF-02]</p><p>反例：Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）； [IND-09]</p><p>不能证明：不能证明 K3 在统一 harness 下领先</p></div>
+<div class="mdf"><b>独立评测（4 簇 / 覆盖充分）</b><p>支持：独立评测侧写：Artificial Analysis 将 K3 列 Intelligence Index v4.1 第 4 名（57.1，共 189 模型）， [CODE-11]；Kimi K3 首秀即登 Arena Frontend Code Arena 第 1：1679 Elo（±17）、1,757 票（2026-07-17 初步快照）； [IND-10]</p><p>反例：Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）； [IND-09]</p><p>不能证明：AA 各分项的具体测试轨迹本次未能直接读取（页面 JS 渲染），85.0 等值来自镜像转引</p></div>
+<div class="mdf"><b>独立复现（1 簇 / 覆盖薄弱）</b><p>支持：博客主 Terry Lurie 用固定起始提示词（Gemini 生成、全文公开）让 K3 与 Fable 构建 7 阶段 Three.js 埃及金字塔建造物理解说动画。 [USR-19]</p><p>反例：Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）； [IND-09]</p><p>不能证明：不能据此断言 K3 优于或劣于 Fable（条件不对等）</p></div>
+<div class="mdf"><b>用户案例（0 簇 / 覆盖不足）</b><p>支持：此类证据暂缺</p><p>反例：Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）； [IND-09]</p><p>不能证明：本维度暂无此类证据</p></div>
+<div class="mdf"><b>失败反例（9 簇 / 覆盖充分）</b><p>支持：此类证据暂缺</p><p>反例：Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）； [IND-09]</p><p>不能证明：不能证明 K3 真实 DeepSWE 水平</p></div>
+</details>
+<details class="mx-fb-row"><summary>Agent 工具调用：六列证据明细</summary><p class="dj">AutomationBench-AA 独立第一、GDPval-AA 开放权重口径第一相互印证办事能力；但 thinking 历史敏感、过度主动、速度慢三项短板同样确凿。</p>
+<div class="mdf"><b>官方规格（0 簇 / 覆盖不足）</b><p>支持：此类证据暂缺</p><p>反例：K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集）， [AGT-09]</p><p>不能证明：本维度暂无此类证据</p></div>
+<div class="mdf"><b>官方Benchmark（1 簇 / 覆盖中等）</b><p>支持：官方 benchmark 总表之 Agentic/生产力类 12 项：K3 在 BrowseComp（91.2， [OFF-03]；Kimi K3 在 BrowseComp 取得 91.2，官方对比集中排名第一；且该分数采用 300K 触发上下文压缩的策略；1M 窗口不做任何上下文管理时为 90.4 [AGT-01]</p><p>反例：K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集）， [AGT-09]</p><p>不能证明：不能证明真实生产环境中的 Agent 成功率</p></div>
+<div class="mdf"><b>独立评测（2 簇 / 覆盖中等）</b><p>支持：Artificial Analysis 独立实测的 K3 运行特征：Intelligence Index 57（第 4/189，领先 Opus 4.8 的 56 一分）； [AGT-19]；Kimi K3 在 AutomationBench-AA 以 52.7% 列 36 个模型第 1（AA 页面原文：&quot;Kimi K3 scores the highest on Au… [IND-04]</p><p>反例：K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集）， [AGT-09]</p><p>不能证明：AA 页面动态图表中的逐 benchmark 分数（如 tau3-banking 33.4）未能从正文直接核到，相关数字见 AGT-08 转引</p></div>
+<div class="mdf"><b>独立复现（1 簇 / 覆盖薄弱）</b><p>支持：第三方上手实测（非系统评测）：K3 Max 当前仅 max 思考档、每次响应思考时间长；在 Kimi Code 桌面端跑大型任务 4 小时仅耗约 15% 配额； [AGT-18]</p><p>反例：K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集）， [AGT-09]</p><p>不能证明：不能证明稳定性/失败率的统计结论</p></div>
+<div class="mdf"><b>用户案例（0 簇 / 覆盖不足）</b><p>支持：此类证据暂缺</p><p>反例：K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集）， [AGT-09]</p><p>不能证明：本维度暂无此类证据</p></div>
+<div class="mdf"><b>失败反例（4 簇 / 覆盖充分）</b><p>支持：此类证据暂缺</p><p>反例：K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集）， [AGT-09]</p><p>不能证明：不能证明 BenchLM 的 92.2 与官方 90.4 哪个条件更严格</p></div>
+</details>
+<details class="mx-fb-row"><summary>视觉理解：六列证据明细</summary><p class="dj">MMMU-Pro 官方与独立互证一致是亮点，其余多数指标落后 Fable 5 / Sol，视频理解无 benchmark。</p>
+<div class="mdf"><b>官方规格（0 簇 / 覆盖不足）</b><p>支持：此类证据暂缺</p><p>反例：MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3； [VIS-07]</p><p>不能证明：本维度暂无此类证据</p></div>
+<div class="mdf"><b>官方Benchmark（1 簇 / 覆盖中等）</b><p>支持：官方公布 K3 视觉基准全表：MMMU-Pro 81.6 / w/ python 83.4；CharXiv (RQ) 84.8 / w/ python 91.3； [VIS-01]；官方 benchmark 总表之视觉类 12 项：K3 在 OmniDocBench（91.1，最高）、WorldVQA ForceAnswer（51.0， [OFF-05]</p><p>反例：MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3； [VIS-07]</p><p>不能证明：不能证明「K3 视觉全面领先」——12 个视觉指标中 K3 只在 OmniDocBench 明确第一（ZeroBench_main 为并列）</p></div>
+<div class="mdf"><b>独立评测（1 簇 / 覆盖薄弱）</b><p>支持：Artificial Analysis 独立测得 Kimi K3 Max 的 MMMU-Pro 为 80.5%，低于 Moonshot 官方公布的 81.6（差 1.1 分）； [VIS-08]</p><p>反例：MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3； [VIS-07]</p><p>不能证明：不能解决 1.1 分差异的确切成因</p></div>
+<div class="mdf"><b>独立复现（1 簇 / 覆盖薄弱）</b><p>支持：Ethan Mollick（沃顿教授）公开其固定 shader 探针测试结果：要求 K3 生成可在 twigl.app 运行的&quot;暴风雨海面上无尽延展的新哥特式塔楼之城&quot; shade… [MED-07]</p><p>反例：MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3； [VIS-07]</p><p>不能证明：单探针成功不能外推整体前端/图形能力排序</p></div>
+<div class="mdf"><b>用户案例（2 簇 / 覆盖中等）</b><p>支持：媒体报道称「在实际测试中，K3 完成了从零开发一个包含完整光影和交互机制的 3D 小游戏的任务，整个过程包含视觉反馈驱动的多轮迭代」； [VIS-12]；发布前匿名模型「Kivine」在 Arena 刷屏（社区依 K2.5「Kiwido」/K2.6「Kiwire」代号规律认定为 Moonshot K3）：一句话生成可玩的网页版 Mi… [VIS-11]</p><p>反例：MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3； [VIS-07]</p><p>不能证明：不构成独立复现</p></div>
+<div class="mdf"><b>失败反例（5 簇 / 覆盖充分）</b><p>支持：此类证据暂缺</p><p>反例：MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3； [VIS-07]</p><p>不能证明：不能作为跨厂商公平对比依据（基准未开源验证、无第三方复现）</p></div>
+</details>
+<details class="mx-fb-row"><summary>深度研究与知识工作：六列证据明细</summary><p class="dj">BrowseComp 第一有压缩口径水分，Briefcase 第 2 较扎实，深度研究能力介于两者之间。</p>
+<div class="mdf"><b>官方规格（0 簇 / 覆盖不足）</b><p>支持：此类证据暂缺</p><p>反例：第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;）， [RES-07]</p><p>不能证明：本维度暂无此类证据</p></div>
+<div class="mdf"><b>官方Benchmark（1 簇 / 覆盖中等）</b><p>支持：Kimi K3 在 GDPval-AA v2（真实职业知识工作任务，Elo 制）得分 1668.0，超过 Claude Opus 4.8（1600）与 GPT 5.5（1494）， [RES-02]；Kimi K3 在 AA-Briefcase（Artificial Analysis 自建的私有长程 agentic 知识工作评测，Elo 制， [RES-04]</p><p>反例：第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;）， [RES-07]</p><p>不能证明：不能证明 K3 优于 Fable 5 / GPT 5.6 Sol</p></div>
+<div class="mdf"><b>独立评测（3 簇 / 覆盖充分）</b><p>支持：GDPval-AA v2 榜单上 Kimi K3 以 1668 Elo 列全表第 4（162 个条目），仅次于 Fable 5 与 GPT-5.6 Sol 的两个档位 [IND-03]；Kimi K3 在 Vals Index 得 74.70% ±0.96，总榜第 2 / 38 个模型——落后 Fable 5、领先 GPT-5.6 Sol 的说法成立， [IND-08]</p><p>反例：第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;）， [RES-07]</p><p>不能证明：K3 超过 Sol 最高档位</p></div>
+<div class="mdf"><b>独立复现（2 簇 / 覆盖中等）</b><p>支持：媒体编辑亲自用四个固定工作负载实测 K3（Kimi App、Playground、API）：①Agentic 网络研究——重建 4 个 AI 模型 2026 年价格史并附一手来源引… [MED-06]；开发者一手实测（K2 时代 Kimi Researcher 内测）：Kimi 深度研究在检索准确性上避免了 ChatGPT/Gemini 把&quot;YU7&quot;误纠正为&quot;SU7&quot;的主体性错误… [RES-18]</p><p>反例：第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;）， [RES-07]</p><p>不能证明：四任务不能代表统计显著的能力排序</p></div>
+<div class="mdf"><b>用户案例（1 簇 / 覆盖薄弱）</b><p>支持：officechai 转述 Artificial Analysis 独立评测：K3 的 AA Intelligence Index = 57， [RES-05]</p><p>反例：第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;）， [RES-07]</p><p>不能证明：第 3 与第 4 的口径分歧无法在当前快照下仲裁</p></div>
+<div class="mdf"><b>失败反例（3 簇 / 覆盖充分）</b><p>支持：此类证据暂缺</p><p>反例：第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;）， [RES-07]</p><p>不能证明：第三方未独立验证该分数</p></div>
+</details>
+<details class="mx-fb-row"><summary>长上下文：六列证据明细</summary><p class="dj">规格与定价三方互证，但检索质量零实测，所有效率数字来自 48B 研究模型外推。</p>
+<div class="mdf"><b>官方规格（3 簇 / 覆盖充分）</b><p>支持：官方定价页确认 kimi-k3 上下文窗口为 1,048,576 tokens（即 2^20）， [CTX-02]；官方 X 公告宣称 &quot;Kimi Delta Attention enables up to 6.3x faster decoding in million-token contex… [CTX-04]</p><p>反例：BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得； [CTX-08]</p><p>不能证明：不能证明任何第三方渠道（如 OpenRouter 标注 1.05M）与此一致</p></div>
+<div class="mdf"><b>官方Benchmark（2 簇 / 覆盖中等）</b><p>支持：Kimi Linear 论文（KDA 的技术出处）称：混合线性注意力架构在 1M 上下文下解码吞吐量最高达全注意力（MLA）的 6 倍，KV cache 用量最多降低 75% [CTX-05]；Kimi Linear 论文图 1 与正文：1M tokens 时 TPOT 6.3× 优于 MLA（1.84 ms vs 11.48 ms）； [CTX-06]</p><p>反例：BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得； [CTX-08]</p><p>不能证明：不能证明 2.8T 的 K3 在 1M 下获得相同倍数</p></div>
+<div class="mdf"><b>独立评测（1 簇 / 覆盖薄弱）</b><p>支持：独立评测机构 Artificial Analysis 的 AA-LCR（长上下文推理）排行榜显示 Kimi K3 得分 74.7%，为&quot;已公布结果模型中最高&quot;； [CTX-11]；Artificial Analysis K3 模型页独立确认：上下文窗口 1M tokens；Intelligence Index 57（#4/189）； [CTX-12]</p><p>反例：BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得； [CTX-08]</p><p>不能证明：不能证明 K3 在 &gt;100K–1M 区间的表现</p></div>
+<div class="mdf"><b>独立复现（1 簇 / 覆盖薄弱）</b><p>支持：第三方实测者向 K3 装入约 650,000 tokens 的真实仓库代码与文档并要求带文件级引用的依赖升级方案：K3 对前、中、后段内容检索准确， [CTX-13]</p><p>反例：BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得； [CTX-08]</p><p>不能证明：不能证明 650K–1M 区间表现</p></div>
+<div class="mdf"><b>用户案例（1 簇 / 覆盖薄弱）</b><p>支持：X 平台用户报告：①K3 用约 600K tokens、3 次提示生成 CS:GO×Portal 克隆游戏，按 API 计价成本 $3.24； [CTX-16]</p><p>反例：BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得； [CTX-08]</p><p>不能证明：不能证明任何关于 1M 质量、成本优势的结论</p></div>
+<div class="mdf"><b>失败反例（2 簇 / 覆盖中等）</b><p>支持：此类证据暂缺</p><p>反例：BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得； [CTX-08]</p><p>不能证明：不能证明 K3 长上下文能力差</p></div>
+</details>
+<details class="mx-fb-row"><summary>推理与指令遵循：六列证据明细</summary><p class="dj">GPQA 互证一致、HLE 官方自认落后、幻觉率疑恶化——强在知识工作，弱在前沿推理与事实可靠性。</p>
+<div class="mdf"><b>官方规格（0 簇 / 覆盖不足）</b><p>支持：此类证据暂缺</p><p>反例：同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差 [IND-11]</p><p>不能证明：本维度暂无此类证据</p></div>
+<div class="mdf"><b>官方Benchmark（1 簇 / 覆盖中等）</b><p>支持：Kimi K3 在 GPQA-Diamond 上取得 93.5，领先 Claude Fable 5（92.6）、Claude Opus 4.8（91.0）、GLM-5.2（91.2… [REA-01]；K2.6 官方博客中的「K3 vs K2.6」预览对比表声称：K3 在 HLE 58.7、GPQA Diamond 91.2、AIME 2026 96.7、SWE-Bench Pr… [REA-04]</p><p>反例：同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差 [IND-11]</p><p>不能证明：不能证明独立复现下仍为此值</p></div>
+<div class="mdf"><b>独立评测（2 簇 / 覆盖中等）</b><p>支持：Kimi K3 在 Artificial Analysis Intelligence Index v4.1 得 57 分，AA 总榜 148 个上榜模型中列第 4； [IND-01]；Artificial Analysis 独立评测 Kimi K3：Intelligence Index 57，排名第 4/189； [REA-09]</p><p>反例：同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差 [IND-11]</p><p>不能证明：「K3 全球第三」</p></div>
+<div class="mdf"><b>独立复现（0 簇 / 覆盖不足）</b><p>支持：此类证据暂缺</p><p>反例：同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差 [IND-11]</p><p>不能证明：本维度暂无此类证据</p></div>
+<div class="mdf"><b>用户案例（3 簇 / 覆盖充分）</b><p>支持：BenchLM 汇总 AA 公布的更细数字：K3 Intelligence Index 57.11、Coding Index 76.24、Agentic Index 50.07； [REA-10]；DataLearner 将官方 35 条 K3 评测全部结构化录入并给出站内排名：GPQA Diamond 93.50（8/182）、HLE 43.50（44/168）、HLE 带… [REA-14]</p><p>反例：同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差 [IND-11]</p><p>不能证明：BenchLM 为二手转述，精确到小数点的数字以 AA 原页为准</p></div>
+<div class="mdf"><b>失败反例（8 簇 / 覆盖充分）</b><p>支持：此类证据暂缺</p><p>反例：同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差 [IND-11]</p><p>不能证明：不能证明非官方条件下的推理排名</p></div>
+</details>
+</div>
+</div>
+</section>
+
+<!-- ================= 第四幕 ================= -->
+<section id="act4" class="act">
+<div class="wrap">
+<p class="kicker">第四幕 · ACT 04</p>
+<h2 class="act-title">只看 6 个，看清口径</h2>
+<p class="lead">52 项评测里只保留 6 项：每一项都标注口径、Harness 与思考档；点图量程固定，不按最大值归一，多数相邻差距其实只是「接近」。</p>
+<div class="bc-tools">
+<div class="btabs" role="tablist" aria-label="六个代表性 Benchmark">
+<button class="btab on" role="tab" aria-selected="true" data-b="0">Terminal-Bench 2.1</button>
+<button class="btab" role="tab" aria-selected="false" data-b="1">AutomationBench</button>
+<button class="btab" role="tab" aria-selected="false" data-b="2">BrowseComp</button>
+<button class="btab" role="tab" aria-selected="false" data-b="3">GDPval-AA</button>
+<button class="btab" role="tab" aria-selected="false" data-b="4">MMMU-Pro</button>
+<button class="btab" role="tab" aria-selected="false" data-b="5">HLE-Full</button>
+</div>
+<button class="sw" id="cmpTgl" role="switch" aria-checked="false"><span class="sw-track" aria-hidden="true"><span class="sw-dot"></span></span><span class="sw-lab">只看可比结果</span></button>
+</div>
+<p class="bc-legend"><span class="lm">●</span> K3 主值　<span class="lb">●</span> K3 其他口径　<span class="ls">○</span> 前代模型　<span class="lb">○</span> 对手模型；｜差值｜&lt;2 个百分点标「接近」。</p>
+<div class="bstage">
+<article class="bchart on" data-cmp="0" role="tabpanel" aria-label="Terminal-Bench 2.1（三口径）">
+<div class="bc-head"><h3>Terminal-Bench 2.1（三口径）</h3><span class="chip ch-off">官方自测</span><span class="chip">单位：分</span><span class="chip">思考档：max</span></div>
+<div class="bc-viz"><svg class="bplot" viewBox="0 0 640 188" role="img" aria-label="Terminal-Bench 2.1（三口径） 固定量程点图，量程 0 到 100"><text class="tick" x="46" y="12" text-anchor="middle">0</text><line class="tickl" x1="46" y1="17" x2="46" y2="20"/><text class="tick" x="322" y="12" text-anchor="middle">50</text><line class="tickl" x1="322" y1="17" x2="322" y2="20"/><text class="tick" x="598" y="12" text-anchor="middle">100</text><line class="tickl" x1="598" y1="17" x2="598" y2="20"/><line class="trk" x1="46.0" y1="104.0" x2="598.0" y2="104.0"/><g class="closecap"><rect x="490.1" y="64" width="48" height="17" rx="8.5"/><text x="514.1" y="76" text-anchor="middle">接近</text></g><line class="ll" x1="533.4" y1="95.0" x2="533.4" y2="35"/><text class="plab plab-k3" x="533.4" y="30" text-anchor="middle">K3 88.3</text><circle class="p-k3" cx="533.4" cy="104.0" r="6.5"/><line class="ll" x1="492.6" y1="113.0" x2="492.6" y2="141"/><text class="plab " x="492.6" y="148" text-anchor="middle">K3·Vals 80.9</text><circle class="p-alt" cx="492.6" cy="104.0" r="5"/><line class="ll" x1="515.2" y1="113.0" x2="580.6" y2="141"/><text class="plab " x="580.6" y="148" text-anchor="middle">K3·AA 独立 85</text><circle class="p-alt" cx="515.2" cy="104.0" r="5"/><line class="ll" x1="513.0" y1="113.0" x2="513.0" y2="165"/><text class="plab " x="513.0" y="172" text-anchor="middle">Fable 5 84.6</text><circle class="p-rv" cx="513.0" cy="104.0" r="5"/><line class="ll" x1="540.0" y1="113.0" x2="601.0" y2="165"/><text class="plab " x="601.0" y="172" text-anchor="middle">Sol 89.5</text><circle class="p-rv" cx="540.0" cy="104.0" r="5"/></svg><p class="cmp-notice" data-x>这些结果因 Harness、思考档位或上下文管理不同而不适合直接比较。</p></div>
+<p class="bc-null">未绘制：K2.6 仅有 Terminal-Bench 2.0=66.7（版本不同，不可比）；K2.7 Code 无该榜数据</p>
+<ul class="bc-meta">
+<li>K3 主值：官方自报（KimiCode）</li><li>K3 其他口径：AA 独立（Terminus 2 + e2b，pass@1 avg@3） = 85</li><li>K3 其他口径：Vals 托管（Terminus 2 + daytona） = 80.9</li>
+<li>GPT-5.6 Sol：AA 口径 Sol (xhigh)；官方表引用 88.8（Codex）；Vals 口径 85.77</li>
+<li>Claude Fable 5：官方表引 AA（Terminus 2）；Vals 口径 80.52</li>
+<li>来源：Kimi 官方博客大表；Artificial Analysis；Vals AI（后两者经 BenchLM 镜像转引）</li>
+<li>Harness：KimiCode（官方）/ Terminus 2 + e2b（AA）/ Terminus 2 + daytona（Vals）</li>
+</ul>
+<p class="bc-cmp bad">不可直接比较：三口径 harness 与沙箱不同（KimiCode vs Terminus 2 两种托管），官方自报与独立值差 3.3–7.4 分，三者不可混用</p>
+<p class="bc-gap"><span class="gapchip g-落后">落后 4.5 分</span>AA 口径落后领先者 GPT-5.6 Sol (xhigh) 89.5 共 4.5 分</p>
+</article>
+<article class="bchart" data-cmp="0" data-x role="tabpanel" aria-label="AutomationBench（官方 30.8 vs AA 52.7 双口径）">
+<div class="bc-head"><h3>AutomationBench（官方 30.8 vs AA 52.7 双口径）</h3><span class="chip ch-off">官方自测</span><span class="chip">单位：分</span><span class="chip">思考档：max</span></div>
+<div class="bc-viz"><svg class="bplot" viewBox="0 0 640 188" role="img" aria-label="AutomationBench（官方 30.8 vs AA 52.7 双口径） 固定量程点图，量程 0 到 100"><text class="tick" x="46" y="12" text-anchor="middle">0</text><line class="tickl" x1="46" y1="17" x2="46" y2="20"/><text class="tick" x="322" y="12" text-anchor="middle">50</text><line class="tickl" x1="322" y1="17" x2="322" y2="20"/><text class="tick" x="598" y="12" text-anchor="middle">100</text><line class="tickl" x1="598" y1="17" x2="598" y2="20"/><line class="trk" x1="46.0" y1="104.0" x2="598.0" y2="104.0"/><g class="closecap"><rect x="184.3" y="64" width="48" height="17" rx="8.5"/><text x="208.3" y="76" text-anchor="middle">接近</text></g><line class="ll" x1="216.0" y1="95.0" x2="216.0" y2="35"/><text class="plab plab-k3" x="216.0" y="30" text-anchor="middle">K3 30.8</text><circle class="p-k3" cx="216.0" cy="104.0" r="6.5"/><line class="ll" x1="206.6" y1="113.0" x2="206.6" y2="141"/><text class="plab " x="206.6" y="148" text-anchor="middle">Fable 5 29.1</text><circle class="p-rv" cx="206.6" cy="104.0" r="5"/><line class="ll" x1="336.9" y1="113.0" x2="336.9" y2="141"/><text class="plab " x="336.9" y="148" text-anchor="middle">K3·AA 独立 52.7</text><circle class="p-alt" cx="336.9" cy="104.0" r="5"/><line class="ll" x1="209.9" y1="113.0" x2="209.9" y2="165"/><text class="plab " x="209.9" y="172" text-anchor="middle">Sol 29.7</text><circle class="p-rv" cx="209.9" cy="104.0" r="5"/></svg><p class="cmp-notice" data-x>这些结果因 Harness、思考档位或上下文管理不同而不适合直接比较。</p></div>
+<p class="bc-null">未绘制：evidence.json / research_notes 无 K2.6/K2.7 Code 该榜数据</p>
+<ul class="bc-meta">
+<li>K3 主值：官方自建 Automation Bench（600 题公开子集）</li><li>K3 其他口径：AutomationBench-AA（657 题，独立） = 52.7</li>
+<li>GPT-5.6 Sol：官方口径；AA 口径 Sol (max) 51.2</li>
+<li>Claude Fable 5：官方口径</li>
+<li>来源：Kimi 官方博客大表；Artificial Analysis（AA 页面原文）</li>
+<li>Harness：官方 GitHub 设置（官方口径）/ AA 自有实现、程序化终态评分违规清零（AA 口径）</li>
+</ul>
+<p class="bc-cmp bad">不可直接比较：任务集与指标口径不同（官方 600 题公开子集 vs AA 657 题），官方自述不可互换</p>
+<p class="bc-gap"><span class="gapchip g-领先">领先 1.3 分</span>AA 口径 K3 列第 1，但领先第二名 Grok 4.5 仅 1.3 分（&lt;2，标「接近」，单次运行噪声可改名次）；差值 &lt;2 个百分点，标「接近」</p>
+</article>
+<article class="bchart" data-cmp="0" data-x role="tabpanel" aria-label="BrowseComp（91.2 压缩 vs 90.4 无压缩）">
+<div class="bc-head"><h3>BrowseComp（91.2 压缩 vs 90.4 无压缩）</h3><span class="chip ch-off">官方自测</span><span class="chip">单位：分</span><span class="chip">思考档：max</span></div>
+<div class="bc-viz"><svg class="bplot" viewBox="0 0 640 188" role="img" aria-label="BrowseComp（91.2 压缩 vs 90.4 无压缩） 固定量程点图，量程 0 到 100"><text class="tick" x="46" y="12" text-anchor="middle">0</text><line class="tickl" x1="46" y1="17" x2="46" y2="20"/><text class="tick" x="322" y="12" text-anchor="middle">50</text><line class="tickl" x1="322" y1="17" x2="322" y2="20"/><text class="tick" x="598" y="12" text-anchor="middle">100</text><line class="tickl" x1="598" y1="17" x2="598" y2="20"/><line class="trk" x1="46.0" y1="104.0" x2="598.0" y2="104.0"/><g class="closecap"><rect x="521.0" y="64" width="48" height="17" rx="8.5"/><text x="545.0" y="76" text-anchor="middle">接近</text></g><line class="ll" x1="549.4" y1="95.0" x2="549.4" y2="35"/><text class="plab plab-k3" x="549.4" y="30" text-anchor="middle">K3 91.2</text><circle class="p-k3" cx="549.4" cy="104.0" r="6.5"/><line class="ll" x1="505.3" y1="113.0" x2="505.3" y2="141"/><text class="plab " x="505.3" y="148" text-anchor="middle">K2.6 83.2</text><circle class="p-k26" cx="505.3" cy="104.0" r="5"/><line class="ll" x1="545.0" y1="113.0" x2="593.3" y2="141"/><text class="plab " x="593.3" y="148" text-anchor="middle">K3·无压缩 90.4</text><circle class="p-alt" cx="545.0" cy="104.0" r="5"/><line class="ll" x1="531.8" y1="113.0" x2="518.0" y2="165"/><text class="plab " x="518.0" y="172" text-anchor="middle">Fable 5 88</text><circle class="p-rv" cx="531.8" cy="104.0" r="5"/><line class="ll" x1="545.0" y1="113.0" x2="606.0" y2="165"/><text class="plab " x="606.0" y="172" text-anchor="middle">Sol 90.4</text><circle class="p-rv" cx="545.0" cy="104.0" r="5"/></svg><p class="cmp-notice" data-x>这些结果因 Harness、思考档位或上下文管理不同而不适合直接比较。</p></div>
+<p class="bc-null">未绘制：K2.6 官方博客：单 agent 83.2（agent swarm 86.3）；K2.7 Code 无该榜数据</p>
+<ul class="bc-meta">
+<li>K3 主值：300K 触发上下文压缩策略</li><li>K3 其他口径：1M 窗口、不做任何上下文管理 = 90.4</li>
+<li>GPT-5.6 Sol：官方引用口径；BenchLM 快照显示 Sol 92.2 更高</li>
+<li>Claude Fable 5：官方引用口径</li>
+<li>来源：Kimi 官方博客大表（footnote 13）及脚注；BenchLM 快照</li>
+<li>Harness：单 agent + Claude 模型卡同款 300K 触发上下文压缩 / 1M 无上下文管理</li>
+</ul>
+<p class="bc-cmp bad">不可直接比较：91.2 使用 300K 压缩策略而对手上下文管理策略未知（且 Quickstart 称「无压缩」，官方两页面口径冲突）；BenchLM 快照 Sol 92.2 与官方引用 90.4 不一致——「K3 第一」只在官方选用的快照下成立</p>
+<p class="bc-gap"><span class="gapchip g-持平">持平 0 分</span>无压缩口径 90.4 与 Sol 官方引用值持平（&lt;2，标「接近」）；压缩口径 91.2 也仅 +0.8；差值 &lt;2 个百分点，标「接近」</p>
+</article>
+<article class="bchart" data-cmp="1" data-x role="tabpanel" aria-label="GDPval-AA v2（Elo）">
+<div class="bc-head"><h3>GDPval-AA v2（Elo）</h3><span class="chip ch-ind">独立评测</span><span class="chip">单位：Elo</span><span class="chip">思考档：max（K3 仅 max 档）</span></div>
+<div class="bc-viz"><svg class="bplot" viewBox="0 0 640 188" role="img" aria-label="GDPval-AA v2（Elo） 固定量程点图，量程 1000 到 1800"><text class="tick" x="46" y="12" text-anchor="middle">1000</text><line class="tickl" x1="46" y1="17" x2="46" y2="20"/><text class="tick" x="322" y="12" text-anchor="middle">1400</text><line class="tickl" x1="322" y1="17" x2="322" y2="20"/><text class="tick" x="598" y="12" text-anchor="middle">1800</text><line class="tickl" x1="598" y1="17" x2="598" y2="20"/><line class="trk" x1="46.0" y1="104.0" x2="598.0" y2="104.0"/><line class="ci" x1="485.5" y1="104.0" x2="528.3" y2="104.0"/><line class="ci" x1="485.5" y1="99.0" x2="485.5" y2="109.0"/><line class="ci" x1="528.3" y1="99.0" x2="528.3" y2="109.0"/><line class="ll" x1="506.9" y1="95.0" x2="506.9" y2="35"/><text class="plab plab-k3" x="506.9" y="30" text-anchor="middle">K3 1668</text><circle class="p-k3" cx="506.9" cy="104.0" r="6.5"/><line class="ll" x1="177.1" y1="113.0" x2="177.1" y2="141"/><text class="plab " x="177.1" y="148" text-anchor="middle">K2.6 1190</text><circle class="p-k26" cx="177.1" cy="104.0" r="5"/><line class="ll" x1="570.4" y1="113.0" x2="570.4" y2="141"/><text class="plab " x="570.4" y="148" text-anchor="middle">Fable 5 1760</text><circle class="p-rv" cx="570.4" cy="104.0" r="5"/><line class="ll" x1="558.7" y1="113.0" x2="558.7" y2="165"/><text class="plab " x="558.7" y="172" text-anchor="middle">Sol 1743</text><circle class="p-rv" cx="558.7" cy="104.0" r="5"/></svg><p class="cmp-notice" data-x>这些结果因 Harness、思考档位或上下文管理不同而不适合直接比较。</p></div>
+<p class="bc-null">未绘制：K2.6 = 1190 Elo（BenchLM 汇总 AA 数据）；K2.7 Code 无该榜数据</p>
+<ul class="bc-meta">
+<li>K3 主值：AA 榜单（官方博客脚注 14 同值转引）</li>
+<li>GPT-5.6 Sol：Sol (max)；Sol (xhigh) 1702</li>
+<li>Claude Fable 5：Fable 5 (max)；Elo 随模型池漂移（officechai 1750 / llm-stats 1815 另两口径）</li>
+<li>来源：Artificial Analysis（GDPval-AA v2 榜单；经 llm-stats 与官方脚注互证）</li>
+<li>Harness：AA Stirrup agentic loop（shell+web，Gemini 3 Pro Preview 盲评，Bradley-Terry Elo）</li>
+</ul>
+<p class="bc-cmp ok">同口径可比：同一 AA 榜单同口径可比；但 Elo 随模型池漂移，K3 CI ±31，与 Sol (xhigh) 差距约 1σ 边缘；AA 私有实现不可逐题复核</p>
+<p class="bc-gap"><span class="gapchip g-落后">落后 92 Elo</span>落后领先者 Fable 5 (max) 1760 共 92 Elo；与 Sol (xhigh) 1702 差 34，约 1σ 边缘</p>
+</article>
+<article class="bchart" data-cmp="0" data-x role="tabpanel" aria-label="MMMU-Pro（官方 81.6 vs AA 80.5）">
+<div class="bc-head"><h3>MMMU-Pro（官方 81.6 vs AA 80.5）</h3><span class="chip ch-off">官方自测</span><span class="chip">单位：分</span><span class="chip">思考档：max</span></div>
+<div class="bc-viz"><svg class="bplot" viewBox="0 0 640 188" role="img" aria-label="MMMU-Pro（官方 81.6 vs AA 80.5） 固定量程点图，量程 0 到 100"><text class="tick" x="46" y="12" text-anchor="middle">0</text><line class="tickl" x1="46" y1="17" x2="46" y2="20"/><text class="tick" x="322" y="12" text-anchor="middle">50</text><line class="tickl" x1="322" y1="17" x2="322" y2="20"/><text class="tick" x="598" y="12" text-anchor="middle">100</text><line class="tickl" x1="598" y1="17" x2="598" y2="20"/><line class="trk" x1="46.0" y1="104.0" x2="598.0" y2="104.0"/><g class="closecap"><rect x="465.3" y="64" width="48" height="17" rx="8.5"/><text x="489.3" y="76" text-anchor="middle">接近</text></g><line class="ll" x1="496.4" y1="95.0" x2="496.4" y2="35"/><text class="plab plab-k3" x="496.4" y="30" text-anchor="middle">K3 81.6</text><circle class="p-k3" cx="496.4" cy="104.0" r="6.5"/><line class="ll" x1="484.3" y1="113.0" x2="484.3" y2="141"/><text class="plab " x="484.3" y="148" text-anchor="middle">K2.6 79.4</text><circle class="p-k26" cx="484.3" cy="104.0" r="5"/><line class="ll" x1="494.2" y1="113.0" x2="572.3" y2="141"/><text class="plab " x="572.3" y="148" text-anchor="middle">Fable 5 81.2</text><circle class="p-rv" cx="494.2" cy="104.0" r="5"/><line class="ll" x1="490.4" y1="113.0" x2="490.4" y2="165"/><text class="plab " x="490.4" y="172" text-anchor="middle">K3·AA 复测 80.5</text><circle class="p-alt" cx="490.4" cy="104.0" r="5"/><line class="ll" x1="504.2" y1="113.0" x2="578.4" y2="165"/><text class="plab " x="578.4" y="172" text-anchor="middle">Sol 83</text><circle class="p-rv" cx="504.2" cy="104.0" r="5"/></svg><p class="cmp-notice" data-x>这些结果因 Harness、思考档位或上下文管理不同而不适合直接比较。</p></div>
+<p class="bc-null">未绘制：K2.6 官方模型卡 MMMU-Pro 79.4（w/ python 80.1）；K2.7 Code 无该榜数据</p>
+<ul class="bc-meta">
+<li>K3 主值：官方自测（官方协议、avg@3）</li><li>K3 其他口径：AA 独立复测 = 80.5</li>
+<li>GPT-5.6 Sol：官方表与 AA 口径同为 83.0</li>
+<li>Claude Fable 5：官方表口径</li>
+<li>来源：Kimi 官方博客大表；Artificial Analysis（经 kingy.ai 与 BenchLM 两处独立转引互证）</li>
+<li>Harness：官方协议（保持输入顺序、图前置），3 次平均（官方）/ AA 自有评测管线（独立）</li>
+</ul>
+<p class="bc-cmp bad">不可直接比较：官方自测管线与 AA 自有管线不同，两口径差 1.1 分仅方向一致、幅度不可互换（同一 AA 口径内的排名可比）</p>
+<p class="bc-gap"><span class="gapchip g-落后">落后 1.4 分</span>官方口径落后 Sol 83.0 共 1.4 分（&lt;2，标「接近」）；AA 口径落后 2.5；差值 &lt;2 个百分点，标「接近」</p>
+</article>
+<article class="bchart" data-cmp="0" data-x role="tabpanel" aria-label="HLE-Full（无工具 43.5 / 带工具 56.0）">
+<div class="bc-head"><h3>HLE-Full（无工具 43.5 / 带工具 56.0）</h3><span class="chip ch-off">官方自测</span><span class="chip">单位：分</span><span class="chip">思考档：max</span></div>
+<div class="bc-viz"><svg class="bplot" viewBox="0 0 640 188" role="img" aria-label="HLE-Full（无工具 43.5 / 带工具 56.0） 固定量程点图，量程 0 到 100"><text class="tick" x="46" y="12" text-anchor="middle">0</text><line class="tickl" x1="46" y1="17" x2="46" y2="20"/><text class="tick" x="322" y="12" text-anchor="middle">50</text><line class="tickl" x1="322" y1="17" x2="322" y2="20"/><text class="tick" x="598" y="12" text-anchor="middle">100</text><line class="tickl" x1="598" y1="17" x2="598" y2="20"/><line class="trk" x1="46.0" y1="104.0" x2="598.0" y2="104.0"/><g class="closecap"><rect x="318.1" y="64" width="48" height="17" rx="8.5"/><text x="342.1" y="76" text-anchor="middle">接近</text></g><line class="ll" x1="286.1" y1="95.0" x2="286.1" y2="35"/><text class="plab plab-k3" x="286.1" y="30" text-anchor="middle">K3 43.5</text><circle class="p-k3" cx="286.1" cy="104.0" r="6.5"/><line class="ll" x1="291.6" y1="113.0" x2="291.6" y2="141"/><text class="plab " x="291.6" y="148" text-anchor="middle">Sol 44.5</text><circle class="p-rv" cx="291.6" cy="104.0" r="5"/><line class="ll" x1="344.1" y1="113.0" x2="379.6" y2="141"/><text class="plab " x="379.6" y="148" text-anchor="middle">K2.6 54</text><circle class="p-k26" cx="344.1" cy="104.0" r="5"/><line class="ll" x1="340.2" y1="113.0" x2="340.2" y2="165"/><text class="plab " x="340.2" y="172" text-anchor="middle">Fable 5 53.3</text><circle class="p-rv" cx="340.2" cy="104.0" r="5"/><line class="ll" x1="355.1" y1="113.0" x2="428.2" y2="165"/><text class="plab " x="428.2" y="172" text-anchor="middle">K3·带工具 56</text><circle class="p-alt" cx="355.1" cy="104.0" r="5"/></svg><p class="cmp-notice" data-x>这些结果因 Harness、思考档位或上下文管理不同而不适合直接比较。</p></div>
+<p class="bc-null">未绘制：K2.6 = 54.0（带工具口径，出自已被回填的 K2.6 博客页，EVO-08 提示口径存疑）；K2.7 Code 无该榜数据</p>
+<ul class="bc-meta">
+<li>K3 主值：官方自测（无工具）</li><li>K3 其他口径：官方自测（带工具） = 56</li>
+<li>GPT-5.6 Sol：无工具；带工具 58.0</li>
+<li>Claude Fable 5：无工具；带工具 63.0</li>
+<li>来源：Kimi 官方博客大表</li>
+<li>Harness：未披露运行次数与方差；带工具版工具集、上下文管理、最大生成长度均未披露</li>
+</ul>
+<p class="bc-cmp bad">不可直接比较：运行次数/方差/工具集均未披露；K2.6 页面回填表另载 K3 HLE=58.7，与发布表 43.5/56.0 两口径都对不上；历史教训：K2 官方 HLE 自报与独立复测曾差 21 分</p>
+<p class="bc-gap"><span class="gapchip g-落后">落后 9.8 分</span>无工具口径落后 Fable 5 共 9.8 分（官方自认的最大短板）；带工具口径落后 7.0</p>
+</article>
+</div>
+</div>
+</section>
+<!-- ================= 第五幕 ================= -->
+<section id="act5" class="act">
+<div class="wrap">
+<p class="kicker">第五幕 · ACT 05</p>
+<div class="duo"><h2 class="act-title tl">它能够持续执行</h2><h2 class="act-title tr">它也更容易自作主张</h2></div>
+<p class="lead">同一个自主性刻度，向左是省力的助手，向右是失控的风险源。拖动或点按刻度，查看六个场景。</p>
+<div class="sp-axislab" aria-hidden="true"><span>被动执行</span><span>高度自主</span></div>
+<div class="sp-track" id="spTrack">
+<i class="sp-line" aria-hidden="true"></i>
+<i class="sp-dot on" style="left:0%" aria-hidden="true"></i><i class="sp-dot" style="left:20%" aria-hidden="true"></i><i class="sp-dot" style="left:40%" aria-hidden="true"></i><i class="sp-dot" style="left:60%" aria-hidden="true"></i><i class="sp-dot" style="left:80%" aria-hidden="true"></i><i class="sp-dot" style="left:100%" aria-hidden="true"></i>
+<span class="sp-lab first" style="left:0%" aria-hidden="true">搜集资料</span>
+<span class="sp-lab" style="left:20%" aria-hidden="true">修改代码</span>
+<span class="sp-lab" style="left:40%" aria-hidden="true">自动调用工具</span>
+<span class="sp-lab" style="left:60%" aria-hidden="true">多小时持续运行</span>
+<span class="sp-lab" style="left:80%" aria-hidden="true">自动改变方案</span>
+<span class="sp-lab last" style="left:100%" aria-hidden="true">未经确认采取行动</span>
+<button class="sp-handle" id="spHandle" role="slider" style="left:0%" aria-label="自主性刻度：用左右方向键或拖动切换六个场景" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="搜集资料" data-n0="搜集资料" data-n1="修改代码" data-n2="自动调用工具" data-n3="多小时持续运行" data-n4="自动改变方案" data-n5="未经确认采取行动"></button>
+</div>
+<div class="sp-scenes" id="spScenes">
+<article class="scenecard on" data-scene="0" aria-live="polite">
+<h3>搜集资料</h3>
+<dl>
+<div><dt>能力收益</dt><dd>BrowseComp 官方 91.2 列表内第一（300K 压缩口径），DeepSearchQA f1 95.0；第三方四负载实测中价格史研究 12 个数据点对 11 个。</dd></div>
+<div class="d-risk"><dt>主要风险</dt><dd>91.2 为压缩口径、与对手无压缩口径不可直接比；实测中出现 1 处把传闻当实锤；BenchLM 快照 Sol 92.2 与官方引用值冲突。</dd></div>
+<div><dt>提示词约束建议</dt><dd>要求附一手来源引用并对每条事实标注置信；关键数字要求双源核对。</dd></div>
+<div><dt>对应证据</dt><dd class="eids"><a class="eid" href="evidence.html#RES-11" aria-label="查看证据 RES-11">[RES-11]</a> <a class="eid" href="evidence.html#CTX-08" aria-label="查看证据 CTX-08">[CTX-08]</a> <a class="eid" href="evidence.html#MED-06" aria-label="查看证据 MED-06">[MED-06]</a> <a class="eid" href="evidence.html#RES-08" aria-label="查看证据 RES-08">[RES-08]</a></dd></div>
+</dl>
+</article>
+<article class="scenecard" data-scene="1" data-x aria-live="polite">
+<h3>修改代码</h3>
+<dl>
+<div><dt>能力收益</dt><dd>独立侧 AA Terminal-Bench 2.1 85.0 / Vals 80.90 支持第一梯队判断；异步竞态 bug 一次定位根因（K2.7 Code 需 3 次提示）。</dd></div>
+<div class="d-risk"><dt>主要风险</dt><dd>harness 敏感（thinking 历史未完整回传会退化）；SWE-Marathon 42.0 自报与官方榜冲突未仲裁；虎嗅真实任务翻车与偏好榜第一并存。</dd></div>
+<div><dt>提示词约束建议</dt><dd>使用官方已验证兼容的 harness（如 Kimi Code）；不要会话中途切换模型；多轮与工具调用完整回传 thinking 内容。</dd></div>
+<div><dt>对应证据</dt><dd class="eids"><a class="eid" href="evidence.html#CODE-04" aria-label="查看证据 CODE-04">[CODE-04]</a> <a class="eid" href="evidence.html#OFF-17" aria-label="查看证据 OFF-17">[OFF-17]</a> <a class="eid" href="evidence.html#MED-02" aria-label="查看证据 MED-02">[MED-02]</a> <a class="eid" href="evidence.html#CODE-07" aria-label="查看证据 CODE-07">[CODE-07]</a> <a class="eid" href="evidence.html#MED-06" aria-label="查看证据 MED-06">[MED-06]</a></dd></div>
+</dl>
+</article>
+<article class="scenecard" data-scene="2" data-x aria-live="polite">
+<h3>自动调用工具</h3>
+<dl>
+<div><dt>能力收益</dt><dd>AutomationBench-AA 52.7% 列 36 个模型第 1（AA 页面原文可核）；官方 Automation Bench 30.8 对比集第一（厂商自测口径）。</dd></div>
+<div class="d-risk"><dt>主要风险</dt><dd>前三名差距仅 1.3–1.5 分，噪声可改名次；Toolathlon-Verified、APEX-Agents 落后 Fable 5 甚至 Opus 4.8；MCPMark/Claw/OSWorld 三项 K3 全部缺席；第三方框架有 tool_calls 协议兼容前科（k2.5）。</dd></div>
+<div><dt>提示词约束建议</dt><dd>在系统提示中显式列出可用工具、调用预算与终止条件；接入第三方 agent 框架前先做协议兼容测试。</dd></div>
+<div><dt>对应证据</dt><dd class="eids"><a class="eid" href="evidence.html#IND-04" aria-label="查看证据 IND-04">[IND-04]</a> <a class="eid" href="evidence.html#AGT-05" aria-label="查看证据 AGT-05">[AGT-05]</a> <a class="eid" href="evidence.html#AGT-03" aria-label="查看证据 AGT-03">[AGT-03]</a> <a class="eid" href="evidence.html#AGT-09" aria-label="查看证据 AGT-09">[AGT-09]</a> <a class="eid" href="evidence.html#AGT-17" aria-label="查看证据 AGT-17">[AGT-17]</a></dd></div>
+</dl>
+</article>
+<article class="scenecard" data-scene="3" data-x aria-live="polite">
+<h3>多小时持续运行</h3>
+<dl>
+<div><dt>能力收益</dt><dd>K2.6 已有 12–13 小时连续执行、4,000+ 工具调用的官方记录；K3 官方演示 24h 内核优化、48h 芯片设计；第三方上手 4 小时重度使用约耗 15% 配额。</dd></div>
+<div class="d-risk"><dt>主要风险</dt><dd>24h/48h 官方案例均无公开轨迹可核；输出速度 62 tok/s（AA 实测）、每次主要交互 10–15 分钟（Terry Lurie 测试）；配额耐用说法样本量不足。</dd></div>
+<div><dt>提示词约束建议</dt><dd>为长任务设定检查点、时间与 token 预算上限；关键节点要求模型自报进度与剩余计划。</dd></div>
+<div><dt>对应证据</dt><dd class="eids"><a class="eid" href="evidence.html#AGT-14" aria-label="查看证据 AGT-14">[AGT-14]</a> <a class="eid" href="evidence.html#OFF-06" aria-label="查看证据 OFF-06">[OFF-06]</a> <a class="eid" href="evidence.html#OFF-08" aria-label="查看证据 OFF-08">[OFF-08]</a> <a class="eid" href="evidence.html#AGT-18" aria-label="查看证据 AGT-18">[AGT-18]</a> <a class="eid" href="evidence.html#USR-19" aria-label="查看证据 USR-19">[USR-19]</a> <a class="eid" href="evidence.html#IND-06" aria-label="查看证据 IND-06">[IND-06]</a></dd></div>
+</dl>
+</article>
+<article class="scenecard" data-scene="4" data-x aria-live="polite">
+<h3>自动改变方案</h3>
+<dl>
+<div><dt>能力收益</dt><dd>官方知识工作案例显示长时程自主推进能力（ASIC 行研网站 120+ 轮递归自我改进、2,800+ 次搜索抓取）。</dd></div>
+<div class="d-risk"><dt>主要风险</dt><dd>官方自认「过度主动」——偏重长时程困难任务的训练使其在小问题或意图模糊时可能替用户做意外决定；该案例为官方精选最佳。</dd></div>
+<div><dt>提示词约束建议</dt><dd>按官方建议在 system prompt 或 AGENTS.md 中显式约束决策边界：哪些改动可自主、哪些必须先问。</dd></div>
+<div><dt>对应证据</dt><dd class="eids"><a class="eid" href="evidence.html#OFF-17" aria-label="查看证据 OFF-17">[OFF-17]</a> <a class="eid" href="evidence.html#AGT-16" aria-label="查看证据 AGT-16">[AGT-16]</a> <a class="eid" href="evidence.html#OFF-10" aria-label="查看证据 OFF-10">[OFF-10]</a> <a class="eid" href="evidence.html#USR-12" aria-label="查看证据 USR-12">[USR-12]</a></dd></div>
+</dl>
+</article>
+<article class="scenecard" data-scene="5" data-x aria-live="polite">
+<h3>未经确认采取行动</h3>
+<dl>
+<div><dt>能力收益</dt><dd>减少人工干预是其名义收益，但证据库中没有支持「可放心不确认」的正面证据。</dd></div>
+<div class="d-risk"><dt>主要风险</dt><dd>官方自认过度主动与 UX 差距；幻觉率疑从 K2.6 的 39% 升至 51%（AA 转引口径待核）；简单提示也会消耗上万推理 token。</dd></div>
+<div><dt>提示词约束建议</dt><dd>对不可逆/对外可见动作（发消息、改生产配置、下单）设置人工确认门；低风险探索类动作可放权但留日志。</dd></div>
+<div><dt>对应证据</dt><dd class="eids"><a class="eid" href="evidence.html#OFF-17" aria-label="查看证据 OFF-17">[OFF-17]</a> <a class="eid" href="evidence.html#REA-08" aria-label="查看证据 REA-08">[REA-08]</a> <a class="eid" href="evidence.html#USR-15" aria-label="查看证据 USR-15">[USR-15]</a> <a class="eid" href="evidence.html#USR-01" aria-label="查看证据 USR-01">[USR-01]</a> <a class="eid" href="evidence.html#IND-06" aria-label="查看证据 IND-06">[IND-06]</a></dd></div>
+</dl>
+</article>
+</div>
+<p class="core">K3 的进步并不只是「更聪明」，而是拥有了更大的行动范围；这同时提高了生产力和失控成本。</p>
+</div>
+</section>
+<!-- ================= 第六幕 ================= -->
+<section id="act6" class="act">
+<div class="wrap">
+<p class="kicker">第六幕 · ACT 06</p>
+<h2 class="act-title center">你真正需要完成的任务是什么？</h2>
+<p class="lead" style="text-align:center;margin:0 auto">按任务分层，而不是按跑分焦虑。</p>
+<div class="branches" role="group" aria-label="三种任务类型，点按切换结论">
+<button class="branch on" aria-pressed="true" data-br="0">日常任务</button>
+<button class="branch" aria-pressed="false" data-br="1">复杂任务</button>
+<button class="branch" aria-pressed="false" data-br="2">极限任务</button>
+</div>
+<div class="bdetail on" data-br="0"><p class="btext">K3 已经足够强，模型差距通常小于使用方式带来的差距。</p><p class="bsup">发布当日即有五个渠道可用；成本约为最强闭源模型的三分之一。</p></div>
+<div class="bdetail" data-br="1" data-x><p class="btext">K3 值得作为主力候选，但应检查稳定性、成本和工具兼容性。</p><p class="bsup">编程、办公知识工作、长文档等走量任务，K3 在独立评测中已处同一梯队。</p></div>
+<div class="bdetail" data-br="2" data-x><p class="btext">最强闭源模型的最后一段优势依然重要，不能仅凭官方跑分替代。</p><p class="bsup">HLE 无工具口径落后 Claude Fable 5 近 10 分，为官方自认的最大短板。</p></div>
+<p class="finale-line">K3 未必是世界上最强的模型，但它让大量中文用户第一次能够低门槛使用接近前沿的完整能力。</p>
+<p class="fine">这是基于可获得性、成本、任务完成率和证据现状得出的综合判断，不是任何单一 Benchmark 能够证明的事实。</p>
+</div>
+</section>
+<footer class="site-footer">
+<div class="wrap">
+<a class="evlink" href="evidence.html">进入完整证据库 →</a>
+<p class="fdate">证据截至 2026-07-17（Kimi K3 发布第 1 天）；本页每一个数字都可以回到证据条目逐条复核。</p>
+<p class="ffine">本页为独立研究整理，与月之暗面无任何隶属或商业关系；来源聚类与置信度评分是机械启发规则（见 methodology.md），不是真值，也不构成购买建议；官方分数均为厂商自测，冲突口径全部保留、未做裁决。</p>
+</div>
+</footer>
+<!-- ================= 抽屉 ================= -->
+<div class="ovl" id="ovl" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="证据格详情" aria-hidden="true">
+<button class="dr-close" id="drClose" aria-label="关闭详情（Esc）">×</button>
+<div class="dr-body" id="drBody"></div>
+</aside>
+<template id="dt-0">
+<h3 class="dr-title">长程编程 × 官方规格</h3>
+<p class="dr-judge">官方 8 项编程 benchmark 显示 K3 居第一梯队，独立侧整体低于自报值且 SWE-Marathon 冲突未仲裁——「第一梯队」可信，「官方大表里的具体分差」不可全信。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）；<a class="eid" href="evidence.html#IND-09" aria-label="查看证据 IND-09">[IND-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">本维度暂无此类证据</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-1">
+<h3 class="dr-title">长程编程 × 官方Benchmark</h3>
+<p class="dr-judge">官方 8 项编程 benchmark 显示 K3 居第一梯队，独立侧整体低于自报值且 SWE-Marathon 冲突未仲裁——「第一梯队」可信，「官方大表里的具体分差」不可全信。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>Moonshot 官方发布 K3 编程 benchmark 大表：DeepSWE 67.5、ProgramBench 77.8、Terminal-Bench 2.1 88.3、FrontierSWE 81.2（支配率）、SW…<a class="eid" href="evidence.html#CODE-01" aria-label="查看证据 CODE-01">[CODE-01]</a></li><li>官方完整 benchmark 总表之编程类 8 项：K3 在其中 5 项（Program Bench、SWE Marathon、FrontierSWE、MLS Bench 之外含——见下）领先或接近领先；<a class="eid" href="evidence.html#OFF-02" aria-label="查看证据 OFF-02">[OFF-02]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）；<a class="eid" href="evidence.html#IND-09" aria-label="查看证据 IND-09">[IND-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明 K3 在统一 harness 下领先</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-2">
+<h3 class="dr-title">长程编程 × 独立评测</h3>
+<p class="dr-judge">官方 8 项编程 benchmark 显示 K3 居第一梯队，独立侧整体低于自报值且 SWE-Marathon 冲突未仲裁——「第一梯队」可信，「官方大表里的具体分差」不可全信。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>独立评测侧写：Artificial Analysis 将 K3 列 Intelligence Index v4.1 第 4 名（57.1，共 189 模型），领先 Opus 4.8（56）1 分；<a class="eid" href="evidence.html#CODE-11" aria-label="查看证据 CODE-11">[CODE-11]</a></li><li>Kimi K3 首秀即登 Arena Frontend Code Arena 第 1：1679 Elo（±17）、1,757 票（2026-07-17 初步快照）；<a class="eid" href="evidence.html#IND-10" aria-label="查看证据 IND-10">[IND-10]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）；<a class="eid" href="evidence.html#IND-09" aria-label="查看证据 IND-09">[IND-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">AA 各分项的具体测试轨迹本次未能直接读取（页面 JS 渲染），85.0 等值来自镜像转引</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-3">
+<h3 class="dr-title">长程编程 × 独立复现</h3>
+<p class="dr-judge">官方 8 项编程 benchmark 显示 K3 居第一梯队，独立侧整体低于自报值且 SWE-Marathon 冲突未仲裁——「第一梯队」可信，「官方大表里的具体分差」不可全信。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>博客主 Terry Lurie 用固定起始提示词（Gemini 生成、全文公开）让 K3 与 Fable 构建 7 阶段 Three.js 埃及金字塔建造物理解说动画。<a class="eid" href="evidence.html#USR-19" aria-label="查看证据 USR-19">[USR-19]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）；<a class="eid" href="evidence.html#IND-09" aria-label="查看证据 IND-09">[IND-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能据此断言 K3 优于或劣于 Fable（条件不对等）</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-4">
+<h3 class="dr-title">长程编程 × 用户案例</h3>
+<p class="dr-judge">官方 8 项编程 benchmark 显示 K3 居第一梯队，独立侧整体低于自报值且 SWE-Marathon 冲突未仲裁——「第一梯队」可信，「官方大表里的具体分差」不可全信。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）；<a class="eid" href="evidence.html#IND-09" aria-label="查看证据 IND-09">[IND-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">本维度暂无此类证据</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-5">
+<h3 class="dr-title">长程编程 × 失败反例</h3>
+<p class="dr-judge">官方 8 项编程 benchmark 显示 K3 居第一梯队，独立侧整体低于自报值且 SWE-Marathon 冲突未仲裁——「第一梯队」可信，「官方大表里的具体分差」不可全信。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">Vals 托管 Terminal-Bench 2.1 上 K3 得 80.90% 列第 2/43（GPT-5.6 Sol 85.77% 第 1）；<a class="eid" href="evidence.html#IND-09" aria-label="查看证据 IND-09">[IND-09]</a></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明 K3 真实 DeepSWE 水平</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-6">
+<h3 class="dr-title">Agent 工具调用 × 官方规格</h3>
+<p class="dr-judge">AutomationBench-AA 独立第一、GDPval-AA 开放权重口径第一相互印证办事能力；但 thinking 历史敏感、过度主动、速度慢三项短板同样确凿。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集），而 MCPMark Verified 官方榜单目前是 gpt-5.5 (xhigh) 92.9%、kimi-k2.7 81.…<a class="eid" href="evidence.html#AGT-09" aria-label="查看证据 AGT-09">[AGT-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">本维度暂无此类证据</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-7">
+<h3 class="dr-title">Agent 工具调用 × 官方Benchmark</h3>
+<p class="dr-judge">AutomationBench-AA 独立第一、GDPval-AA 开放权重口径第一相互印证办事能力；但 thinking 历史敏感、过度主动、速度慢三项短板同样确凿。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>官方 benchmark 总表之 Agentic/生产力类 12 项：K3 在 BrowseComp（91.2，六项对比中最高）、DeepSearchQA（95.0）、Automation Bench（30.8，<a class="eid" href="evidence.html#OFF-03" aria-label="查看证据 OFF-03">[OFF-03]</a></li><li>Kimi K3 在 BrowseComp 取得 91.2，官方对比集中排名第一；且该分数采用 300K 触发上下文压缩的策略；1M 窗口不做任何上下文管理时为 90.4<a class="eid" href="evidence.html#AGT-01" aria-label="查看证据 AGT-01">[AGT-01]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集），而 MCPMark Verified 官方榜单目前是 gpt-5.5 (xhigh) 92.9%、kimi-k2.7 81.…<a class="eid" href="evidence.html#AGT-09" aria-label="查看证据 AGT-09">[AGT-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明真实生产环境中的 Agent 成功率</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-8">
+<h3 class="dr-title">Agent 工具调用 × 独立评测</h3>
+<p class="dr-judge">AutomationBench-AA 独立第一、GDPval-AA 开放权重口径第一相互印证办事能力；但 thinking 历史敏感、过度主动、速度慢三项短板同样确凿。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>Artificial Analysis 独立实测的 K3 运行特征：Intelligence Index 57（第 4/189，领先 Opus 4.8 的 56 一分）；输出速度 62 tok/s（低于均值 70）；<a class="eid" href="evidence.html#AGT-19" aria-label="查看证据 AGT-19">[AGT-19]</a></li><li>Kimi K3 在 AutomationBench-AA 以 52.7% 列 36 个模型第 1（AA 页面原文：&quot;Kimi K3 scores the highest on AutomationBench-AA with…<a class="eid" href="evidence.html#IND-04" aria-label="查看证据 IND-04">[IND-04]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集），而 MCPMark Verified 官方榜单目前是 gpt-5.5 (xhigh) 92.9%、kimi-k2.7 81.…<a class="eid" href="evidence.html#AGT-09" aria-label="查看证据 AGT-09">[AGT-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">AA 页面动态图表中的逐 benchmark 分数（如 tau3-banking 33.4）未能从正文直接核到，相关数字见 AGT-08 转引</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-9">
+<h3 class="dr-title">Agent 工具调用 × 独立复现</h3>
+<p class="dr-judge">AutomationBench-AA 独立第一、GDPval-AA 开放权重口径第一相互印证办事能力；但 thinking 历史敏感、过度主动、速度慢三项短板同样确凿。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>第三方上手实测（非系统评测）：K3 Max 当前仅 max 思考档、每次响应思考时间长；在 Kimi Code 桌面端跑大型任务 4 小时仅耗约 15% 配额；可稳定进入预计超 1 小时的单次长任务；<a class="eid" href="evidence.html#AGT-18" aria-label="查看证据 AGT-18">[AGT-18]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集），而 MCPMark Verified 官方榜单目前是 gpt-5.5 (xhigh) 92.9%、kimi-k2.7 81.…<a class="eid" href="evidence.html#AGT-09" aria-label="查看证据 AGT-09">[AGT-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明稳定性/失败率的统计结论</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-10">
+<h3 class="dr-title">Agent 工具调用 × 用户案例</h3>
+<p class="dr-judge">AutomationBench-AA 独立第一、GDPval-AA 开放权重口径第一相互印证办事能力；但 thinking 历史敏感、过度主动、速度慢三项短板同样确凿。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集），而 MCPMark Verified 官方榜单目前是 gpt-5.5 (xhigh) 92.9%、kimi-k2.7 81.…<a class="eid" href="evidence.html#AGT-09" aria-label="查看证据 AGT-09">[AGT-09]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">本维度暂无此类证据</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-11">
+<h3 class="dr-title">Agent 工具调用 × 失败反例</h3>
+<p class="dr-judge">AutomationBench-AA 独立第一、GDPval-AA 开放权重口径第一相互印证办事能力；但 thinking 历史敏感、过度主动、速度慢三项短板同样确凿。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">K3 没有公布 MCPMark 成绩——K2.6 官方公布过 MCPMark 55.9（旧任务集），而 MCPMark Verified 官方榜单目前是 gpt-5.5 (xhigh) 92.9%、kimi-k2.7 81.…<a class="eid" href="evidence.html#AGT-09" aria-label="查看证据 AGT-09">[AGT-09]</a></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明 BenchLM 的 92.2 与官方 90.4 哪个条件更严格</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-12">
+<h3 class="dr-title">视觉理解 × 官方规格</h3>
+<p class="dr-judge">MMMU-Pro 官方与独立互证一致是亮点，其余多数指标落后 Fable 5 / Sol，视频理解无 benchmark。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3；榜首为 GPT-5.4 (xhigh, w/ Python, 3rd-party eval) 96.1，<a class="eid" href="evidence.html#VIS-07" aria-label="查看证据 VIS-07">[VIS-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">本维度暂无此类证据</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-13">
+<h3 class="dr-title">视觉理解 × 官方Benchmark</h3>
+<p class="dr-judge">MMMU-Pro 官方与独立互证一致是亮点，其余多数指标落后 Fable 5 / Sol，视频理解无 benchmark。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>官方公布 K3 视觉基准全表：MMMU-Pro 81.6 / w/ python 83.4；CharXiv (RQ) 84.8 / w/ python 91.3；<a class="eid" href="evidence.html#VIS-01" aria-label="查看证据 VIS-01">[VIS-01]</a></li><li>官方 benchmark 总表之视觉类 12 项：K3 在 OmniDocBench（91.1，最高）、WorldVQA ForceAnswer（51.0，第二）、PerceptionBench（58.5，第二）表现强；<a class="eid" href="evidence.html#OFF-05" aria-label="查看证据 OFF-05">[OFF-05]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3；榜首为 GPT-5.4 (xhigh, w/ Python, 3rd-party eval) 96.1，<a class="eid" href="evidence.html#VIS-07" aria-label="查看证据 VIS-07">[VIS-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明「K3 视觉全面领先」——12 个视觉指标中 K3 只在 OmniDocBench 明确第一（ZeroBench_main 为并列）</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-14">
+<h3 class="dr-title">视觉理解 × 独立评测</h3>
+<p class="dr-judge">MMMU-Pro 官方与独立互证一致是亮点，其余多数指标落后 Fable 5 / Sol，视频理解无 benchmark。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>Artificial Analysis 独立测得 Kimi K3 Max 的 MMMU-Pro 为 80.5%，低于 Moonshot 官方公布的 81.6（差 1.1 分）；<a class="eid" href="evidence.html#VIS-08" aria-label="查看证据 VIS-08">[VIS-08]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3；榜首为 GPT-5.4 (xhigh, w/ Python, 3rd-party eval) 96.1，<a class="eid" href="evidence.html#VIS-07" aria-label="查看证据 VIS-07">[VIS-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能解决 1.1 分差异的确切成因</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-15">
+<h3 class="dr-title">视觉理解 × 独立复现</h3>
+<p class="dr-judge">MMMU-Pro 官方与独立互证一致是亮点，其余多数指标落后 Fable 5 / Sol，视频理解无 benchmark。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>Ethan Mollick（沃顿教授）公开其固定 shader 探针测试结果：要求 K3 生成可在 twigl.app 运行的&quot;暴风雨海面上无尽延展的新哥特式塔楼之城&quot; shader，K3 生成代码忠实呈现了复杂视觉要求；<a class="eid" href="evidence.html#MED-07" aria-label="查看证据 MED-07">[MED-07]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3；榜首为 GPT-5.4 (xhigh, w/ Python, 3rd-party eval) 96.1，<a class="eid" href="evidence.html#VIS-07" aria-label="查看证据 VIS-07">[VIS-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">单探针成功不能外推整体前端/图形能力排序</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-16">
+<h3 class="dr-title">视觉理解 × 用户案例</h3>
+<p class="dr-judge">MMMU-Pro 官方与独立互证一致是亮点，其余多数指标落后 Fable 5 / Sol，视频理解无 benchmark。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>媒体报道称「在实际测试中，K3 完成了从零开发一个包含完整光影和交互机制的 3D 小游戏的任务，整个过程包含视觉反馈驱动的多轮迭代」；并称模型可在源代码与渲染结果之间来回切换，结合截图、日志、测试结果判断下一步修改<a class="eid" href="evidence.html#VIS-12" aria-label="查看证据 VIS-12">[VIS-12]</a></li><li>发布前匿名模型「Kivine」在 Arena 刷屏（社区依 K2.5「Kiwido」/K2.6「Kiwire」代号规律认定为 Moonshot K3）：一句话生成可玩的网页版 Minecraft 克隆与《杀戮尖塔》，<a class="eid" href="evidence.html#VIS-11" aria-label="查看证据 VIS-11">[VIS-11]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3；榜首为 GPT-5.4 (xhigh, w/ Python, 3rd-party eval) 96.1，<a class="eid" href="evidence.html#VIS-07" aria-label="查看证据 VIS-07">[VIS-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不构成独立复现</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-17">
+<h3 class="dr-title">视觉理解 × 失败反例</h3>
+<p class="dr-judge">MMMU-Pro 官方与独立互证一致是亮点，其余多数指标落后 Fable 5 / Sol，视频理解无 benchmark。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">MathVision 官方榜单（抓取于 2026-07-17）上没有 Kimi K3；榜首为 GPT-5.4 (xhigh, w/ Python, 3rd-party eval) 96.1，<a class="eid" href="evidence.html#VIS-07" aria-label="查看证据 VIS-07">[VIS-07]</a></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能作为跨厂商公平对比依据（基准未开源验证、无第三方复现）</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-18">
+<h3 class="dr-title">深度研究与知识工作 × 官方规格</h3>
+<p class="dr-judge">BrowseComp 第一有压缩口径水分，Briefcase 第 2 较扎实，深度研究能力介于两者之间。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;），<a class="eid" href="evidence.html#RES-07" aria-label="查看证据 RES-07">[RES-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">本维度暂无此类证据</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-19">
+<h3 class="dr-title">深度研究与知识工作 × 官方Benchmark</h3>
+<p class="dr-judge">BrowseComp 第一有压缩口径水分，Briefcase 第 2 较扎实，深度研究能力介于两者之间。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>Kimi K3 在 GDPval-AA v2（真实职业知识工作任务，Elo 制）得分 1668.0，超过 Claude Opus 4.8（1600）与 GPT 5.5（1494），<a class="eid" href="evidence.html#RES-02" aria-label="查看证据 RES-02">[RES-02]</a></li><li>Kimi K3 在 AA-Briefcase（Artificial Analysis 自建的私有长程 agentic 知识工作评测，Elo 制，<a class="eid" href="evidence.html#RES-04" aria-label="查看证据 RES-04">[RES-04]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;），<a class="eid" href="evidence.html#RES-07" aria-label="查看证据 RES-07">[RES-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明 K3 优于 Fable 5 / GPT 5.6 Sol</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-20">
+<h3 class="dr-title">深度研究与知识工作 × 独立评测</h3>
+<p class="dr-judge">BrowseComp 第一有压缩口径水分，Briefcase 第 2 较扎实，深度研究能力介于两者之间。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>GDPval-AA v2 榜单上 Kimi K3 以 1668 Elo 列全表第 4（162 个条目），仅次于 Fable 5 与 GPT-5.6 Sol 的两个档位<a class="eid" href="evidence.html#IND-03" aria-label="查看证据 IND-03">[IND-03]</a></li><li>Kimi K3 在 Vals Index 得 74.70% ±0.96，总榜第 2 / 38 个模型——落后 Fable 5、领先 GPT-5.6 Sol 的说法成立，但与第 1 名差距（0.4 分）小于误差范围<a class="eid" href="evidence.html#IND-08" aria-label="查看证据 IND-08">[IND-08]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;），<a class="eid" href="evidence.html#RES-07" aria-label="查看证据 RES-07">[RES-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">K3 超过 Sol 最高档位</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-21">
+<h3 class="dr-title">深度研究与知识工作 × 独立复现</h3>
+<p class="dr-judge">BrowseComp 第一有压缩口径水分，Briefcase 第 2 较扎实，深度研究能力介于两者之间。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>媒体编辑亲自用四个固定工作负载实测 K3（Kimi App、Playground、API）：①Agentic 网络研究——重建 4 个 AI 模型 2026 年价格史并附一手来源引用，12 个数据点对 11 个，<a class="eid" href="evidence.html#MED-06" aria-label="查看证据 MED-06">[MED-06]</a></li><li>开发者一手实测（K2 时代 Kimi Researcher 内测）：Kimi 深度研究在检索准确性上避免了 ChatGPT/Gemini 把&quot;YU7&quot;误纠正为&quot;SU7&quot;的主体性错误；<a class="eid" href="evidence.html#RES-18" aria-label="查看证据 RES-18">[RES-18]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;），<a class="eid" href="evidence.html#RES-07" aria-label="查看证据 RES-07">[RES-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">四任务不能代表统计显著的能力排序</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-22">
+<h3 class="dr-title">深度研究与知识工作 × 用户案例</h3>
+<p class="dr-judge">BrowseComp 第一有压缩口径水分，Briefcase 第 2 较扎实，深度研究能力介于两者之间。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>officechai 转述 Artificial Analysis 独立评测：K3 的 AA Intelligence Index = 57，总榜第 3（Fable 5 = 60、GPT-5.6 Sol = 59）；<a class="eid" href="evidence.html#RES-05" aria-label="查看证据 RES-05">[RES-05]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;），<a class="eid" href="evidence.html#RES-07" aria-label="查看证据 RES-07">[RES-07]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">第 3 与第 4 的口径分歧无法在当前快照下仲裁</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-23">
+<h3 class="dr-title">深度研究与知识工作 × 失败反例</h3>
+<p class="dr-judge">BrowseComp 第一有压缩口径水分，Briefcase 第 2 较扎实，深度研究能力介于两者之间。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">第三方镜像站 BenchLM 的 SpreadsheetBench 2 页面收录 Kimi K3 = 34.8%，为当前唯一收录模型（&quot;1 model&quot;），<a class="eid" href="evidence.html#RES-07" aria-label="查看证据 RES-07">[RES-07]</a></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">第三方未独立验证该分数</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-24">
+<h3 class="dr-title">长上下文 × 官方规格</h3>
+<p class="dr-judge">规格与定价三方互证，但检索质量零实测，所有效率数字来自 48B 研究模型外推。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>官方定价页确认 kimi-k3 上下文窗口为 1,048,576 tokens（即 2^20），定价 $0.30（缓存命中输入）/ $3.00（缓存未命中输入）/ $15.00（输出）每 1M tokens<a class="eid" href="evidence.html#CTX-02" aria-label="查看证据 CTX-02">[CTX-02]</a></li><li>官方 X 公告宣称 &quot;Kimi Delta Attention enables up to 6.3x faster decoding in million-token contexts&quot;（KDA 在百万 token 上下文下…<a class="eid" href="evidence.html#CTX-04" aria-label="查看证据 CTX-04">[CTX-04]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得；<a class="eid" href="evidence.html#CTX-08" aria-label="查看证据 CTX-08">[CTX-08]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明任何第三方渠道（如 OpenRouter 标注 1.05M）与此一致</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-25">
+<h3 class="dr-title">长上下文 × 官方Benchmark</h3>
+<p class="dr-judge">规格与定价三方互证，但检索质量零实测，所有效率数字来自 48B 研究模型外推。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>Kimi Linear 论文（KDA 的技术出处）称：混合线性注意力架构在 1M 上下文下解码吞吐量最高达全注意力（MLA）的 6 倍，KV cache 用量最多降低 75%<a class="eid" href="evidence.html#CTX-05" aria-label="查看证据 CTX-05">[CTX-05]</a></li><li>Kimi Linear 论文图 1 与正文：1M tokens 时 TPOT 6.3× 优于 MLA（1.84 ms vs 11.48 ms）；<a class="eid" href="evidence.html#CTX-06" aria-label="查看证据 CTX-06">[CTX-06]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得；<a class="eid" href="evidence.html#CTX-08" aria-label="查看证据 CTX-08">[CTX-08]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明 2.8T 的 K3 在 1M 下获得相同倍数</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-26">
+<h3 class="dr-title">长上下文 × 独立评测</h3>
+<p class="dr-judge">规格与定价三方互证，但检索质量零实测，所有效率数字来自 48B 研究模型外推。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>独立评测机构 Artificial Analysis 的 AA-LCR（长上下文推理）排行榜显示 Kimi K3 得分 74.7%，为&quot;已公布结果模型中最高&quot;；<a class="eid" href="evidence.html#CTX-11" aria-label="查看证据 CTX-11">[CTX-11]</a></li><li>Artificial Analysis K3 模型页独立确认：上下文窗口 1M tokens；Intelligence Index 57（#4/189）；输出速度 62 tok/s；TTFT 1.99s；<a class="eid" href="evidence.html#CTX-12" aria-label="查看证据 CTX-12">[CTX-12]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得；<a class="eid" href="evidence.html#CTX-08" aria-label="查看证据 CTX-08">[CTX-08]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明 K3 在 &gt;100K–1M 区间的表现</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-27">
+<h3 class="dr-title">长上下文 × 独立复现</h3>
+<p class="dr-judge">规格与定价三方互证，但检索质量零实测，所有效率数字来自 48B 研究模型外推。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>第三方实测者向 K3 装入约 650,000 tokens 的真实仓库代码与文档并要求带文件级引用的依赖升级方案：K3 对前、中、后段内容检索准确，仅在 500K 之后漏掉 1 条引用；<a class="eid" href="evidence.html#CTX-13" aria-label="查看证据 CTX-13">[CTX-13]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得；<a class="eid" href="evidence.html#CTX-08" aria-label="查看证据 CTX-08">[CTX-08]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明 650K–1M 区间表现</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-28">
+<h3 class="dr-title">长上下文 × 用户案例</h3>
+<p class="dr-judge">规格与定价三方互证，但检索质量零实测，所有效率数字来自 48B 研究模型外推。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>X 平台用户报告：①K3 用约 600K tokens、3 次提示生成 CS:GO×Portal 克隆游戏，按 API 计价成本 $3.24；<a class="eid" href="evidence.html#CTX-16" aria-label="查看证据 CTX-16">[CTX-16]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得；<a class="eid" href="evidence.html#CTX-08" aria-label="查看证据 CTX-08">[CTX-08]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明任何关于 1M 质量、成本优势的结论</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-29">
+<h3 class="dr-title">长上下文 × 失败反例</h3>
+<p class="dr-judge">规格与定价三方互证，但检索质量零实测，所有效率数字来自 48B 研究模型外推。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">BrowseComp「无上下文压缩」说法存在官方内部冲突：Quickstart 称 91.2 分是&quot;无上下文压缩、无额外上下文管理技术&quot;取得；<a class="eid" href="evidence.html#CTX-08" aria-label="查看证据 CTX-08">[CTX-08]</a></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明 K3 长上下文能力差</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-30">
+<h3 class="dr-title">推理与指令遵循 × 官方规格</h3>
+<p class="dr-judge">GPQA 互证一致、HLE 官方自认落后、幻觉率疑恶化——强在知识工作，弱在前沿推理与事实可靠性。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差<a class="eid" href="evidence.html#IND-11" aria-label="查看证据 IND-11">[IND-11]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">本维度暂无此类证据</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-31">
+<h3 class="dr-title">推理与指令遵循 × 官方Benchmark</h3>
+<p class="dr-judge">GPQA 互证一致、HLE 官方自认落后、幻觉率疑恶化——强在知识工作，弱在前沿推理与事实可靠性。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>Kimi K3 在 GPQA-Diamond 上取得 93.5，领先 Claude Fable 5（92.6）、Claude Opus 4.8（91.0）、GLM-5.2（91.2），与 GPT 5.5（93.5）持平，<a class="eid" href="evidence.html#REA-01" aria-label="查看证据 REA-01">[REA-01]</a></li><li>K2.6 官方博客中的「K3 vs K2.6」预览对比表声称：K3 在 HLE 58.7、GPQA Diamond 91.2、AIME 2026 96.7、SWE-Bench Pro 63.4、Terminal-Bench…<a class="eid" href="evidence.html#REA-04" aria-label="查看证据 REA-04">[REA-04]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差<a class="eid" href="evidence.html#IND-11" aria-label="查看证据 IND-11">[IND-11]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明独立复现下仍为此值</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-32">
+<h3 class="dr-title">推理与指令遵循 × 独立评测</h3>
+<p class="dr-judge">GPQA 互证一致、HLE 官方自认落后、幻觉率疑恶化——强在知识工作，弱在前沿推理与事实可靠性。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>Kimi K3 在 Artificial Analysis Intelligence Index v4.1 得 57 分，AA 总榜 148 个上榜模型中列第 4；<a class="eid" href="evidence.html#IND-01" aria-label="查看证据 IND-01">[IND-01]</a></li><li>Artificial Analysis 独立评测 Kimi K3：Intelligence Index 57，排名第 4/189；<a class="eid" href="evidence.html#REA-09" aria-label="查看证据 REA-09">[REA-09]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差<a class="eid" href="evidence.html#IND-11" aria-label="查看证据 IND-11">[IND-11]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">「K3 全球第三」</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-33">
+<h3 class="dr-title">推理与指令遵循 × 独立复现</h3>
+<p class="dr-judge">GPQA 互证一致、HLE 官方自认落后、幻觉率疑恶化——强在知识工作，弱在前沿推理与事实可靠性。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差<a class="eid" href="evidence.html#IND-11" aria-label="查看证据 IND-11">[IND-11]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">本维度暂无此类证据</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-34">
+<h3 class="dr-title">推理与指令遵循 × 用户案例</h3>
+<p class="dr-judge">GPQA 互证一致、HLE 官方自认落后、幻觉率疑恶化——强在知识工作，弱在前沿推理与事实可靠性。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li>BenchLM 汇总 AA 公布的更细数字：K3 Intelligence Index 57.11、Coding Index 76.24、Agentic Index 50.07；<a class="eid" href="evidence.html#REA-10" aria-label="查看证据 REA-10">[REA-10]</a></li><li>DataLearner 将官方 35 条 K3 评测全部结构化录入并给出站内排名：GPQA Diamond 93.50（8/182）、HLE 43.50（44/168）、HLE 带工具 56（10/168）；<a class="eid" href="evidence.html#REA-14" aria-label="查看证据 REA-14">[REA-14]</a></li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差<a class="eid" href="evidence.html#IND-11" aria-label="查看证据 IND-11">[IND-11]</a><span class="dr-fb">该列暂无反例条目，此处回退为维度级最强反例，仅作风险提示。</span></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">BenchLM 为二手转述，精确到小数点的数字以 AA 原页为准</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<template id="dt-35">
+<h3 class="dr-title">推理与指令遵循 × 失败反例</h3>
+<p class="dr-judge">GPQA 互证一致、HLE 官方自认落后、幻觉率疑恶化——强在知识工作，弱在前沿推理与事实可靠性。</p>
+<h4>两条最强支持</h4>
+<ul class="dr-sup"><li class="none">此类证据暂缺。</li></ul>
+<h4>一条主要反例</h4>
+<p class="dr-counter">同一 Arena 体系内，K3 文本总榜仅约第 9（1486 Elo ±10.8，3,026 票，初步），与 Frontend Code 第 1 形成鲜明反差<a class="eid" href="evidence.html#IND-11" aria-label="查看证据 IND-11">[IND-11]</a></p>
+<h4>它不能证明什么</h4>
+<p class="dr-cant">不能证明非官方条件下的推理排名</p>
+<a class="dr-full" href="evidence.html">查看完整证据 →</a>
+</template>
+<script>
+// story_data.js — 由 build_story.py 自动生成，请勿手工编辑。
+// 数据源: evidence.json ｜ 规则: methodology.md「来源聚类与置信度评分规则」
+window.STORY_DATA = {
+ "generatedAt": "2026-07-17 19:12:20 UTC+8",
+ "source": "evidence.json（207 条）+ conclusions_final.md；规则见 methodology.md",
+ "capabilityChain": [
+  {
+   "layer": "长文本",
+   "earliestModel": "早期 Kimi / K2",
+   "note": "长文本处理是 Kimi 的立身之本：K2（2025-07）为 128K 上下文，K2-0905 起 256K，K3 才扩到 100 万 token。",
+   "evidenceIds": [
+    "EVO-01",
+    "EVO-03",
+    "EVO-13",
+    "CTX-09"
+   ]
+  },
+  {
+   "layer": "多模态",
+   "earliestModel": "K2.5",
+   "note": "K2.5（2026-01）是系列首个原生多模态模型（图像输入、视觉编程），多模态不是 K3 首创。",
+   "evidenceIds": [
+    "EVO-05",
+    "VIS-05",
+    "VIS-03"
+   ]
+  },
+  {
+   "layer": "工具调用",
+   "earliestModel": "K2（定位确立）/ K2.5–K2.6（Agent Swarm）",
+   "note": "agentic/工具调用定位在 K2（2025-07）即确立；Agent Swarm 首发于 K2.5（100 子代理/1,500 次调用），K2.6 扩至约 300 子代理。",
+   "evidenceIds": [
+    "EVO-01",
+    "EVO-13",
+    "EVO-05",
+    "AGT-15",
+    "EVO-07"
+   ]
+  },
+  {
+   "layer": "长程执行",
+   "earliestModel": "K2.6（代码专项化=K2.7 Code）",
+   "note": "K2.6（2026-04）已有 12–13 小时连续执行、4,000+ 工具调用与 5 天自主运维案例；K2.7 Code（2026-06）完成代码专项化。",
+   "evidenceIds": [
+    "EVO-07",
+    "AGT-14",
+    "EVO-09"
+   ]
+  },
+  {
+   "layer": "视觉反馈闭环",
+   "earliestModel": "K3",
+   "note": "「代码↔截图迭代」的 vision in the loop 工作流到 K3 才完整成产品叙事；目前仅官方演示与个别 hands-on 提及，无第三方完整复现。",
+   "evidenceIds": [
+    "OFF-11",
+    "VIS-02",
+    "VIS-14"
+   ]
+  },
+  {
+   "layer": "知识工作交付",
+   "earliestModel": "K3",
+   "note": "交互式行研网站、咨询级报告、科学可视化等知识工作交付物（Kimi Work Widgets/Dashboard）为 K3 代产品化；官方内部评测图无方法披露。",
+   "evidenceIds": [
+    "OFF-10",
+    "RES-15",
+    "RES-17",
+    "RES-13"
+   ]
+  }
+ ],
+ "evolution": [
+  {
+   "version": "K2",
+   "date": "2025-07",
+   "trulyNew": [
+    {
+     "text": "1T/32B MoE 开放权重（Modified MIT）",
+     "evidenceIds": [
+      "EVO-01"
+     ]
+    },
+    {
+     "text": "agentic/工具调用定位确立",
+     "evidenceIds": [
+      "EVO-01",
+      "EVO-13"
+     ]
+    },
+    {
+     "text": "128K 上下文",
+     "evidenceIds": [
+      "EVO-01"
+     ]
+    }
+   ],
+   "inherited": [],
+   "strengthened": [],
+   "mistakenAsK3First": [
+    {
+     "text": "agentic/工具调用定位",
+     "actualOrigin": "K2（2025-07）",
+     "evidenceIds": [
+      "EVO-13"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "K2.5",
+   "date": "2026-01",
+   "trulyNew": [
+    {
+     "text": "首个原生多模态（图像输入、视觉编程）",
+     "evidenceIds": [
+      "EVO-05",
+      "VIS-05"
+     ]
+    },
+    {
+     "text": "Agent Swarm 首发（最多 100 子代理 / 1,500 次工具调用 / 提速 4.5×）",
+     "evidenceIds": [
+      "EVO-05",
+      "AGT-15"
+     ]
+    }
+   ],
+   "inherited": [
+    {
+     "text": "agentic/工具调用定位（自 K2）",
+     "evidenceIds": [
+      "EVO-13"
+     ]
+    },
+    {
+     "text": "256K 上下文（自 K2-0905）",
+     "evidenceIds": [
+      "EVO-03"
+     ]
+    }
+   ],
+   "strengthened": [
+    {
+     "text": "长上下文官方评测惯例（LongBench v2 61.0、AA-LCR 70.0）",
+     "evidenceIds": [
+      "CTX-10"
+     ]
+    }
+   ],
+   "mistakenAsK3First": [
+    {
+     "text": "原生视觉/多模态输入",
+     "actualOrigin": "K2.5（2026-01）",
+     "evidenceIds": [
+      "EVO-05",
+      "VIS-03"
+     ]
+    },
+    {
+     "text": "Agent Swarm",
+     "actualOrigin": "K2.5（2026-01）",
+     "evidenceIds": [
+      "EVO-05",
+      "AGT-15"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "K2.6",
+   "date": "2026-04",
+   "trulyNew": [
+    {
+     "text": "长程代码执行显著加强（12–13 小时连续任务、4,000+ 工具调用）",
+     "evidenceIds": [
+      "EVO-07"
+     ]
+    },
+    {
+     "text": "多天自主运维（5 天 RL infra agent 案例）",
+     "evidenceIds": [
+      "AGT-14"
+     ]
+    }
+   ],
+   "inherited": [
+    {
+     "text": "原生多模态（自 K2.5）",
+     "evidenceIds": [
+      "VIS-06"
+     ]
+    },
+    {
+     "text": "Agent Swarm（扩至约 300 子代理）",
+     "evidenceIds": [
+      "EVO-07",
+      "AGT-15"
+     ]
+    }
+   ],
+   "strengthened": [
+    {
+     "text": "Agent Swarm 规模（100→约 300 子代理）",
+     "evidenceIds": [
+      "AGT-15"
+     ]
+    },
+    {
+     "text": "K2 系首次达到 HLE 带工具 54.0",
+     "evidenceIds": [
+      "EVO-07"
+     ]
+    }
+   ],
+   "mistakenAsK3First": [
+    {
+     "text": "长程编程/多小时连续执行",
+     "actualOrigin": "K2.6（2026-04）",
+     "evidenceIds": [
+      "EVO-07",
+      "AGT-14"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "K2.7 Code",
+   "date": "2026-06",
+   "trulyNew": [
+    {
+     "text": "K2 系首个代码专项模型",
+     "evidenceIds": [
+      "EVO-09"
+     ]
+    },
+    {
+     "text": "仅思考模式（thinking-only）",
+     "evidenceIds": [
+      "EVO-09"
+     ]
+    },
+    {
+     "text": "思考 token 消耗较 K2.6 平均减少约 30%",
+     "evidenceIds": [
+      "EVO-09"
+     ]
+    },
+    {
+     "text": "低价 coding SKU（$0.95/$4.00）",
+     "evidenceIds": [
+      "EVO-09"
+     ]
+    }
+   ],
+   "inherited": [
+    {
+     "text": "多模态输入（1T/32B + MoonViT 保留）",
+     "evidenceIds": [
+      "EVO-09"
+     ]
+    }
+   ],
+   "strengthened": [
+    {
+     "text": "Kimi Code Bench v2 62.0 vs K2.6 50.9（+21.8%）",
+     "evidenceIds": [
+      "EVO-09"
+     ]
+    }
+   ],
+   "mistakenAsK3First": [
+    {
+     "text": "代码专项化",
+     "actualOrigin": "K2.7 Code（2026-06）",
+     "evidenceIds": [
+      "EVO-09"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "K3",
+   "date": "2026-07",
+   "trulyNew": [
+    {
+     "text": "2.8T 规模与 KDA + AttnRes + Stable LatentMoE 新架构（896 专家激活 16）",
+     "evidenceIds": [
+      "EVO-10",
+      "OFF-12",
+      "OFF-01"
+     ]
+    },
+    {
+     "text": "100 万 token 上下文（K2 系的 4 倍）",
+     "evidenceIds": [
+      "EVO-13",
+      "OFF-14"
+     ]
+    },
+    {
+     "text": "默认且仅 max 思考档",
+     "evidenceIds": [
+      "EVO-10",
+      "OFF-14"
+     ]
+    },
+    {
+     "text": "视觉闭环（vision in the loop）与知识工作产品化（Kimi Work）",
+     "evidenceIds": [
+      "OFF-11",
+      "OFF-10"
+     ]
+    },
+    {
+     "text": "K3 Max / K3 Swarm Max 产品变体",
+     "evidenceIds": [
+      "OFF-19",
+      "EVO-10"
+     ]
+    },
+    {
+     "text": "开放 3T 级权重承诺（2026-07-27 前）",
+     "evidenceIds": [
+      "OFF-16",
+      "OFF-01"
+     ]
+    }
+   ],
+   "inherited": [
+    {
+     "text": "原生视觉（自 K2.5）",
+     "evidenceIds": [
+      "EVO-05",
+      "VIS-03"
+     ]
+    },
+    {
+     "text": "Agent Swarm（自 K2.5/K2.6）",
+     "evidenceIds": [
+      "EVO-05",
+      "EVO-07"
+     ]
+    },
+    {
+     "text": "长程编程执行（自 K2.6）",
+     "evidenceIds": [
+      "EVO-07",
+      "AGT-14"
+     ]
+    },
+    {
+     "text": "代码专项化（自 K2.7 Code）",
+     "evidenceIds": [
+      "EVO-09"
+     ]
+    }
+   ],
+   "strengthened": [
+    {
+     "text": "官方编程分数绝对值大幅上移（DeepSWE 榜 K2.6=24%→K2.7 Code=31%→K3 自称 67.3；伴随整套 benchmark 换血，跨代幅度无法同榜验证）",
+     "evidenceIds": [
+      "CODE-13",
+      "MED-01"
+     ]
+    },
+    {
+     "text": "BrowseComp 91.2（300K 压缩口径；K2.6 单 agent 83.2）",
+     "evidenceIds": [
+      "RES-11",
+      "AGT-15"
+     ]
+    }
+   ],
+   "mistakenAsK3First": []
+  }
+ ],
+ "matrix": {
+  "columns": [
+   "官方规格",
+   "官方Benchmark",
+   "独立评测",
+   "独立复现",
+   "用户案例",
+   "失败反例"
+  ],
+  "rows": [
+   {
+    "dimension": "长程编程",
+    "dimensionName": "长程编程",
+    "cells": {
+     "官方规格": {
+      "itemCount": 0,
+      "clusterCount": 0,
+      "unverifiedCount": 0,
+      "coverage": 0,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "IND-09",
+      "cannotProve": "本维度暂无此类证据"
+     },
+     "官方Benchmark": {
+      "itemCount": 6,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "CODE-01",
+       "OFF-02"
+      ],
+      "topCounter": "IND-09",
+      "cannotProve": "不能证明 K3 在统一 harness 下领先"
+     },
+     "独立评测": {
+      "itemCount": 4,
+      "clusterCount": 4,
+      "unverifiedCount": 0,
+      "coverage": 3,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [
+       "CODE-11",
+       "IND-10"
+      ],
+      "topCounter": "IND-09",
+      "cannotProve": "AA 各分项的具体测试轨迹本次未能直接读取（页面 JS 渲染），85.0 等值来自镜像转引"
+     },
+     "独立复现": {
+      "itemCount": 1,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 1,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "USR-19"
+      ],
+      "topCounter": "IND-09",
+      "cannotProve": "不能据此断言 K3 优于或劣于 Fable（条件不对等）"
+     },
+     "用户案例": {
+      "itemCount": 0,
+      "clusterCount": 0,
+      "unverifiedCount": 0,
+      "coverage": 0,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "IND-09",
+      "cannotProve": "本维度暂无此类证据"
+     },
+     "失败反例": {
+      "itemCount": 10,
+      "clusterCount": 9,
+      "unverifiedCount": 0,
+      "coverage": 3,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "IND-09",
+      "cannotProve": "不能证明 K3 真实 DeepSWE 水平"
+     }
+    }
+   },
+   {
+    "dimension": "Agent工具调用",
+    "dimensionName": "Agent 工具调用",
+    "cells": {
+     "官方规格": {
+      "itemCount": 0,
+      "clusterCount": 0,
+      "unverifiedCount": 0,
+      "coverage": 0,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "AGT-09",
+      "cannotProve": "本维度暂无此类证据"
+     },
+     "官方Benchmark": {
+      "itemCount": 8,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [
+       "OFF-03",
+       "AGT-01"
+      ],
+      "topCounter": "AGT-09",
+      "cannotProve": "不能证明真实生产环境中的 Agent 成功率"
+     },
+     "独立评测": {
+      "itemCount": 5,
+      "clusterCount": 2,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "AGT-19",
+       "IND-04"
+      ],
+      "topCounter": "AGT-09",
+      "cannotProve": "AA 页面动态图表中的逐 benchmark 分数（如 tau3-banking 33.4）未能从正文直接核到，相关数字见 AGT-08 转引"
+     },
+     "独立复现": {
+      "itemCount": 1,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 1,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "AGT-18"
+      ],
+      "topCounter": "AGT-09",
+      "cannotProve": "不能证明稳定性/失败率的统计结论"
+     },
+     "用户案例": {
+      "itemCount": 0,
+      "clusterCount": 0,
+      "unverifiedCount": 0,
+      "coverage": 0,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "AGT-09",
+      "cannotProve": "本维度暂无此类证据"
+     },
+     "失败反例": {
+      "itemCount": 7,
+      "clusterCount": 4,
+      "unverifiedCount": 0,
+      "coverage": 3,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "AGT-09",
+      "cannotProve": "不能证明 BenchLM 的 92.2 与官方 90.4 哪个条件更严格"
+     }
+    }
+   },
+   {
+    "dimension": "视觉理解",
+    "dimensionName": "视觉理解",
+    "cells": {
+     "官方规格": {
+      "itemCount": 0,
+      "clusterCount": 0,
+      "unverifiedCount": 0,
+      "coverage": 0,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "VIS-07",
+      "cannotProve": "本维度暂无此类证据"
+     },
+     "官方Benchmark": {
+      "itemCount": 3,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "VIS-01",
+       "OFF-05"
+      ],
+      "topCounter": "VIS-07",
+      "cannotProve": "不能证明「K3 视觉全面领先」——12 个视觉指标中 K3 只在 OmniDocBench 明确第一（ZeroBench_main 为并列）"
+     },
+     "独立评测": {
+      "itemCount": 1,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 1,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "VIS-08"
+      ],
+      "topCounter": "VIS-07",
+      "cannotProve": "不能解决 1.1 分差异的确切成因"
+     },
+     "独立复现": {
+      "itemCount": 1,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 1,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "MED-07"
+      ],
+      "topCounter": "VIS-07",
+      "cannotProve": "单探针成功不能外推整体前端/图形能力排序"
+     },
+     "用户案例": {
+      "itemCount": 2,
+      "clusterCount": 2,
+      "unverifiedCount": 1,
+      "coverage": 2,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "VIS-12",
+       "VIS-11"
+      ],
+      "topCounter": "VIS-07",
+      "cannotProve": "不构成独立复现"
+     },
+     "失败反例": {
+      "itemCount": 5,
+      "clusterCount": 5,
+      "unverifiedCount": 1,
+      "coverage": 3,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "VIS-07",
+      "cannotProve": "不能作为跨厂商公平对比依据（基准未开源验证、无第三方复现）"
+     }
+    }
+   },
+   {
+    "dimension": "深度研究与知识工作",
+    "dimensionName": "深度研究与知识工作",
+    "cells": {
+     "官方规格": {
+      "itemCount": 0,
+      "clusterCount": 0,
+      "unverifiedCount": 0,
+      "coverage": 0,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "RES-07",
+      "cannotProve": "本维度暂无此类证据"
+     },
+     "官方Benchmark": {
+      "itemCount": 8,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [
+       "RES-02",
+       "RES-04"
+      ],
+      "topCounter": "RES-07",
+      "cannotProve": "不能证明 K3 优于 Fable 5 / GPT 5.6 Sol"
+     },
+     "独立评测": {
+      "itemCount": 3,
+      "clusterCount": 3,
+      "unverifiedCount": 0,
+      "coverage": 3,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "IND-03",
+       "IND-08"
+      ],
+      "topCounter": "RES-07",
+      "cannotProve": "K3 超过 Sol 最高档位"
+     },
+     "独立复现": {
+      "itemCount": 2,
+      "clusterCount": 2,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "MED-06",
+       "RES-18"
+      ],
+      "topCounter": "RES-07",
+      "cannotProve": "四任务不能代表统计显著的能力排序"
+     },
+     "用户案例": {
+      "itemCount": 1,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 1,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [
+       "RES-05"
+      ],
+      "topCounter": "RES-07",
+      "cannotProve": "第 3 与第 4 的口径分歧无法在当前快照下仲裁"
+     },
+     "失败反例": {
+      "itemCount": 5,
+      "clusterCount": 3,
+      "unverifiedCount": 0,
+      "coverage": 3,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "RES-07",
+      "cannotProve": "第三方未独立验证该分数"
+     }
+    }
+   },
+   {
+    "dimension": "长上下文",
+    "dimensionName": "长上下文",
+    "cells": {
+     "官方规格": {
+      "itemCount": 3,
+      "clusterCount": 3,
+      "unverifiedCount": 0,
+      "coverage": 3,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "CTX-02",
+       "CTX-04"
+      ],
+      "topCounter": "CTX-08",
+      "cannotProve": "不能证明任何第三方渠道（如 OpenRouter 标注 1.05M）与此一致"
+     },
+     "官方Benchmark": {
+      "itemCount": 3,
+      "clusterCount": 2,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [
+       "CTX-05",
+       "CTX-06"
+      ],
+      "topCounter": "CTX-08",
+      "cannotProve": "不能证明 2.8T 的 K3 在 1M 下获得相同倍数"
+     },
+     "独立评测": {
+      "itemCount": 2,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 1,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [
+       "CTX-11",
+       "CTX-12"
+      ],
+      "topCounter": "CTX-08",
+      "cannotProve": "不能证明 K3 在 >100K–1M 区间的表现"
+     },
+     "独立复现": {
+      "itemCount": 1,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 1,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "CTX-13"
+      ],
+      "topCounter": "CTX-08",
+      "cannotProve": "不能证明 650K–1M 区间表现"
+     },
+     "用户案例": {
+      "itemCount": 1,
+      "clusterCount": 1,
+      "unverifiedCount": 1,
+      "coverage": 1,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "CTX-16"
+      ],
+      "topCounter": "CTX-08",
+      "cannotProve": "不能证明任何关于 1M 质量、成本优势的结论"
+     },
+     "失败反例": {
+      "itemCount": 2,
+      "clusterCount": 2,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "CTX-08",
+      "cannotProve": "不能证明 K3 长上下文能力差"
+     }
+    }
+   },
+   {
+    "dimension": "推理与指令遵循",
+    "dimensionName": "推理与指令遵循",
+    "cells": {
+     "官方规格": {
+      "itemCount": 0,
+      "clusterCount": 0,
+      "unverifiedCount": 0,
+      "coverage": 0,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "IND-11",
+      "cannotProve": "本维度暂无此类证据"
+     },
+     "官方Benchmark": {
+      "itemCount": 3,
+      "clusterCount": 1,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [
+       "REA-01",
+       "REA-04"
+      ],
+      "topCounter": "IND-11",
+      "cannotProve": "不能证明独立复现下仍为此值"
+     },
+     "独立评测": {
+      "itemCount": 3,
+      "clusterCount": 2,
+      "unverifiedCount": 0,
+      "coverage": 2,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [
+       "IND-01",
+       "REA-09"
+      ],
+      "topCounter": "IND-11",
+      "cannotProve": "「K3 全球第三」"
+     },
+     "独立复现": {
+      "itemCount": 0,
+      "clusterCount": 0,
+      "unverifiedCount": 0,
+      "coverage": 0,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "IND-11",
+      "cannotProve": "本维度暂无此类证据"
+     },
+     "用户案例": {
+      "itemCount": 3,
+      "clusterCount": 3,
+      "unverifiedCount": 1,
+      "coverage": 3,
+      "hasConflict": false,
+      "hasCounter": true,
+      "topSupport": [
+       "REA-10",
+       "REA-14"
+      ],
+      "topCounter": "IND-11",
+      "cannotProve": "BenchLM 为二手转述，精确到小数点的数字以 AA 原页为准"
+     },
+     "失败反例": {
+      "itemCount": 13,
+      "clusterCount": 8,
+      "unverifiedCount": 2,
+      "coverage": 3,
+      "hasConflict": true,
+      "hasCounter": true,
+      "topSupport": [],
+      "topCounter": "IND-11",
+      "cannotProve": "不能证明非官方条件下的推理排名"
+     }
+    }
+   }
+  ]
+ },
+ "benchmarks6": [
+  {
+   "id": "terminal-bench-2.1",
+   "name": "Terminal-Bench 2.1（三口径）",
+   "k3": 88.3,
+   "k3Label": "官方自报（KimiCode）",
+   "k3Alt": [
+    {
+     "label": "AA 独立（Terminus 2 + e2b，pass@1 avg@3）",
+     "value": 85.0
+    },
+    {
+     "label": "Vals 托管（Terminus 2 + daytona）",
+     "value": 80.9
+    }
+   ],
+   "unit": "分",
+   "k26": null,
+   "k27code": null,
+   "k26Note": "K2.6 仅有 Terminal-Bench 2.0=66.7（版本不同，不可比）；K2.7 Code 无该榜数据",
+   "gpt56sol": 89.5,
+   "gpt56solLabel": "AA 口径 Sol (xhigh)；官方表引用 88.8（Codex）；Vals 口径 85.77",
+   "fable5": 84.6,
+   "fable5Label": "官方表引 AA（Terminus 2）；Vals 口径 80.52",
+   "source": "Kimi 官方博客大表；Artificial Analysis；Vals AI（后两者经 BenchLM 镜像转引）",
+   "officialSelfTest": true,
+   "harness": "KimiCode（官方）/ Terminus 2 + e2b（AA）/ Terminus 2 + daytona（Vals）",
+   "thinking": "max",
+   "comparable": false,
+   "comparableReason": "三口径 harness 与沙箱不同（KimiCode vs Terminus 2 两种托管），官方自报与独立值差 3.3–7.4 分，三者不可混用",
+   "k3Gap": {
+    "value": 4.5,
+    "direction": "落后",
+    "close": false,
+    "note": "AA 口径落后领先者 GPT-5.6 Sol (xhigh) 89.5 共 4.5 分"
+   },
+   "evidenceIds": [
+    "OFF-02",
+    "CODE-01",
+    "CODE-04",
+    "CODE-11",
+    "IND-09",
+    "MED-10"
+   ]
+  },
+  {
+   "id": "automationbench",
+   "name": "AutomationBench（官方 30.8 vs AA 52.7 双口径）",
+   "k3": 30.8,
+   "k3Label": "官方自建 Automation Bench（600 题公开子集）",
+   "k3Alt": [
+    {
+     "label": "AutomationBench-AA（657 题，独立）",
+     "value": 52.7
+    }
+   ],
+   "unit": "分",
+   "k26": null,
+   "k27code": null,
+   "k26Note": "evidence.json / research_notes 无 K2.6/K2.7 Code 该榜数据",
+   "gpt56sol": 29.7,
+   "gpt56solLabel": "官方口径；AA 口径 Sol (max) 51.2",
+   "fable5": 29.1,
+   "fable5Label": "官方口径",
+   "source": "Kimi 官方博客大表；Artificial Analysis（AA 页面原文）",
+   "officialSelfTest": true,
+   "harness": "官方 GitHub 设置（官方口径）/ AA 自有实现、程序化终态评分违规清零（AA 口径）",
+   "thinking": "max",
+   "comparable": false,
+   "comparableReason": "任务集与指标口径不同（官方 600 题公开子集 vs AA 657 题），官方自述不可互换",
+   "k3Gap": {
+    "value": 1.3,
+    "direction": "领先",
+    "close": true,
+    "note": "AA 口径 K3 列第 1，但领先第二名 Grok 4.5 仅 1.3 分（<2，标「接近」，单次运行噪声可改名次）"
+   },
+   "evidenceIds": [
+    "OFF-03",
+    "AGT-05",
+    "IND-04"
+   ]
+  },
+  {
+   "id": "browsecomp",
+   "name": "BrowseComp（91.2 压缩 vs 90.4 无压缩）",
+   "k3": 91.2,
+   "k3Label": "300K 触发上下文压缩策略",
+   "k3Alt": [
+    {
+     "label": "1M 窗口、不做任何上下文管理",
+     "value": 90.4
+    }
+   ],
+   "unit": "分",
+   "k26": 83.2,
+   "k27code": null,
+   "k26Note": "K2.6 官方博客：单 agent 83.2（agent swarm 86.3）；K2.7 Code 无该榜数据",
+   "gpt56sol": 90.4,
+   "gpt56solLabel": "官方引用口径；BenchLM 快照显示 Sol 92.2 更高",
+   "fable5": 88.0,
+   "fable5Label": "官方引用口径",
+   "source": "Kimi 官方博客大表（footnote 13）及脚注；BenchLM 快照",
+   "officialSelfTest": true,
+   "harness": "单 agent + Claude 模型卡同款 300K 触发上下文压缩 / 1M 无上下文管理",
+   "thinking": "max",
+   "comparable": false,
+   "comparableReason": "91.2 使用 300K 压缩策略而对手上下文管理策略未知（且 Quickstart 称「无压缩」，官方两页面口径冲突）；BenchLM 快照 Sol 92.2 与官方引用 90.4 不一致——「K3 第一」只在官方选用的快照下成立",
+   "k3Gap": {
+    "value": 0.0,
+    "direction": "持平",
+    "close": true,
+    "note": "无压缩口径 90.4 与 Sol 官方引用值持平（<2，标「接近」）；压缩口径 91.2 也仅 +0.8"
+   },
+   "evidenceIds": [
+    "OFF-03",
+    "AGT-01",
+    "RES-11",
+    "CTX-08",
+    "OFF-18"
+   ]
+  },
+  {
+   "id": "gdpval-aa",
+   "name": "GDPval-AA v2（Elo）",
+   "k3": 1668,
+   "k3Label": "AA 榜单（官方博客脚注 14 同值转引）",
+   "k3Alt": [],
+   "unit": "Elo",
+   "k26": 1190,
+   "k27code": null,
+   "k26Note": "K2.6 = 1190 Elo（BenchLM 汇总 AA 数据）；K2.7 Code 无该榜数据",
+   "gpt56sol": 1743,
+   "gpt56solLabel": "Sol (max)；Sol (xhigh) 1702",
+   "fable5": 1760,
+   "fable5Label": "Fable 5 (max)；Elo 随模型池漂移（officechai 1750 / llm-stats 1815 另两口径）",
+   "source": "Artificial Analysis（GDPval-AA v2 榜单；经 llm-stats 与官方脚注互证）",
+   "officialSelfTest": false,
+   "harness": "AA Stirrup agentic loop（shell+web，Gemini 3 Pro Preview 盲评，Bradley-Terry Elo）",
+   "thinking": "max（K3 仅 max 档）",
+   "comparable": true,
+   "comparableReason": null,
+   "comparableNote": "同一 AA 榜单同口径可比；但 Elo 随模型池漂移，K3 CI ±31，与 Sol (xhigh) 差距约 1σ 边缘；AA 私有实现不可逐题复核",
+   "k3Gap": {
+    "value": 92,
+    "direction": "落后",
+    "close": false,
+    "note": "落后领先者 Fable 5 (max) 1760 共 92 Elo；与 Sol (xhigh) 1702 差 34，约 1σ 边缘"
+   },
+   "evidenceIds": [
+    "RES-02",
+    "RES-03",
+    "IND-03",
+    "AGT-07",
+    "MED-10"
+   ]
+  },
+  {
+   "id": "mmmu-pro",
+   "name": "MMMU-Pro（官方 81.6 vs AA 80.5）",
+   "k3": 81.6,
+   "k3Label": "官方自测（官方协议、avg@3）",
+   "k3Alt": [
+    {
+     "label": "AA 独立复测",
+     "value": 80.5
+    }
+   ],
+   "unit": "分",
+   "k26": 79.4,
+   "k27code": null,
+   "k26Note": "K2.6 官方模型卡 MMMU-Pro 79.4（w/ python 80.1）；K2.7 Code 无该榜数据",
+   "gpt56sol": 83.0,
+   "gpt56solLabel": "官方表与 AA 口径同为 83.0",
+   "fable5": 81.2,
+   "fable5Label": "官方表口径",
+   "source": "Kimi 官方博客大表；Artificial Analysis（经 kingy.ai 与 BenchLM 两处独立转引互证）",
+   "officialSelfTest": true,
+   "harness": "官方协议（保持输入顺序、图前置），3 次平均（官方）/ AA 自有评测管线（独立）",
+   "thinking": "max",
+   "comparable": false,
+   "comparableReason": "官方自测管线与 AA 自有管线不同，两口径差 1.1 分仅方向一致、幅度不可互换（同一 AA 口径内的排名可比）",
+   "k3Gap": {
+    "value": 1.4,
+    "direction": "落后",
+    "close": true,
+    "note": "官方口径落后 Sol 83.0 共 1.4 分（<2，标「接近」）；AA 口径落后 2.5"
+   },
+   "evidenceIds": [
+    "OFF-05",
+    "VIS-01",
+    "VIS-08",
+    "IND-16",
+    "VIS-06"
+   ]
+  },
+  {
+   "id": "hle-full",
+   "name": "HLE-Full（无工具 43.5 / 带工具 56.0）",
+   "k3": 43.5,
+   "k3Label": "官方自测（无工具）",
+   "k3Alt": [
+    {
+     "label": "官方自测（带工具）",
+     "value": 56.0
+    }
+   ],
+   "unit": "分",
+   "k26": 54.0,
+   "k27code": null,
+   "k26Note": "K2.6 = 54.0（带工具口径，出自已被回填的 K2.6 博客页，EVO-08 提示口径存疑）；K2.7 Code 无该榜数据",
+   "gpt56sol": 44.5,
+   "gpt56solLabel": "无工具；带工具 58.0",
+   "fable5": 53.3,
+   "fable5Label": "无工具；带工具 63.0",
+   "source": "Kimi 官方博客大表",
+   "officialSelfTest": true,
+   "harness": "未披露运行次数与方差；带工具版工具集、上下文管理、最大生成长度均未披露",
+   "thinking": "max",
+   "comparable": false,
+   "comparableReason": "运行次数/方差/工具集均未披露；K2.6 页面回填表另载 K3 HLE=58.7，与发布表 43.5/56.0 两口径都对不上；历史教训：K2 官方 HLE 自报与独立复测曾差 21 分",
+   "k3Gap": {
+    "value": 9.8,
+    "direction": "落后",
+    "close": false,
+    "note": "无工具口径落后 Fable 5 共 9.8 分（官方自认的最大短板）；带工具口径落后 7.0"
+   },
+   "evidenceIds": [
+    "OFF-04",
+    "REA-02",
+    "RES-10",
+    "EVO-08"
+   ]
+  }
+ ],
+ "autonomySpectrum": [
+  {
+   "scene": "搜集资料",
+   "benefit": "BrowseComp 官方 91.2 列表内第一（300K 压缩口径），DeepSearchQA f1 95.0；第三方四负载实测中价格史研究 12 个数据点对 11 个。",
+   "risk": "91.2 为压缩口径、与对手无压缩口径不可直接比；实测中出现 1 处把传闻当实锤；BenchLM 快照 Sol 92.2 与官方引用值冲突。",
+   "promptAdvice": "要求附一手来源引用并对每条事实标注置信；关键数字要求双源核对。",
+   "evidenceIds": [
+    "RES-11",
+    "CTX-08",
+    "MED-06",
+    "RES-08"
+   ]
+  },
+  {
+   "scene": "修改代码",
+   "benefit": "独立侧 AA Terminal-Bench 2.1 85.0 / Vals 80.90 支持第一梯队判断；异步竞态 bug 一次定位根因（K2.7 Code 需 3 次提示）。",
+   "risk": "harness 敏感（thinking 历史未完整回传会退化）；SWE-Marathon 42.0 自报与官方榜冲突未仲裁；虎嗅真实任务翻车与偏好榜第一并存。",
+   "promptAdvice": "使用官方已验证兼容的 harness（如 Kimi Code）；不要会话中途切换模型；多轮与工具调用完整回传 thinking 内容。",
+   "evidenceIds": [
+    "CODE-04",
+    "OFF-17",
+    "MED-02",
+    "CODE-07",
+    "MED-06"
+   ]
+  },
+  {
+   "scene": "自动调用工具",
+   "benefit": "AutomationBench-AA 52.7% 列 36 个模型第 1（AA 页面原文可核）；官方 Automation Bench 30.8 对比集第一（厂商自测口径）。",
+   "risk": "前三名差距仅 1.3–1.5 分，噪声可改名次；Toolathlon-Verified、APEX-Agents 落后 Fable 5 甚至 Opus 4.8；MCPMark/Claw/OSWorld 三项 K3 全部缺席；第三方框架有 tool_calls 协议兼容前科（k2.5）。",
+   "promptAdvice": "在系统提示中显式列出可用工具、调用预算与终止条件；接入第三方 agent 框架前先做协议兼容测试。",
+   "evidenceIds": [
+    "IND-04",
+    "AGT-05",
+    "AGT-03",
+    "AGT-09",
+    "AGT-17"
+   ]
+  },
+  {
+   "scene": "多小时持续运行",
+   "benefit": "K2.6 已有 12–13 小时连续执行、4,000+ 工具调用的官方记录；K3 官方演示 24h 内核优化、48h 芯片设计；第三方上手 4 小时重度使用约耗 15% 配额。",
+   "risk": "24h/48h 官方案例均无公开轨迹可核；输出速度 62 tok/s（AA 实测）、每次主要交互 10–15 分钟（Terry Lurie 测试）；配额耐用说法样本量不足。",
+   "promptAdvice": "为长任务设定检查点、时间与 token 预算上限；关键节点要求模型自报进度与剩余计划。",
+   "evidenceIds": [
+    "AGT-14",
+    "OFF-06",
+    "OFF-08",
+    "AGT-18",
+    "USR-19",
+    "IND-06"
+   ]
+  },
+  {
+   "scene": "自动改变方案",
+   "benefit": "官方知识工作案例显示长时程自主推进能力（ASIC 行研网站 120+ 轮递归自我改进、2,800+ 次搜索抓取）。",
+   "risk": "官方自认「过度主动」——偏重长时程困难任务的训练使其在小问题或意图模糊时可能替用户做意外决定；该案例为官方精选最佳。",
+   "promptAdvice": "按官方建议在 system prompt 或 AGENTS.md 中显式约束决策边界：哪些改动可自主、哪些必须先问。",
+   "evidenceIds": [
+    "OFF-17",
+    "AGT-16",
+    "OFF-10",
+    "USR-12"
+   ]
+  },
+  {
+   "scene": "未经确认采取行动",
+   "benefit": "减少人工干预是其名义收益，但证据库中没有支持「可放心不确认」的正面证据。",
+   "risk": "官方自认过度主动与 UX 差距；幻觉率疑从 K2.6 的 39% 升至 51%（AA 转引口径待核）；简单提示也会消耗上万推理 token。",
+   "promptAdvice": "对不可逆/对外可见动作（发消息、改生产配置、下单）设置人工确认门；低风险探索类动作可放权但留日志。",
+   "evidenceIds": [
+    "OFF-17",
+    "REA-08",
+    "USR-15",
+    "USR-01",
+    "IND-06"
+   ]
+  }
+ ],
+ "conclusionBranches": {
+  "branches": [
+   {
+    "branch": "daily",
+    "label": "日常任务",
+    "text": "K3 已经足够强，模型差距通常小于使用方式带来的差距。",
+    "evidenceIds": [
+     "IND-01",
+     "IND-04",
+     "MED-06",
+     "IND-06",
+     "USR-01"
+    ]
+   },
+   {
+    "branch": "complex",
+    "label": "复杂任务",
+    "text": "K3 值得作为主力候选，但应检查稳定性、成本和工具兼容性。",
+    "evidenceIds": [
+     "CODE-04",
+     "IND-09",
+     "OFF-17",
+     "IND-06",
+     "AGT-17",
+     "CTX-13"
+    ]
+   },
+   {
+    "branch": "extreme",
+    "label": "极限任务",
+    "text": "最强闭源模型的最后一段优势依然重要，不能仅凭官方跑分替代。",
+    "evidenceIds": [
+     "REA-02",
+     "OFF-04",
+     "USR-15",
+     "CODE-07",
+     "RES-19"
+    ]
+   }
+  ],
+  "footer": {
+   "fixedLine": "证据截至 2026-07-17（Kimi K3 发布第 1 天）；本页每一个数字都可以回到证据条目逐条复核。",
+   "finePrint": "本页为结构化证据地图的叙事化呈现：来源聚类与置信度评分是机械启发规则（见 methodology.md），不是真值，也不构成购买建议；官方分数均为厂商自测，冲突口径全部保留、未做裁决。"
+  }
+ },
+ "stats": {
+  "totalClusters": 63,
+  "officialClusters": 5,
+  "independentClusters": 56,
+  "conflictPoints": 36
+ },
+ "heroJudgments": [
+  "K3 在开放权重口径下进入综合智能第一梯队（AA 智能指数第 4）；编程、Agent 自动化与知识工作任务有官方与独立来源双向证据支撑。",
+  "视觉、深度研究、推理三个维度证据中等：MMMU-Pro 等个别指标官方与独立互证一致，但多数对比项落后 GPT-5.6 Sol 或 Claude Fable 5，HLE 是官方自认的最大短板。",
+  "长上下文实际检索质量、幻觉率是否退化、低思考档表现等关键问题暂无足够证据；研究截止 2026-07-17（K3 发布第 1 天），多数分数为厂商自测。"
+ ]
+};
+
+</script>
+<script>
+(function(){
+"use strict";
+var RM=false;
+try{RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+document.documentElement.classList.add("js");
+function $(s,c){return (c||document).querySelector(s);}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+/* ---------- 第一幕：能力跃迁装置 ---------- */
+var dev=$("#dev");
+if(dev){
+var note=$("#devNote"),conv=$("#devConv"),layers=$$(".layer",dev);
+function light(btn,upd){
+btn.setAttribute("aria-pressed","true");
+if(upd!==false&&note){
+note.textContent="";
+var b=document.createElement("b");
+b.textContent=btn.getAttribute("data-name")+"：最早出现于 "+btn.getAttribute("data-birth")+"。";
+note.appendChild(b);
+note.appendChild(document.createTextNode(btn.getAttribute("data-note")));
+}}
+layers.forEach(function(btn){
+btn.addEventListener("mouseenter",function(){light(btn);});
+btn.addEventListener("focus",function(){light(btn);});
+btn.addEventListener("click",function(){light(btn);});
+});
+if("IntersectionObserver" in window){
+var io=new IntersectionObserver(function(es){
+es.forEach(function(en){
+if(en.isIntersecting){io.disconnect();
+layers.forEach(function(btn,i){setTimeout(function(){light(btn,i===layers.length-1);},RM?0:i*280);});
+}});
+},{threshold:.35});
+io.observe(dev);
+}else{layers.forEach(function(btn){light(btn,false);});}
+var k3=$("#k3col");
+if(k3){k3.addEventListener("click",function(){
+layers.forEach(function(btn,i){setTimeout(function(){light(btn,i===layers.length-1);},RM?0:i*110);});
+if(conv)conv.hidden=false;
+});}
+}
+/* ---------- 第二幕：滚动驱动演进 ---------- */
+var evTrack=$("#evTrack");
+if(evTrack){
+var gens=$$(".evgen"),panels=$$(".genpanel"),finale=$("#evFinale"),cur=-1;
+function setSeg(i){
+if(i===cur)return;cur=i;
+var gi=Math.min(i,4);
+gens.forEach(function(g,j){g.classList.toggle("on",j===gi);g.setAttribute("aria-current",j===gi?"true":"false");});
+panels.forEach(function(p,j){p.classList.toggle("on",j===i);});
+if(finale)finale.classList.toggle("on",i===5);
+}
+var ticking=false;
+function onScr(){
+if(ticking)return;ticking=true;
+window.requestAnimationFrame(function(){
+ticking=false;
+var r=evTrack.getBoundingClientRect();
+var total=r.height-window.innerHeight;
+var p=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+setSeg(Math.min(5,Math.floor(p*6)));
+});
+}
+window.addEventListener("scroll",onScr,{passive:true});
+window.addEventListener("resize",onScr);
+onScr();
+gens.forEach(function(g,j){
+g.addEventListener("click",function(){
+var top=evTrack.getBoundingClientRect().top+window.pageYOffset;
+var total=evTrack.offsetHeight-window.innerHeight;
+window.scrollTo({top:top+total*(j+0.5)/6,behavior:RM?"auto":"smooth"});
+});
+});
+}
+/* ---------- 第三幕：证据矩阵抽屉 ---------- */
+var drawer=$("#drawer"),ovl=$("#ovl"),drBody=$("#drBody"),lastFocus=null;
+function openDrawer(id,opener){
+var tpl=document.getElementById("dt-"+id);
+if(!tpl||!drawer)return;
+drBody.textContent="";
+drBody.appendChild(tpl.content.cloneNode(true));
+drawer.classList.add("open");ovl.classList.add("open");
+drawer.setAttribute("aria-hidden","false");ovl.setAttribute("aria-hidden","false");
+document.body.classList.add("lock");
+lastFocus=opener||null;
+var cb=$("#drClose");if(cb)cb.focus();
+}
+function closeDrawer(){
+if(!drawer||!drawer.classList.contains("open"))return;
+drawer.classList.remove("open");ovl.classList.remove("open");
+drawer.setAttribute("aria-hidden","true");ovl.setAttribute("aria-hidden","true");
+document.body.classList.remove("lock");
+if(lastFocus)lastFocus.focus();
+}
+$$(".cell").forEach(function(btn){
+btn.addEventListener("click",function(){openDrawer(btn.getAttribute("data-c"),btn);});
+});
+if(ovl)ovl.addEventListener("click",closeDrawer);
+var dcb=$("#drClose");if(dcb)dcb.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();});
+if(drawer){drawer.addEventListener("keydown",function(e){
+if(e.key!=="Tab")return;
+var f=$$("a[href],button",drawer).filter(function(el){return el.offsetParent!==null;});
+if(!f.length)return;
+var first=f[0],last=f[f.length-1];
+if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault();}
+else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault();}
+});}
+/* ---------- 第四幕：Benchmark 舞台 ---------- */
+var tabs=$$(".btab"),bpanels=$$(".bchart");
+function selB(i){
+tabs.forEach(function(t,j){t.classList.toggle("on",j===i);t.setAttribute("aria-selected",j===i?"true":"false");});
+bpanels.forEach(function(p,j){p.classList.toggle("on",j===i);});
+}
+tabs.forEach(function(t,i){
+t.addEventListener("click",function(){selB(i);});
+t.addEventListener("keydown",function(e){
+if(e.key==="ArrowRight"){var n=(i+1)%tabs.length;selB(n);tabs[n].focus();e.preventDefault();}
+if(e.key==="ArrowLeft"){var p=(i+tabs.length-1)%tabs.length;selB(p);tabs[p].focus();e.preventDefault();}
+});
+});
+var cmp=$("#cmpTgl"),act4=$("#act4");
+if(cmp&&act4){cmp.addEventListener("click",function(){
+var on=cmp.getAttribute("aria-checked")==="true";
+cmp.setAttribute("aria-checked",on?"false":"true");
+act4.classList.toggle("cmp-on",!on);
+});}
+/* ---------- 第五幕：双面刻度 ---------- */
+var spT=$("#spTrack"),spH=$("#spHandle"),cards=$$(".scenecard"),sdots=$$(".sp-dot"),scur=0,drag=false;
+function setScene(i){
+i=Math.max(0,Math.min(5,i));scur=i;
+if(spH){spH.style.left=(i*20)+"%";spH.setAttribute("aria-valuenow",String(i+1));spH.setAttribute("aria-valuetext",spH.getAttribute("data-n"+i)||"");}
+cards.forEach(function(c,j){c.classList.toggle("on",j===i);});
+sdots.forEach(function(d,j){d.classList.toggle("on",j===i);});
+}
+function pctToIdx(x){
+var r=spT.getBoundingClientRect();
+var p=Math.min(1,Math.max(0,(x-r.left)/r.width));
+return Math.round(p*5);
+}
+if(spT){
+spT.addEventListener("pointerdown",function(e){
+drag=true;spT.classList.add("drag");
+try{spT.setPointerCapture(e.pointerId);}catch(_){}
+setScene(pctToIdx(e.clientX));e.preventDefault();
+});
+spT.addEventListener("pointermove",function(e){if(drag)setScene(pctToIdx(e.clientX));});
+spT.addEventListener("pointerup",function(e){drag=false;spT.classList.remove("drag");try{spT.releasePointerCapture(e.pointerId);}catch(_){}});
+spT.addEventListener("pointercancel",function(){drag=false;spT.classList.remove("drag");});
+}
+if(spH){spH.addEventListener("keydown",function(e){
+if(e.key==="ArrowLeft"){setScene(scur-1);e.preventDefault();}
+if(e.key==="ArrowRight"){setScene(scur+1);e.preventDefault();}
+if(e.key==="Home"){setScene(0);e.preventDefault();}
+if(e.key==="End"){setScene(5);e.preventDefault();}
+});}
+/* ---------- 第六幕：结论分岔器 ---------- */
+var brs=$$(".branch"),bdets=$$(".bdetail");
+brs.forEach(function(b,i){
+b.addEventListener("click",function(){
+brs.forEach(function(x,j){x.classList.toggle("on",j===i);x.classList.toggle("dim",j!==i);x.setAttribute("aria-pressed",j===i?"true":"false");});
+bdets.forEach(function(d,j){d.classList.toggle("on",j===i);});
+});
+});
+/* ---------- 章节进度点 ---------- */
+var pdots=$$(".pdot");
+if("IntersectionObserver" in window&&pdots.length){
+var pio=new IntersectionObserver(function(es){
+es.forEach(function(en){
+if(en.isIntersecting){
+var id="#"+en.target.id;
+pdots.forEach(function(d){d.classList.toggle("on",d.getAttribute("href")===id);});
+}});
+},{rootMargin:"-40% 0px -55% 0px"});
+$$("section.act").forEach(function(a){pio.observe(a);});
+}
+})();
+</script>
+</body>
+</html>

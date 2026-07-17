@@ -1,0 +1,60 @@
+﻿source_id,name,publisher_or_author,url,pub_date,access_date,grade,type,used_in_evidence,notes
+S001,Kimi K3 官方技术博客,Moonshot AI（月之暗面）,https://www.kimi.com/blog/kimi-k3,2026-07-17（官方博客列表页标注；X 帖为 2026-07-16，系时区差异）,2026-07-17,A,官方博客,OFF-01|OFF-02|OFF-03|OFF-04|OFF-05|OFF-06|OFF-07|OFF-08|OFF-09|OFF-10|OFF-11|OFF-12|OFF-15|OFF-16|OFF-17|OFF-18|OFF-20|API-01|EVO-10|EVO-11|EVO-13|CODE-01|CODE-08|CODE-09|CODE-10|CODE-14|AGT-01|AGT-03|AGT-04|AGT-05|AGT-06|AGT-07|AGT-12|AGT-13|AGT-16|AGT-20|VIS-01|VIS-02|VIS-04|RES-01|RES-02|RES-04|RES-06|RES-08|RES-09|RES-10|RES-11|RES-12|RES-15|CTX-01|CTX-07|CTX-08|CTX-17|REA-01|REA-02|REA-03|REA-05|REA-06|REA-07|REA-08,含未验证内容；含转引/镜像/二手数据
+S002,Tech Startups,Moonshot AI 官方 X 账号 Kimi.ai (@Kimi_Moonshot),x.com 原帖（含图片 pic.twitter.com/eFHEbdxn3P）,2026-07-16（帖署名）,2026-07-17,A,媒体报道,OFF-13,部分页面未能打开
+S003,Kimi API 开放平台官方文档,Moonshot AI（Kimi API Platform）,https://platform.kimi.ai/docs/guide/kimi-k3-quickstart,2026-07-17（搜索结果显示 16 小时前更新，与发布同步）,2026-07-17,A,API文档,OFF-14|API-02|API-03|API-04|API-05|API-06|API-07|API-08|API-10|API-11|EVO-03|EVO-04|VIS-03|CTX-02|CTX-03|CTX-09,部分页面未能打开
+S004,AIReiter（API 聚合站博客）,aireiter.com（多语言站点）；Tech Startups,https://aireiter.com/zh/blog/kimi-k3,2026-07-17（aireiter 中文站）；2026-07-16（Tech Startups）,2026-07-17,C,媒体实测,OFF-19|API-16|API-17|CODE-15|AGT-18|VIS-14|CTX-14,
+S005,Kimi Code 官方文档,Moonshot AI / Kimi Code,https://www.kimi.com/code/docs/kimi-code/models.html,2026-07（随 K3 发布上线）,2026-07-17,A,API文档,API-09|USR-11,
+S006,MoonshotAI GitHub 组织,"Moonshot AI（Kimi Team）；FlashKDA 署名 Yutian Chen, Zhiyuan Li, Yucheng Wang, Ming Wei",https://github.com/MoonshotAI/Kimi-Linear,2025-10-29 / 2026-03-15 / 2026-04-20,2026-07-17,A,官方GitHub,API-12|API-13|API-14|EVO-01|EVO-02,部分页面未能打开
+S007,LearnKu（转载 V2EX）,"V2EX 用户""六月的风""（转 www.v2ex.com/t/1227856）；juejin.cn 作者；IT之家",https://learnku.com/articles/92795,2026-07-16/17,2026-07-17,C,社媒/论坛,API-15|USR-10,
+S008,dev.to（tokenmixai）,tokenmixai（dev.to 作者）；其中输出量数据转引自 Artificial Analysis,https://dev.to/tokenmixai/i-did-the-math-on-kimi-k3-the-15-output-price-isnt-the-whole-cost-story-3b21,2026-07-17,2026-07-17,C,个人博客,API-18,含转引/镜像/二手数据
+S009,Kimi K2.5 官方技术博客,Moonshot AI,https://www.kimi.com/blog/kimi-k2-5,2026-01-27（官网模型页明确写明）,2026-07-17,A,官方博客,EVO-05|VIS-05|CTX-10,
+S010,TheRouter.ai 聚合站,TheRouter.ai（第三方聚合站）,https://therouter.ai/zh/models/moonshot--kimi-k2/,页面标注条目日期 2025-09-22（页面本身抓取于 2026-07-17）,2026-07-17,D,聚合站,EVO-06,
+S011,Kimi K2.6 官方技术博客,Moonshot AI；remio.ai；财新,https://www.kimi.com/blog/kimi-k2-6,2026-04-20（remio；财新报道日期 2026-04-21）,2026-07-17,A,官方博客,EVO-07|EVO-08|CODE-13|AGT-09|AGT-10|AGT-11|AGT-14|AGT-15|REA-04|REA-16,
+S012,Kimi K2.7 Code 官方资源页,Moonshot AI,https://www.kimi.com/resources/kimi-k2-7-code,2026-06-15（segmentfault 引官方发布页日期，https://segmentfault.com/a/1190000047863643）或 2026-06-25（官方定价页标注）——两说并存,2026-07-17,A,官方博客,EVO-09,
+S013,wanflow（万兴科技博客）,wanflow.com；kie.ai（均为第三方）,https://www.wanflow.com/blog/20260717-5,2026-07-17 / 2026-07-15（kie.ai 页面日期早于 K3 发布日，存疑）,2026-07-17,C,媒体报道,EVO-12,含未验证内容
+S014,DeepSWE 官方榜（Datacurve）,Datacurve,https://deepswe.datacurve.ai/,榜单更新 2026-07-16,2026-07-17,B,排行榜,CODE-02|CODE-03,
+S015,Artificial Analysis,Artificial Analysis（独立评测机构）,https://artificialanalysis.ai/evaluations/terminalbench-v2-1,页面持续更新；获取时 2026-07-17,2026-07-17,B,排行榜,CODE-04|CODE-11|AGT-19|VIS-08|VIS-09|CTX-11|CTX-12|REA-09|IND-01|IND-03|IND-04|IND-05|IND-06|USR-15,含未验证内容；含转引/镜像/二手数据；部分页面未能打开
+S016,Vals AI,vals.ai（镜像 ProgramBench 团队的数据）,https://www.vals.ai/benchmarks/programbench,页面标注 Updated 7/14/2026,2026-07-17,B,排行榜,CODE-05|IND-08,部分页面未能打开
+S017,FrontierSWE 官方榜（Proximal）,Proximal,https://www.frontierswe.com/,页面持续更新；Kimi footnote 称其重算截至 2026-07-16,2026-07-17,B,排行榜,CODE-06,
+S018,SWE-Marathon 官方榜（Abundant AI）,Abundant AI（Rishi Desai 等 24 人，含 Harvard/Stanford/UCSB 等）,https://www.swe-marathon.org/,2026-06-05（论文）；榜单持续更新（Grok 4.5、GLM-5.2 标注 NEW）,2026-07-17,B,排行榜,CODE-07,
+S019,NxCode 评测指南,NxCode Team（AI 编程工具厂商，有自身商业立场）,https://www.nxcode.io/resources/news/kimi-k3-benchmarks-coding-agent-evaluation-guide-2026,2026-07-17,2026-07-17,C,媒体实测,CODE-12|RES-13|RES-14|MED-01,含转引/镜像/二手数据；部分页面未能打开
+S020,网易/网易号,爱范儿；网易（转载同稿）,https://www.ifanr.com/1672229,2026-07-17,2026-07-17,A,媒体报道,CODE-16|RES-16|REA-15|IND-02|MED-12|USR-12,
+S021,BenchLM 聚合榜,BenchLM.ai,https://benchlm.ai/benchmarks/browseComp,2026-07-16,2026-07-17,B,排行榜,AGT-02|AGT-08|RES-07|REA-10|REA-11|IND-09|IND-10|IND-11|IND-12|IND-13|IND-16|MED-10,含转引/镜像/二手数据
+S022,AstrBot 社区 issue,AstrBotDevs/AstrBot 社区（issue 提交者）,https://github.com/AstrBotDevs/AstrBot/issues/5728,2026-03-04,2026-07-17,C,社媒/论坛,AGT-17,
+S023,GitCode 镜像（K2.6 官方模型卡）,Moonshot AI,https://gitcode.com/MoonshotAI/Kimi-K2.6,2026-04（K2.6 发布；页面未标精确日期，第三方报道为 2026-04-20/30）,2026-07-17,A,模型托管,VIS-06,含转引/镜像/二手数据
+S024,MathVision 官方榜,MATH-Vision 团队（NeurIPS DB Track 2024，CUHK 等）,https://mathllm.github.io/mathvision/,榜单持续更新（最新条目日期 2026-04-28）,2026-07-17,B,排行榜,VIS-07,
+S025,kingy.ai 分析博客,"kingy.ai（独立分析博客，注明 ""separates independent evaluation data from Moonshot AI's launch claims""）",https://kingy.ai/blog/kimi-k3-benchmarks-specs-price-fable-5-gpt-5-6-sol/,2026-07-16,2026-07-17,B,媒体实测,VIS-10,
+S026,新浪财经/新浪科技,硅星人（周一笑）；智东西,https://finance.sina.cn/stock/jdts/2026-07-17/detail-iniianxe7451387.d.html,2026-07-15/16/17,2026-07-17,C,媒体报道,VIS-11|VIS-12|USR-14,
+S027,AITNTNews/智东西,aitntnews（转述科技记者 Chris 的对比）,https://www.aitntnews.com/newDetail.html?newId=27311,2026-07-16,2026-07-17,D,媒体报道,VIS-13,
+S028,OmniDocBench 官方仓库,OpenDataLab（上海人工智能实验室）；GLM-OCR 仓库社区,https://github.com/opendatalab/OmniDocBench/blob/main/README.md,README 持续更新；issue 为 2026-02-04,2026-07-17,B,排行榜,VIS-15,
+S029,llm-stats.com 聚合榜,"llm-stats.com（独立榜单聚合站，数据标注为""Run independently by Artificial Analysis""）",https://llm-stats.com/benchmarks/gdpval-aa,"页面标注""Last updated July 17, 2026""",2026-07-17,B,排行榜,RES-03|IND-14,部分页面未能打开
+S030,OfficeChai,OfficeChai（印度科技媒体）,https://officechai.com/ai/kimi-k3-places-third-right-behind-fable-5-and-gpt-5-6-sol-on-artificial-analysis-intelligence-index/,2026-07-16,2026-07-17,C,媒体报道,RES-05,含转引/镜像/二手数据
+S031,Kimi 官方帮助文档,Kimi / Moonshot AI 官方帮助中心,https://www.kimi.com/zh-cn/help/deep-research/deep-research-overview,2026-07-13（页面更新）,2026-07-17,A,API文档,RES-17,
+S032,腾讯云开发者社区,腾讯云开发者社区专栏作者（微信公众号同步）,https://cloud.tencent.com/developer/article/2652153,2025-06-29（原始发表）,2026-07-17,C,媒体实测,RES-18,
+S033,MindStudio 博客,MindStudio（AI 工具公司博客）,https://www.mindstudio.ai/blog/humanities-last-exam-benchmark-score-inflation-explained,2026-04-07,2026-07-17,C,媒体报道,RES-19,
+S034,Latent Space AINews,Moonshot AI（@Kimi_Moonshot）；转引：Latent Space AINews（Swyx 团队）、LearnKu,https://www.latent.space/p/ainews-kimi-k3-28t-a50b-the-largest （转引页面）,2026-07-16（原帖）；2026-07-17（转引）,2026-07-17,A,媒体报道,CTX-04|CTX-16|MED-04|MED-05|MED-07,含转引/镜像/二手数据
+S035,arXiv 论文,"Kimi Team / Moonshot AI（Yu Zhang, Zongyu Lin, …, Zhilin Yang, Yulun Du 等）",https://arxiv.org/abs/2510.26692,2025-10-30（v1）；2025-11-01（v2）,2026-07-17,A,论文,CTX-05|CTX-06,含转引/镜像/二手数据
+S036,Build Fast with AI,Build Fast with AI（博主 Satvik 团队媒体）,https://www.buildfastwithai.com/blogs/kimi-k3-review,2026-07-17,2026-07-17,C,媒体实测,CTX-13|MED-06,
+S037,VRAMCalculator.com,VRAMCalculator.com,https://vramcalculator.com/kimi-k3-vram-requirements/,2026-07-16,2026-07-17,C,媒体实测,CTX-15,
+S038,LiveBench,LiveBench（Colin White 等，ICLR 2025 Spotlight）,https://livebench.ai/,最新数据 release 2026-06-25,2026-07-17,B,排行榜,REA-12|IND-15,
+S039,MathArena（ETH Zurich）,MathArena（ETH Zurich，Jasper de Koninck 等）,https://matharena.ai/,持续更新,2026-07-17,B,排行榜,REA-13,
+S040,DataLearner 模型页,DataLearner AI,https://www.datalearner.com/ai-models/pretrained-models/kimi-k3,2026-07-16（2026-07-17 08:50 更新）,2026-07-17,C,聚合站,REA-14,含转引/镜像/二手数据
+S041,rohitai.com（独立开发者分析）,Rohit Ramachandran（rohitai.com），原始实测者 Simon Willison,https://rohitai.com/blog/kimi-k3-open-model-harness-contract,2026-07-17,2026-07-17,C,个人博客,IND-07,含转引/镜像/二手数据
+S042,虎嗅,"虎嗅（huxiu.com），测试中视频作者为其朋友""童佟""",https://www.huxiu.com/article/4875973.html,2026-07-17,2026-07-17,C,媒体实测,MED-02,
+S043,Simon Willison 博客,Simon Willison（simonwillison.net，Django 联创、独立开发者）,https://simonwillison.net/2026/Jul/16/kimi-k3/,2026-07-16,2026-07-17,C,个人博客,MED-03|USR-01,
+S044,快科技,快科技（news.mydrivers.com）,https://news.mydrivers.com/blog/20260716.htm,2026-07-16,2026-07-17,D,媒体报道,MED-08,
+S045,VentureBeat,VentureBeat,https://venturebeat.com/technology/chinas-moonshot-ai-releases-kimi-k3-the-largest-open-source-model-ever-rivaling-top-u-s-systems,2026-07-16（检索页显示 2026-07-17 有更新）,2026-07-17,C,媒体报道,MED-09,
+S046,SegmentFault,SegmentFault 思否（segmentfault.com）,https://segmentfault.com/a/1190000048036122,2026-07-17,2026-07-17,C,媒体报道,MED-11,
+S047,极客公园,极客公园（geekpark.net）,https://www.geekpark.net/news/367409,2026-07-17,2026-07-17,C,媒体报道,MED-13,
+S048,博客园,博客园转载（cnblogs.com/htai；原文另有 CSDN AI 编程社区版本）,https://www.cnblogs.com/htai/p/21559329,2026-07-16,2026-07-17,C,自媒体,MED-14,
+S049,Modem Guides,Modem Guides（modemguides.com）,https://www.modemguides.com/blogs/ai-infrastructure/run-kimi-k3-locally-hardware-reality-check,2026-07-16,2026-07-17,C,媒体报道,MED-15,
+S050,FelloAI,FelloAI（felloai.com）,https://felloai.com/kimi-k3/,2026-07-17,2026-07-17,C,媒体报道,MED-16,
+S051,LinkLoot,LinkLoot（linkloot.io）,https://linkloot.io/blog/moonshot-kimi-k3-2-8t-july-27-weights,2026-07-17,2026-07-17,C,媒体报道,MED-17,
+S052,Hacker News,Hacker News 用户 vincent_s 发帖，903 条评论为众多用户,https://news.ycombinator.com/item?id=48935342 （数据经 https://hn.algolia.com/api/v1/items/48935342 读取）,2026-07-16,2026-07-17,C,社媒/论坛,USR-02|USR-03|USR-04|USR-05|USR-17|USR-18,含转引/镜像/二手数据
+S053,GMI Cloud 博客,GMI Cloud（转述）；原作者为 r/kimi 匿名用户,https://www.gmicloud.ai/zh-tw/blog/kimi-k3-is-here-to-topple-gpt-and-claude-is-it-that-good,2026-07-17,2026-07-17,C,媒体报道,USR-06|USR-07,含转引/镜像/二手数据
+S054,techtwitter（X 趋势存档）,Ethan Mollick（@emollick）,https://www.techtwitter.com/twitter-trending/2026-07-16 （原推 URL 未获得）,2026-07-16,2026-07-17,D,社媒/论坛,USR-08,含未验证内容
+S055,V2EX,V2EX 用户（楼主及 as9567585、chendy、wweir、jetsung 等 5 条回复）,https://global.v2ex.co/t/1227326,2026-07-14/15（发布前）,2026-07-17,D,社媒/论坛,USR-09,
+S056,Vetted Consumer,Thomas Newkirk / Vetted Consumer,https://vettedconsumer.com/kimi-k3-the-largest-open-model-ever-2-8t-params-and-why-almost-no-one-can-run-it-locally/,2026-07-17,2026-07-17,C,媒体实测,USR-13,
+S057,Web Reactiva（西语开发者媒体）,"Web Reactiva（西班牙开发者媒体，引用 HN""Kimi K3 is now live""帖、r/singularity""Chinese Fable 5 is here""帖、36kr）",https://www.webreactiva.com/blog/kimi-k3,2026-07-16,2026-07-17,C,媒体报道,USR-16,
+S058,Generative AI Review（Terry Lurie）,Terry Lurie（独立博主，持续做同系列模型对比）,https://generative-ai.review/2026/07/kimi-k3-rush-test-vs-claude-fable/,2026-07-17,2026-07-17,C,媒体实测,USR-19,
+S059,搜狐,多为匿名 X/V2EX 用户；聚合报道,"https://www.80aj.com/2026/04/30/glm-5-agent-free/ （文中""挑战前端极限""节）",2026-07-15 至 2026-07-17,2026-07-17,D,媒体报道,USR-20,

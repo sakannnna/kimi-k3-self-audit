@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimi K3 能力证据地图 · 六幕叙事</title>
+<meta name="description" content="Kimi K3 能力证据地图：能力跃迁、五代演进、证据矩阵、Benchmark 口径、自主性刻度与分层结论。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23d9cf8a'/%3E%3C/svg%3E">
+<style>
+:root{
+--bg-0:#0e0f11;--bg-1:#14161a;--bg-2:#1b1e23;--line:#262a30;--line-2:#3a3f47;
+--ink-0:#e9e5db;--ink-1:#b3ada0;--ink-2:#7a7466;
+--silver:#c8ccd4;--blue:#8fa8bd;--moon:#d9cf8a;--red:#b26a5e;--red-dim:#7c4a43;
+--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+--font-serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+--font-mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+--ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg-0);color:var(--ink-0);font:400 15px/1.8 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+ul{list-style:none;padding:0}
+button{font-family:inherit}
+svg{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--moon);outline-offset:2px;border-radius:4px}
+a{color:var(--blue)}
+.kicker{font:11px var(--font-mono);letter-spacing:.22em;color:var(--ink-2);margin-bottom:16px}
+.act{padding:112px 0;position:relative}
+.act-title{font:700 clamp(24px,3.2vw,34px)/1.35 var(--font-serif);margin-bottom:14px}
+.act-title.center{text-align:center}
+.lead{font-size:15.5px;color:var(--ink-1);max-width:46em;line-height:1.8}
+.eid{display:inline-block;font:10.5px/1.7 var(--font-mono);color:var(--blue);border:1px solid var(--line-2);border-radius:4px;padding:1px 6px;margin:2px 2px;text-decoration:none;white-space:nowrap}
+.eid:hover{border-color:var(--blue)}
+/* ---------- 第一幕 ---------- */
+.act-hero{padding:0}
+.hero-wrap{display:flex;flex-direction:column;min-height:100vh;padding-top:24px;padding-bottom:56px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:34px}
+.brand{font:12px var(--font-mono);letter-spacing:.15em;color:var(--ink-2)}
+.toplink{font-size:12.5px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.toplink:hover{color:var(--ink-0)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:56px;align-items:center;flex:1}
+.display{font:700 clamp(32px,6vw,60px)/1.25 var(--font-serif)}
+.sub{margin-top:22px;font-size:clamp(15px,1.6vw,18.5px);color:var(--ink-1);line-height:1.85;max-width:27em}
+.status{margin-top:26px;font-size:13.5px;color:var(--ink-2);border-left:2px solid var(--line-2);padding-left:12px;line-height:1.7}
+.scrolldown{margin-top:38px;font-size:12.5px;letter-spacing:.12em;color:var(--ink-2)}
+.dev{background:var(--bg-1);border:1px solid var(--line);border-radius:14px;padding:24px 18px 20px}
+.dev-gens{position:relative;height:20px;margin:0 4px 8px 118px}
+.dev-gens>span,.k3col{position:absolute;transform:translateX(-50%);font:11px var(--font-mono);color:var(--ink-2);white-space:nowrap}
+.k3col{background:none;border:0;border-bottom:1px dashed var(--moon);color:var(--moon);cursor:pointer;padding:0 2px 1px;min-height:22px}
+.layer{display:flex;align-items:center;width:100%;min-height:46px;padding:0 6px;border:0;background:none;cursor:pointer;border-radius:8px;text-align:left}
+.layer:hover,.layer:focus-visible{background:rgba(233,229,219,.04)}
+.lname{flex:0 0 112px;font-size:13.5px;color:var(--ink-1);transition:color .15s}
+.layer[aria-pressed="true"] .lname{color:var(--ink-0)}
+.ltrk{position:relative;flex:1;height:46px}
+.lline{position:absolute;top:23px;right:4%;height:2px;background:var(--line-2);opacity:.45;transition:opacity .2s}
+.layer[aria-pressed="true"] .lline{background:linear-gradient(90deg,var(--silver),var(--moon));opacity:1}
+.ldot{position:absolute;top:18px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--bg-0);border:1.5px solid var(--silver)}
+.layer[aria-pressed="true"] .ldot{background:var(--moon);border-color:var(--moon)}
+.lbirth{position:absolute;top:1px;transform:translateX(-50%);font:10px var(--font-mono);color:var(--moon);opacity:0;transition:opacity .2s;white-space:nowrap}
+.layer[aria-pressed="true"] .lbirth{opacity:1}
+.lend{position:absolute;right:4%;top:20px;width:8px;height:8px;margin-right:-4px;border-radius:50%;background:var(--bg-0);border:1.5px solid var(--line-2)}
+.layer[aria-pressed="true"] .lend{border-color:var(--moon)}
+.dev-note{margin:14px 6px 0;font-size:12.5px;color:var(--ink-2);min-height:3em;line-height:1.65}
+.dev-note b{display:block;color:var(--ink-0);font-weight:600}
+.dev-converge{margin:10px 6px 0;font-family:var(--font-serif);font-size:17px;color:var(--moon)}
+.dev-converge[hidden]{display:none}
+.dev-details{margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+.dev-details li{padding:5px 0;border-top:1px dashed var(--line);line-height:1.65}
+.dev-details b{color:var(--ink-1)}
+html.js .dev-details{display:none}
+/* ---------- 第二幕 ---------- */
+.ev-gens{display:flex;flex-direction:column;gap:4px;width:196px;flex:none}
+.evgen{display:flex;justify-content:space-between;align-items:baseline;background:none;border:0;border-left:2px solid var(--line);padding:9px 14px;cursor:pointer;text-align:left;color:var(--ink-2);transition:border-color .2s}
+.evgen b{font:700 19px var(--font-serif);color:var(--ink-1);transition:color .2s}
+.evgen span{font:11px var(--font-mono)}
+.evgen.on{border-left-color:var(--moon)}
+.evgen.on b{color:var(--moon)}
+.genpanel h3{font:700 26px var(--font-serif);margin-bottom:14px}
+.gdate{font:12px var(--font-mono);color:var(--ink-2);margin-left:8px;letter-spacing:.08em}
+.tag{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px;color:var(--ink-1);line-height:1.65}
+.tlab{flex:none;font:10px var(--font-mono);letter-spacing:.14em;padding:2px 7px;border-radius:99px;border:1px solid var(--line-2)}
+.t-new .tlab{color:var(--moon);border-color:var(--moon)}
+.t-inh .tlab{color:var(--silver)}
+.t-str{border-left:1px solid var(--blue);padding-left:12px;transition:border-left-width .25s var(--ease)}
+.genpanel.on .t-str{border-left-width:3px}
+.t-str .tlab{color:var(--blue);border-color:var(--blue)}
+.t-nf .tlab{color:var(--ink-2);border-style:dashed}
+.t-nf i{display:block;font-style:normal;font-size:12px;color:var(--ink-2)}
+.ev-finale{text-align:center}
+.ring{display:block;width:min(640px,100%);height:auto;margin:0 auto}
+.rl{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.rl-k3{stroke:var(--moon);stroke-width:2}
+.ra{fill:none;stroke:var(--moon);stroke-width:1.5}
+.rn{fill:var(--bg-0);stroke:var(--moon);stroke-width:1.5}
+.rt{fill:var(--ink-1);font:12px var(--font-sans)}
+.rlab{fill:var(--ink-2);font:10px var(--font-mono)}
+.finale-cap{margin-top:16px;font:16.5px var(--font-serif);color:var(--ink-0);line-height:1.8}
+.finale-sub{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.8}
+html.js .ev-track{height:560vh}
+html.js .ev-stage{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;gap:40px;max-width:1200px;margin:0 auto;padding:88px 28px 40px}
+.ev-stage{max-width:1200px;margin:0 auto}
+html.js .ev-panels{position:relative;flex:1;min-width:0;height:min(74vh,660px);overflow-y:auto;scrollbar-width:thin}
+.ev-panels{width:100%}
+html.js .genpanel,html.js .ev-finale{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+html.js .genpanel.on,html.js .ev-finale.on{opacity:1;visibility:visible;transform:none}
+html.js .ev-finale{display:flex;flex-direction:column;justify-content:center}
+html.js .ring .rl,html.js .ring .ra{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .4s var(--ease) var(--d,0s)}
+html.js .ev-finale.on .rl,html.js .ev-finale.on .ra{stroke-dashoffset:0}
+html.js .ring .rn,html.js .ring .rt,html.js .ring .rlab{opacity:0;transition:opacity .3s var(--d,0s)}
+html.js .ev-finale.on .rn,html.js .ev-finale.on .rt,html.js .ev-finale.on .rlab{opacity:1}
+html.js .finale-cap,html.js .finale-sub{opacity:0;transition:opacity .4s 1.1s}
+html.js .ev-finale.on .finale-cap,html.js .ev-finale.on .finale-sub{opacity:1}
+.genpanel{margin-bottom:36px}
+html.js .genpanel{margin-bottom:0;padding-bottom:24px}
+/* ---------- 第三幕 ---------- */
+.mx-concl{font:clamp(17px,2.2vw,22px)/1.75 var(--font-serif);color:var(--ink-0);max-width:35em;margin:18px 0 4px}
+.mx-legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12px;color:var(--ink-2);margin:18px 0 22px}
+.lg{display:inline-block;vertical-align:-2px;margin-right:7px}
+.lg-dot{width:6px;height:6px;border-radius:50%;background:var(--silver)}
+.lg-op{width:13px;height:13px;border:1px solid var(--silver);border-radius:3px;opacity:.45}
+.lg-hatch{width:13px;height:13px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--red-dim) 0 1px,transparent 1px 6px)}
+.lg-gap{width:14px;height:0;border-bottom:2px dashed var(--red);vertical-align:4px}
+.mx-mob{display:none;font-size:12px;color:var(--ink-2);margin:8px 0 14px}
+.mx-row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.mx-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.mx-dim{font-size:13px;color:var(--ink-1)}
+.mx-head{margin-bottom:4px}
+.mx-head .mx-col{font:10.5px var(--font-mono);color:var(--ink-2);text-align:center;letter-spacing:.04em}
+.cell{min-height:56px;background:var(--bg-1);border:1px solid var(--line);border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:3px;transition:border-color .15s,transform .15s}
+.cell:hover{border-color:var(--silver);transform:translateY(-1px)}
+.cell svg{width:44px;height:44px;pointer-events:none}
+.cell svg circle{fill:var(--silver)}
+.cell svg .plus{fill:var(--ink-2);font:9px var(--font-mono)}
+.cell svg .gap{stroke:var(--red);stroke-width:2;stroke-dasharray:3 3;fill:none}
+.mx-hint{font-size:12.5px;color:var(--ink-2);margin-top:16px}
+.mx-fallback{margin-top:20px}
+html.js .mx-fallback{display:none}
+.mx-fb-row{margin-bottom:8px;font-size:13px;color:var(--ink-1)}
+.mx-fb-row summary{cursor:pointer;color:var(--ink-0);padding:7px 0}
+.mdf{border-top:1px dashed var(--line);padding:9px 0 9px 16px;line-height:1.7}
+.mdf b{color:var(--ink-0)}
+.mdf p{margin:4px 0}
+.dj{padding:8px 0;color:var(--ink-0)}
+/* ---------- 抽屉 ---------- */
+.ovl{position:fixed;inset:0;background:rgba(8,9,11,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:60}
+.ovl.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,94vw);background:rgba(20,22,26,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-left:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);transform:translateX(103%);visibility:hidden;transition:transform .25s var(--ease),visibility .25s;z-index:61}
+.drawer.open{transform:none;visibility:visible}
+.dr-close{position:absolute;top:14px;right:14px;width:44px;height:44px;background:none;border:1px solid var(--line-2);border-radius:50%;color:var(--ink-1);font-size:20px;line-height:1;cursor:pointer}
+.dr-close:hover{border-color:var(--silver);color:var(--ink-0)}
+.dr-body{padding:66px 26px 34px;overflow-y:auto;height:100%;overflow-wrap:anywhere}
+.dr-title{font:700 21px var(--font-serif);margin-bottom:14px}
+.dr-judge{font-size:14px;color:var(--ink-0);border-left:2px solid var(--moon);padding-left:12px;line-height:1.75}
+.drawer h4{font:11px var(--font-mono);letter-spacing:.16em;color:var(--ink-2);margin:22px 0 8px}
+.dr-sup li{font-size:13px;color:var(--ink-1);padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.75}
+.dr-sup li.none{color:var(--ink-2)}
+.dr-counter,.dr-cant{font-size:13px;color:var(--ink-1);line-height:1.75}
+.dr-fb{display:block;margin-top:7px;font-size:12px;color:var(--ink-2)}
+.dr-full{display:inline-block;margin-top:26px;color:var(--moon);text-decoration:none;border:1px solid var(--moon);border-radius:8px;padding:10px 18px;font-size:14px}
+.dr-full:hover{background:rgba(217,207,138,.08)}
+body.lock{overflow:hidden}
+/* ---------- 第四幕 ---------- */
+.bc-tools{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:24px 0 8px}
+.btabs{display:flex;flex-wrap:wrap;gap:8px}
+.btab{background:var(--bg-1);border:1px solid var(--line);border-radius:99px;color:var(--ink-1);font:12.5px var(--font-mono);padding:10px 16px;min-height:44px;cursor:pointer;transition:border-color .15s,color .15s}
+.btab:hover{border-color:var(--silver)}
+.btab.on{border-color:var(--moon);color:var(--moon)}
+.sw{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;min-height:44px;padding:4px 2px;color:var(--ink-1)}
+.sw-track{width:40px;height:22px;border-radius:99px;border:1px solid var(--line-2);position:relative;transition:background .25s,border-color .25s;flex:none}
+.sw-dot{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ink-2);transition:transform .25s var(--ease),background .25s}
+.sw[aria-checked="true"] .sw-track{background:rgba(217,207,138,.14);border-color:var(--moon)}
+.sw[aria-checked="true"] .sw-dot{transform:translateX(18px);background:var(--moon)}
+.sw-lab{font-size:13px;white-space:nowrap}
+.bc-legend{font-size:12px;color:var(--ink-2);margin:6px 0 12px}
+.bc-legend .lm{color:var(--moon)}.bc-legend .lb{color:var(--blue)}.bc-legend .ls{color:var(--silver)}
+html.js .bchart{display:none}
+html.js .bchart.on{display:block}
+.bchart{margin-bottom:28px}
+.bc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.bc-head h3{font:700 19px var(--font-serif)}
+.chip{font:10.5px var(--font-mono);letter-spacing:.06em;color:var(--ink-2);border:1px solid var(--line-2);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.ch-off{color:var(--silver);border-style:dashed}
+.ch-ind{color:var(--blue);border-color:var(--blue)}
+.bc-viz{position:relative;background:var(--bg-1);border:1px solid var(--line);border-radius:12px;padding:14px 12px 8px;margin-bottom:10px}
+.bplot{width:100%;height:auto;display:block;transition:opacity .25s}
+#act4.cmp-on .bchart[data-cmp="0"] .bplot{opacity:.15}
+.cmp-notice{display:none;position:absolute;top:42%;left:0;right:0;text-align:center;font-size:13px;color:var(--ink-1);padding:0 28px;line-height:1.7}
+#act4.cmp-on .bchart[data-cmp="0"] .cmp-notice{display:block}
+.tick{fill:var(--ink-2);font:10px var(--font-mono)}
+.tickl{stroke:var(--line-2);stroke-width:1}
+.trk{stroke:var(--line-2);stroke-width:1}
+.ll{stroke:var(--line);stroke-width:1}
+.plab{fill:var(--ink-1);font:11px var(--font-mono)}
+.plab-k3{fill:var(--moon);font-weight:600}
+.p-k3{fill:var(--moon)}
+.p-alt{fill:var(--blue)}
+.p-k26{fill:none;stroke:var(--silver);stroke-width:1.5}
+.p-rv{fill:none;stroke:var(--blue);stroke-width:1.5}
+.closecap rect{fill:var(--bg-2);stroke:var(--line-2)}
+.closecap text{fill:var(--ink-1);font:10px var(--font-sans)}
+.ci{stroke:var(--moon);stroke-width:1;opacity:.7}
+.bc-null{font-size:12.5px;color:var(--ink-2);margin:8px 0;line-height:1.7}
+.bc-meta{display:grid;gap:4px;margin:8px 0}
+.bc-meta li{font-size:12.5px;color:var(--ink-2);line-height:1.65;overflow-wrap:anywhere}
+.bc-cmp{font-size:12.5px;line-height:1.7;padding:10px 12px;border-radius:8px;margin:10px 0}
+.bc-cmp.bad{color:var(--red);background:rgba(178,106,94,.08);border:1px solid rgba(178,106,94,.35)}
+.bc-cmp.ok{color:var(--blue);background:rgba(143,168,189,.08);border:1px solid rgba(143,168,189,.3)}
+.bc-gap{font-size:13px;color:var(--ink-1);line-height:1.75}
+.gapchip{display:inline-block;font:11px var(--font-mono);border-radius:6px;padding:2px 8px;margin-right:8px;border:1px solid var(--line-2)}
+.g-领先{color:var(--moon);border-color:var(--moon)}
+.g-落后{color:var(--red);border-color:var(--red)}
+.g-持平{color:var(--silver)}
+/* ---------- 第五幕 ---------- */
+.duo{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.duo .tr{color:var(--red)}
+.sp-axislab{display:flex;justify-content:space-between;font:11px var(--font-mono);color:var(--ink-2);margin-top:36px;letter-spacing:.1em}
+.sp-track{position:relative;height:88px;margin:0 22px;touch-action:pan-y}
+.sp-line{position:absolute;left:0;right:0;top:30px;height:2px;background:linear-gradient(90deg,var(--silver),var(--moon))}
+.sp-dot{position:absolute;top:24px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--bg-0);transition:border-color .15s,background .15s;pointer-events:none}
+.sp-dot.on{border-color:var(--moon);background:var(--moon)}
+.sp-lab{position:absolute;top:48px;transform:translateX(-50%);font-size:11px;color:var(--ink-2);white-space:nowrap;pointer-events:none}
+.sp-lab.first{transform:none}
+.sp-lab.last{transform:translateX(-100%)}
+.sp-handle{position:absolute;top:9px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--bg-2);border:2px solid var(--moon);cursor:grab;z-index:2;transition:left .18s var(--ease);padding:0}
+.sp-handle::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--moon)}
+.sp-handle:active{cursor:grabbing}
+.sp-track.drag .sp-handle{transition:none}
+.scenecard{margin-top:4px;background:var(--bg-1);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+html.js .scenecard{display:none}
+html.js .scenecard.on{display:block}
+.scenecard{margin-bottom:16px}
+.scenecard h3{font:700 20px var(--font-serif);margin-bottom:10px}
+.scenecard dl>div{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:9px 0;border-top:1px dashed var(--line)}
+.scenecard dt{font-size:12.5px;color:var(--ink-2);padding-top:2px}
+.scenecard dd{font-size:13.5px;color:var(--ink-1);line-height:1.75;overflow-wrap:anywhere}
+.d-risk dt{color:var(--red)}
+.eids{display:flex;flex-wrap:wrap;gap:6px}
+.core{margin:30px auto 0;font:clamp(16px,2vw,20px)/1.85 var(--font-serif);color:var(--ink-0);text-align:center;max-width:38em}
+/* ---------- 第六幕 ---------- */
+.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.branch{min-height:118px;background:var(--bg-1);border:1px solid var(--line);border-radius:12px;padding:24px;font:700 19px var(--font-serif);color:var(--ink-0);cursor:pointer;transition:opacity .3s,border-color .15s}
+.branch:hover{border-color:var(--silver)}
+.branch.on{border-color:var(--moon)}
+.branch.dim{opacity:.4}
+.bdetail{margin-top:26px;text-align:center}
+html.js .bdetail{display:none}
+html.js .bdetail.on{display:block}
+.btext{font-size:17px;color:var(--ink-0);line-height:1.8}
+.bsup{margin-top:8px;font-size:13px;color:var(--ink-2)}
+.finale-line{margin-top:70px;font:700 clamp(20px,2.8vw,30px)/1.75 var(--font-serif);text-align:center;color:var(--ink-0)}
+.fine{max-width:54em;margin:24px auto 0;text-align:center;font-size:12.5px;color:var(--ink-2);line-height:1.85}
+/* ---------- 进度点 / 页脚 ---------- */
+.pdots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:13px}
+.pdot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line-2);background:transparent;display:block;padding:0;transition:background .2s,border-color .2s}
+.pdot:hover{border-color:var(--silver)}
+.pdot.on{background:var(--moon);border-color:var(--moon)}
+.site-footer{border-top:1px solid var(--line);padding:52px 0 78px;text-align:center}
+.evlink{font-size:17px;color:var(--moon);text-decoration:none;border-bottom:1px solid var(--moon)}
+.evlink:hover{background:rgba(217,207,138,.07)}
+.fdate{margin-top:20px;font-size:12.5px;color:var(--ink-2)}
+.ffine{margin:12px auto 0;max-width:52em;font-size:12px;color:var(--ink-2);line-height:1.85}
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+.hero-grid{grid-template-columns:1fr;gap:38px;align-items:start}
+.sub{max-width:36em}
+}
+@media (max-width:720px){
+.wrap{padding:0 18px}
+body{font-size:14.5px}
+.act{padding:72px 0}
+.act-hero{padding:0}
+.hero-wrap{padding-top:18px}
+.topbar{padding-bottom:24px}
+.dev-gens{margin-left:88px}
+.genc{display:none}
+.lname{flex:0 0 82px;font-size:12.5px}
+.pdots{right:7px;gap:11px}
+.pdot{width:6px;height:6px;border-width:1px}
+html.js .ev-stage{flex-direction:column;align-items:stretch;gap:14px;padding:76px 18px 30px}
+.ev-gens{flex-direction:row;width:100%;gap:2px}
+.evgen{flex:1;border-left:0;border-top:2px solid var(--line);padding:6px 2px;flex-direction:column;align-items:center;gap:1px}
+.evgen b{font-size:12.5px}
+.evgen span{font-size:9px}
+.evgen.on{border-top-color:var(--moon)}
+html.js .ev-panels{height:auto;flex:1;min-height:0}
+.genpanel h3{font-size:21px}
+.tag{font-size:12.5px}
+.mx-head{display:none}
+.mx-mob{display:block}
+.mx-row{grid-template-columns:1fr;margin-bottom:14px;gap:4px}
+.mx-dim{font-weight:600;color:var(--ink-0)}
+.mx-cells{display:flex;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.cell{flex:0 0 48px;min-height:48px}
+.drawer{top:auto;bottom:0;width:100%;height:85dvh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(103%)}
+.drawer.open{transform:none}
+.sp-lab{display:none}
+.sp-track{margin:0 14px}
+.scenecard dl>div{grid-template-columns:1fr;gap:3px}
+.branches{grid-template-columns:1fr}
+.branch{min-height:0;padding:20px}
+.duo .tr{width:100%;text-align:right}
+.bc-tools{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="mxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--red-dim)" stroke-width="1"/></pattern></defs></svg>
+<nav class="pdots" aria-label="章节进度">
+<a class="pdot on" href="#act1" aria-label="第一幕：首屏"></a>
+<a class="pdot" href="#act2" aria-label="第二幕：演进轨迹"></a>
+<a class="pdot" href="#act3" aria-label="第三幕：证据矩阵"></a>
+<a class="pdot" href="#act4" aria-label="第四幕：Benchmark 对比"></a>
+<a class="pdot" href="#act5" aria-label="第五幕：自主性刻度"></a>
+<a class="pdot" href="#act6" aria-label="第六幕：结论分岔"></a>
+</nav>
+
+<!-- ================= 第一幕 ================= -->
+<section id="act1" class="act act-hero">
+<div class="wrap hero-wrap">
+<div class="topbar"><span class="brand">KIMI K3 能力证据地图</span><a class="toplink" href="evidence.html">附录：完整证据库</a></div>
+<p class="kicker">第一幕 · ACT 01</p>
+<div class="hero-grid">
+<div class="hero-copy">
+<h1 class="display">K3 真正变化的，<br>不只是跑分</h1>
+<p class="sub">它正在从一个会回答问题的模型，变成一个可以持续完成复杂任务的系统。</p>
+<p class="status">研究截止 K3 发布后第 1 天，官方证据充足，独立验证仍有限。</p>
+<p class="scrolldown" aria-hidden="true">向下滚动，看能力如何逐代汇流 ↓</p>
+</div>
+<div class="dev" id="dev">
+<div class="dev-gens">
+<span style="left:4%">K2</span><span style="left:27%">K2.5</span><span style="left:50%">K2.6</span><span style="left:73%">K2.7<span class="genc"> Code</span></span>
+<button class="k3col" id="k3col" style="left:96%" aria-label="K3：点按点亮全部六层能力">K3</button>
+</div>
+<button class="layer" aria-pressed="false" data-name="长文本" data-birth="早期 Kimi / K2" data-note="长文本处理是 Kimi 的立身之本：K2（2025-07）为 128K 上下文，K2-0905 起 256K，K3 才扩到 100 万 token。">
+<span class="lname">长文本</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:4%"></i><i class="ldot" style="left:4%"></i><i class="lbirth" style="left:4%">K2</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="多模态" data-birth="K2.5" data-note="K2.5（2026-01）是系列首个原生多模态模型（图像输入、视觉编程），多模态不是 K3 首创。">
+<span class="lname">多模态</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:27%"></i><i class="ldot" style="left:27%"></i><i class="lbirth" style="left:27%">K2.5</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="工具调用" data-birth="K2（定位确立）/ K2.5–K2.6（Agent Swarm）" data-note="agentic/工具调用定位在 K2（2025-07）即确立；Agent Swarm 首发于 K2.5（100 子代理/1,500 次调用），K2.6 扩至约 300 子代理。">
+<span class="lname">工具调用</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:4%"></i><i class="ldot" style="left:4%"></i><i class="lbirth" style="left:4%">K2</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="长程执行" data-birth="K2.6（代码专项化=K2.7 Code）" data-note="K2.6（2026-04）已有 12–13 小时连续执行、4,000+ 工具调用与 5 天自主运维案例；K2.7 Code（2026-06）完成代码专项化。">
+<span class="lname">长程执行</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:50%"></i><i class="ldot" style="left:50%"></i><i class="lbirth" style="left:50%">K2.6</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="视觉反馈闭环" data-birth="K3" data-note="「代码↔截图迭代」的 vision in the loop 工作流到 K3 才完整成产品叙事；目前仅官方演示与个别 hands-on 提及，无第三方完整复现。">
+<span class="lname">视觉反馈闭环</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:96%"></i><i class="ldot" style="left:96%"></i><i class="lbirth" style="left:96%">K3</i><i class="lend"></i></span>
+</button>
+<button class="layer" aria-pressed="false" data-name="知识工作交付" data-birth="K3" data-note="交互式行研网站、咨询级报告、科学可视化等知识工作交付物（Kimi Work Widgets/Dashboard）为 K3 代产品化；官方内部评测图无方法披露。">
+<span class="lname">知识工作交付</span><span class="ltrk" aria-hidden="true"><i class="lline" style="left:96%"></i><i class="ldot" style="left:96%"></i><i class="lbirth" style="left:96%">K3</i><i class="lend"></i></span>
+</button>
+<p class="dev-note" id="devNote" aria-live="polite">六层能力自左向右逐代点亮；悬停或点按任意一层，查看它最早出现在哪一代。</p>
+<p class="dev-converge" id="devConv" data-x hidden>K3 的新，在于六层第一次同时到位。</p>
+<details class="dev-details" data-x><summary>六层能力首次出现的代际（静态注）</summary>
+<ul>
+<li><b>长文本</b>｜最早：早期 Kimi / K2——长文本处理是 Kimi 的立身之本：K2（2025-07）为 128K 上下文，K2-0905 起 256K，K3 才扩到 100 万 token。</li>
+<li><b>多模态</b>｜最早：K2.5——K2.5（2026-01）是系列首个原生多模态模型（图像输入、视觉编程），多模态不是 K3 首创。</li>
+<li><b>工具调用</b>｜最早：K2（定位确立）/ K2.5–K2.6（Agent Swarm）——agentic/工具调用定位在 K2（2025-07）即确立；Agent Swarm 首发于 K2.5，K2.6 扩至约 300 子代理。</li>
+<li><b>长程执行</b>｜最早：K2.6（代码专项化=K2.7 Code）——K2.6（2026-04）已有 12–13 小时连续执行、4,000+ 工具调用与 5 天自主运维案例；K2.7 Code（2026-06）完成代码专项化。</li>
+<li><b>视觉反馈闭环</b>｜最早：K3——「代码↔截图迭代」工作流到 K3 才完整成产品叙事；目前仅官方演示与个别 hands-on 提及，无第三方完整复现。</li>
+<li><b>知识工作交付</b>｜最早：K3——交互式行研网站、咨询级报告、科学可视化等交付物（Kimi Work Widgets/Dashboard）为 K3 代产品化；官方内部评测图无方法披露。</li>
+</ul>
+</details>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 第二幕 ================= -->
+<section id="act2" class="act">
+<div class="wrap">
+<p class="kicker">第二幕 · ACT 02</p>
+<h2 class="act-title">五代积累，汇成一个闭环</h2>
+<p class="lead">滚动经过五代模型：每一代真正新增了什么、继承了什么、强化了什么——以及哪些能力常被误记成 K3 首创。</p>
+</div>
+<div class="ev-track" id="evTrack">
+<div class="ev-stage">
+<div class="ev-gens" id="evGens" role="group" aria-label="五代模型，点按跳转">
+<button class="evgen on" data-gen="0"><b>K2</b><span>2025-07</span></button>
+<button class="evgen" data-gen="1"><b>K2.5</b><span>2026-01</span></button>
+<button class="evgen" data-gen="2"><b>K2.6</b><span>2026-04</span></button>
+<button class="evgen" data-gen="3"><b>K2.7 Code</b><span>2026-06</span></button>
+<button class="evgen" data-gen="4"><b>K3</b><span>2026-07</span></button>
+</div>
+<div class="ev-panels" id="evPanels">
+<!--@ACT2_PANELS@-->
+<div class="ev-finale" id="evFinale">
+<!--@RING_SVG@-->
+<p class="finale-cap">单点能力前五代都有了；K3 第一次把它们连成完整执行闭环。</p>
+<p class="finale-sub">理解 → 计划 → 调用工具 → 执行 → 查看结果 → 修改 → 交付，交付再回流到理解。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 第三幕 ================= -->
+<section id="act3" class="act">
+<div class="wrap">
+<p class="kicker">第三幕 · ACT 03</p>
+<h2 class="act-title">证据在哪，缺口就在哪</h2>
+<p class="mx-concl">编程和 Agent 的证据最完整；视觉与知识工作已有较强迹象；100 万上下文的质量证据反而最薄弱。</p>
+<p class="mx-mob">六列依次为：官方规格 / 官方 Benchmark / 独立评测 / 独立复现 / 用户案例 / 失败反例（可左右滑动）。</p>
+<div class="mx-legend" aria-hidden="true">
+<span><i class="lg lg-dot"></i>圆点数＝独立证据簇</span>
+<span><i class="lg lg-op"></i>透明度＝覆盖充分度</span>
+<span><i class="lg lg-hatch"></i>红纹＝口径冲突</span>
+<span><i class="lg lg-gap"></i>红色缺口＝存在重要反例</span>
+</div>
+<div class="mx" role="group" aria-label="证据矩阵：六个能力维度乘以六种来源类型，共三十六格，点按任意格查看详情">
+<div class="mx-row mx-head" aria-hidden="true"><div class="mx-dim"></div><div class="mx-cells">
+<span class="mx-col">官方规格</span><span class="mx-col">官方Benchmark</span><span class="mx-col">独立评测</span><span class="mx-col">独立复现</span><span class="mx-col">用户案例</span><span class="mx-col">失败反例</span>
+</div></div>
+<!--@MATRIX_ROWS@-->
+</div>
+<p class="mx-hint">点按任意一格，查看该格的一句判断、两条支持、一条反例与「它不能证明什么」。Esc 关闭。</p>
+<div class="mx-fallback" data-x>
+<!--@MATRIX_DETAILS@-->
+</div>
+</div>
+</section>
+
+<!-- ================= 第四幕 ================= -->
+<section id="act4" class="act">
+<div class="wrap">
+<p class="kicker">第四幕 · ACT 04</p>
+<h2 class="act-title">只看 6 个，看清口径</h2>
+<p class="lead">52 项评测里只保留 6 项：每一项都标注口径、Harness 与思考档；点图量程固定，不按最大值归一，多数相邻差距其实只是「接近」。</p>
+<div class="bc-tools">
+<div class="btabs" role="tablist" aria-label="六个代表性 Benchmark">
+<!--@BENCH_TABS@-->
+</div>
+<button class="sw" id="cmpTgl" role="switch" aria-checked="false"><span class="sw-track" aria-hidden="true"><span class="sw-dot"></span></span><span class="sw-lab">只看可比结果</span></button>
+</div>
+<p class="bc-legend"><span class="lm">●</span> K3 主值　<span class="lb">●</span> K3 其他口径　<span class="ls">○</span> 前代模型　<span class="lb">○</span> 对手模型；｜差值｜&lt;2 个百分点标「接近」。</p>
+<div class="bstage">
+<!--@BENCH_PANELS@-->
+</div>
+</div>
+</section>
+<!-- ================= 第五幕 ================= -->
+<section id="act5" class="act">
+<div class="wrap">
+<p class="kicker">第五幕 · ACT 05</p>
+<div class="duo"><h2 class="act-title tl">它能够持续执行</h2><h2 class="act-title tr">它也更容易自作主张</h2></div>
+<p class="lead">同一个自主性刻度，向左是省力的助手，向右是失控的风险源。拖动或点按刻度，查看六个场景。</p>
+<div class="sp-axislab" aria-hidden="true"><span>被动执行</span><span>高度自主</span></div>
+<div class="sp-track" id="spTrack">
+<i class="sp-line" aria-hidden="true"></i>
+<i class="sp-dot on" style="left:0%" aria-hidden="true"></i><i class="sp-dot" style="left:20%" aria-hidden="true"></i><i class="sp-dot" style="left:40%" aria-hidden="true"></i><i class="sp-dot" style="left:60%" aria-hidden="true"></i><i class="sp-dot" style="left:80%" aria-hidden="true"></i><i class="sp-dot" style="left:100%" aria-hidden="true"></i>
+<span class="sp-lab first" style="left:0%" aria-hidden="true">搜集资料</span>
+<span class="sp-lab" style="left:20%" aria-hidden="true">修改代码</span>
+<span class="sp-lab" style="left:40%" aria-hidden="true">自动调用工具</span>
+<span class="sp-lab" style="left:60%" aria-hidden="true">多小时持续运行</span>
+<span class="sp-lab" style="left:80%" aria-hidden="true">自动改变方案</span>
+<span class="sp-lab last" style="left:100%" aria-hidden="true">未经确认采取行动</span>
+<button class="sp-handle" id="spHandle" role="slider" style="left:0%" aria-label="自主性刻度：用左右方向键或拖动切换六个场景" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="搜集资料" data-n0="搜集资料" data-n1="修改代码" data-n2="自动调用工具" data-n3="多小时持续运行" data-n4="自动改变方案" data-n5="未经确认采取行动"></button>
+</div>
+<div class="sp-scenes" id="spScenes">
+<!--@SCENE_CARDS@-->
+</div>
+<p class="core">K3 的进步并不只是「更聪明」，而是拥有了更大的行动范围；这同时提高了生产力和失控成本。</p>
+</div>
+</section>
+<!-- ================= 第六幕 ================= -->
+<section id="act6" class="act">
+<div class="wrap">
+<p class="kicker">第六幕 · ACT 06</p>
+<h2 class="act-title center">你真正需要完成的任务是什么？</h2>
+<p class="lead" style="text-align:center;margin:0 auto">按任务分层，而不是按跑分焦虑。</p>
+<div class="branches" role="group" aria-label="三种任务类型，点按切换结论">
+<!--@BRANCH_BTNS@-->
+</div>
+<!--@BRANCH_DETAILS@-->
+<p class="finale-line">K3 未必是世界上最强的模型，但它让大量中文用户第一次能够低门槛使用接近前沿的完整能力。</p>
+<p class="fine">这是基于可获得性、成本、任务完成率和证据现状得出的综合判断，不是任何单一 Benchmark 能够证明的事实。</p>
+</div>
+</section>
+<footer class="site-footer">
+<div class="wrap">
+<a class="evlink" href="evidence.html">进入完整证据库 →</a>
+<p class="fdate">证据截至 2026-07-17（Kimi K3 发布第 1 天）；本页每一个数字都可以回到证据条目逐条复核。</p>
+<p class="ffine">本页为独立研究整理，与月之暗面无任何隶属或商业关系；来源聚类与置信度评分是机械启发规则（见 methodology.md），不是真值，也不构成购买建议；官方分数均为厂商自测，冲突口径全部保留、未做裁决。</p>
+</div>
+</footer>
+<!-- ================= 抽屉 ================= -->
+<div class="ovl" id="ovl" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="证据格详情" aria-hidden="true">
+<button class="dr-close" id="drClose" aria-label="关闭详情（Esc）">×</button>
+<div class="dr-body" id="drBody"></div>
+</aside>
+<!--@DRAWER_TEMPLATES@-->
+<script src="story_data.js"></script>
+<script>
+(function(){
+"use strict";
+var RM=false;
+try{RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+document.documentElement.classList.add("js");
+function $(s,c){return (c||document).querySelector(s);}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+/* ---------- 第一幕：能力跃迁装置 ---------- */
+var dev=$("#dev");
+if(dev){
+var note=$("#devNote"),conv=$("#devConv"),layers=$$(".layer",dev);
+function light(btn,upd){
+btn.setAttribute("aria-pressed","true");
+if(upd!==false&&note){
+note.textContent="";
+var b=document.createElement("b");
+b.textContent=btn.getAttribute("data-name")+"：最早出现于 "+btn.getAttribute("data-birth")+"。";
+note.appendChild(b);
+note.appendChild(document.createTextNode(btn.getAttribute("data-note")));
+}}
+layers.forEach(function(btn){
+btn.addEventListener("mouseenter",function(){light(btn);});
+btn.addEventListener("focus",function(){light(btn);});
+btn.addEventListener("click",function(){light(btn);});
+});
+if("IntersectionObserver" in window){
+var io=new IntersectionObserver(function(es){
+es.forEach(function(en){
+if(en.isIntersecting){io.disconnect();
+layers.forEach(function(btn,i){setTimeout(function(){light(btn,i===layers.length-1);},RM?0:i*280);});
+}});
+},{threshold:.35});
+io.observe(dev);
+}else{layers.forEach(function(btn){light(btn,false);});}
+var k3=$("#k3col");
+if(k3){k3.addEventListener("click",function(){
+layers.forEach(function(btn,i){setTimeout(function(){light(btn,i===layers.length-1);},RM?0:i*110);});
+if(conv)conv.hidden=false;
+});}
+}
+/* ---------- 第二幕：滚动驱动演进 ---------- */
+var evTrack=$("#evTrack");
+if(evTrack){
+var gens=$$(".evgen"),panels=$$(".genpanel"),finale=$("#evFinale"),cur=-1;
+function setSeg(i){
+if(i===cur)return;cur=i;
+var gi=Math.min(i,4);
+gens.forEach(function(g,j){g.classList.toggle("on",j===gi);g.setAttribute("aria-current",j===gi?"true":"false");});
+panels.forEach(function(p,j){p.classList.toggle("on",j===i);});
+if(finale)finale.classList.toggle("on",i===5);
+}
+var ticking=false;
+function onScr(){
+if(ticking)return;ticking=true;
+window.requestAnimationFrame(function(){
+ticking=false;
+var r=evTrack.getBoundingClientRect();
+var total=r.height-window.innerHeight;
+var p=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+setSeg(Math.min(5,Math.floor(p*6)));
+});
+}
+window.addEventListener("scroll",onScr,{passive:true});
+window.addEventListener("resize",onScr);
+onScr();
+gens.forEach(function(g,j){
+g.addEventListener("click",function(){
+var top=evTrack.getBoundingClientRect().top+window.pageYOffset;
+var total=evTrack.offsetHeight-window.innerHeight;
+window.scrollTo({top:top+total*(j+0.5)/6,behavior:RM?"auto":"smooth"});
+});
+});
+}
+/* ---------- 第三幕：证据矩阵抽屉 ---------- */
+var drawer=$("#drawer"),ovl=$("#ovl"),drBody=$("#drBody"),lastFocus=null;
+function openDrawer(id,opener){
+var tpl=document.getElementById("dt-"+id);
+if(!tpl||!drawer)return;
+drBody.textContent="";
+drBody.appendChild(tpl.content.cloneNode(true));
+drawer.classList.add("open");ovl.classList.add("open");
+drawer.setAttribute("aria-hidden","false");ovl.setAttribute("aria-hidden","false");
+document.body.classList.add("lock");
+lastFocus=opener||null;
+var cb=$("#drClose");if(cb)cb.focus();
+}
+function closeDrawer(){
+if(!drawer||!drawer.classList.contains("open"))return;
+drawer.classList.remove("open");ovl.classList.remove("open");
+drawer.setAttribute("aria-hidden","true");ovl.setAttribute("aria-hidden","true");
+document.body.classList.remove("lock");
+if(lastFocus)lastFocus.focus();
+}
+$$(".cell").forEach(function(btn){
+btn.addEventListener("click",function(){openDrawer(btn.getAttribute("data-c"),btn);});
+});
+if(ovl)ovl.addEventListener("click",closeDrawer);
+var dcb=$("#drClose");if(dcb)dcb.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();});
+if(drawer){drawer.addEventListener("keydown",function(e){
+if(e.key!=="Tab")return;
+var f=$$("a[href],button",drawer).filter(function(el){return el.offsetParent!==null;});
+if(!f.length)return;
+var first=f[0],last=f[f.length-1];
+if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault();}
+else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault();}
+});}
+/* ---------- 第四幕：Benchmark 舞台 ---------- */
+var tabs=$$(".btab"),bpanels=$$(".bchart");
+function selB(i){
+tabs.forEach(function(t,j){t.classList.toggle("on",j===i);t.setAttribute("aria-selected",j===i?"true":"false");});
+bpanels.forEach(function(p,j){p.classList.toggle("on",j===i);});
+}
+tabs.forEach(function(t,i){
+t.addEventListener("click",function(){selB(i);});
+t.addEventListener("keydown",function(e){
+if(e.key==="ArrowRight"){var n=(i+1)%tabs.length;selB(n);tabs[n].focus();e.preventDefault();}
+if(e.key==="ArrowLeft"){var p=(i+tabs.length-1)%tabs.length;selB(p);tabs[p].focus();e.preventDefault();}
+});
+});
+var cmp=$("#cmpTgl"),act4=$("#act4");
+if(cmp&&act4){cmp.addEventListener("click",function(){
+var on=cmp.getAttribute("aria-checked")==="true";
+cmp.setAttribute("aria-checked",on?"false":"true");
+act4.classList.toggle("cmp-on",!on);
+});}
+/* ---------- 第五幕：双面刻度 ---------- */
+var spT=$("#spTrack"),spH=$("#spHandle"),cards=$$(".scenecard"),sdots=$$(".sp-dot"),scur=0,drag=false;
+function setScene(i){
+i=Math.max(0,Math.min(5,i));scur=i;
+if(spH){spH.style.left=(i*20)+"%";spH.setAttribute("aria-valuenow",String(i+1));spH.setAttribute("aria-valuetext",spH.getAttribute("data-n"+i)||"");}
+cards.forEach(function(c,j){c.classList.toggle("on",j===i);});
+sdots.forEach(function(d,j){d.classList.toggle("on",j===i);});
+}
+function pctToIdx(x){
+var r=spT.getBoundingClientRect();
+var p=Math.min(1,Math.max(0,(x-r.left)/r.width));
+return Math.round(p*5);
+}
+if(spT){
+spT.addEventListener("pointerdown",function(e){
+drag=true;spT.classList.add("drag");
+try{spT.setPointerCapture(e.pointerId);}catch(_){}
+setScene(pctToIdx(e.clientX));e.preventDefault();
+});
+spT.addEventListener("pointermove",function(e){if(drag)setScene(pctToIdx(e.clientX));});
+spT.addEventListener("pointerup",function(e){drag=false;spT.classList.remove("drag");try{spT.releasePointerCapture(e.pointerId);}catch(_){}});
+spT.addEventListener("pointercancel",function(){drag=false;spT.classList.remove("drag");});
+}
+if(spH){spH.addEventListener("keydown",function(e){
+if(e.key==="ArrowLeft"){setScene(scur-1);e.preventDefault();}
+if(e.key==="ArrowRight"){setScene(scur+1);e.preventDefault();}
+if(e.key==="Home"){setScene(0);e.preventDefault();}
+if(e.key==="End"){setScene(5);e.preventDefault();}
+});}
+/* ---------- 第六幕：结论分岔器 ---------- */
+var brs=$$(".branch"),bdets=$$(".bdetail");
+brs.forEach(function(b,i){
+b.addEventListener("click",function(){
+brs.forEach(function(x,j){x.classList.toggle("on",j===i);x.classList.toggle("dim",j!==i);x.setAttribute("aria-pressed",j===i?"true":"false");});
+bdets.forEach(function(d,j){d.classList.toggle("on",j===i);});
+});
+});
+/* ---------- 章节进度点 ---------- */
+var pdots=$$(".pdot");
+if("IntersectionObserver" in window&&pdots.length){
+var pio=new IntersectionObserver(function(es){
+es.forEach(function(en){
+if(en.isIntersecting){
+var id="#"+en.target.id;
+pdots.forEach(function(d){d.classList.toggle("on",d.getAttribute("href")===id);});
+}});
+},{rootMargin:"-40% 0px -55% 0px"});
+$$("section.act").forEach(function(a){pio.observe(a);});
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# 不上传：冗余打包、重复/过程截图、旧版存档、临时探针与缓存
+k3_evidence_map.zip
+qa/
+archive_v1/
+qa_count_chars.py
+qa_make_focus_probe.py
+qa_make_probes.py
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
